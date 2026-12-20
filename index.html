@@ -829,9 +829,12 @@
 
     function buildFeedbackHtml(q, picked, isCorrect) {
       if (isCorrect) {
-        return `<div class="text-xs sm:text-sm rounded-xl px-3.5 py-2.5 border bg-emerald-500/10 border-emerald-500/30 text-emerald-700">
-          <strong>صح! 👏</strong>
-          <div class="mt-0.5 text-xs opacity-90">${escapeHtml(q.exp)}</div>
+        const detail = MCQ_DETAIL_NOTES[q.id] || q.exp;
+        return `<div class="text-xs sm:text-sm rounded-xl p-3.5 border bg-emerald-500/10 border-emerald-500/30 space-y-2">
+          <div class="font-bold text-emerald-700">إجابة صحيحة! عاش 👏</div>
+          <div class="text-xs leading-relaxed"><strong>معنى السؤال:</strong> ${escapeHtml(q.ar)}</div>
+          <div class="text-xs"><strong>الكلمة المفتاحية:</strong> <span class="ltr kw-highlight">${escapeHtml(q.kw)}</span></div>
+          <div class="text-xs leading-relaxed pt-1 border-t border-emerald-500/20"><strong>الشرح لتثبيت المعلومة:</strong> ${escapeHtml(detail)}</div>
         </div>`;
       }
       const detail = MCQ_DETAIL_NOTES[q.id] || q.exp;
@@ -1218,9 +1221,11 @@
               }).join('')}
             </div>
             ${answered ? (ok
-              ? `<div class="text-xs sm:text-sm rounded-xl px-3.5 py-2.5 border bg-emerald-500/10 border-emerald-500/30 text-emerald-700">
-                  <strong>صح! 👏</strong>
-                  <div class="mt-0.5 text-xs opacity-90">${escapeHtml(TF_WHY[item.id] || item.fix)}</div>
+              ? `<div class="text-xs sm:text-sm rounded-xl p-3.5 border bg-emerald-500/10 border-emerald-500/30 space-y-1.5">
+                  <div class="font-bold text-emerald-700">إجابة صحيحة! عاش 👏 (<span class="ltr">${item.ans ? 'True' : 'False'}</span>)</div>
+                  <div class="text-xs"><strong>معنى الجملة:</strong> ${escapeHtml(item.ar)}</div>
+                  ${!item.ans ? `<div class="text-xs"><strong>التصحيح:</strong> ${escapeHtml(item.fix)}</div>` : ''}
+                  <div class="text-xs pt-1 border-t border-emerald-500/20"><strong>الشرح لتثبيت المعلومة:</strong> ${escapeHtml(TF_WHY[item.id] || item.fix)}</div>
                 </div>`
               : `<div class="text-xs sm:text-sm rounded-xl p-3.5 border bg-rose-500/10 border-rose-500/30 space-y-1.5">
                   <div class="font-bold text-rose-700">غلط — الصح هو: <span class="ltr">${item.ans ? 'True' : 'False'}</span></div>
