@@ -720,6 +720,133 @@
       { id: 'tf13', q: 'Do not Measure a known voltage first to make sure that the Product operates correctly.', ar: 'لا تقِس جهداً معروفاً أولاً للتأكد من عمل الجهاز.', ans: false, fix: 'measure first.' }
     ];
 
+
+    // ===================== RICH WRONG-ANSWER EXPLANATIONS =====================
+    const MCQ_DETAIL_NOTES = {
+      1: 'الـ Calibration معناها إننا نتأكد إن الجهاز مطابق لمواصفات المصنّع (manufacturer’s specifications) ويقيس بدقة، أما Testing فهو فحص عام فقط.',
+      2: 'General Test Equipment مش مخصص لصناعة واحدة ويستخدم لقياس وتحليل خواص فيزيائية متنوعة أو تتبع الأعطال على مستوى المكونات.',
+      3: 'طالما السؤال قال mechanical equipment testing فالإجابة المباشرة mechanical equipment.',
+      4: 'المعدات الكهربائية (Electrical) والإلكترونية (Electronic) الاتنين مع بعض بيولّدوا إشارات ويلتقطوا الاستجابة من الجهاز تحت الاختبار (DUT)، عشان كده الإجابة a&c.',
+      7: 'اربط رقم 16 بكلمة DMM resolution — دي القيمة الثابتة المذكورة في بنك الأسئلة (مش 12 ولا 18 ولا 20).',
+      8: 'كلمة sounds معناها الجهاز بيصفّر؛ ووضع الصفارة في المالتيميتر اسمه Continuity لفحص التوصيل بين نقطتين.',
+      9: 'فرّق بين الـ 5 أزمنة: بعد تبديل المدخل (switched) = switch time | استقرار القيمة بعد التطبيق = settling time | القياس نفسه = signal measure time | التصفير = auto-zero | المعايرة الدورية = ADC calibration.',
+      10: 'فرّق بين الـ 5 أزمنة: القياس نفسه (measurement itself) = signal measure time، أما switch/settling فللاستقرار.',
+      11: 'أول ما تشوف applied to input ... settle اختار settling time (أما لو شفت switched اختار switch time).',
+      12: 'أول ما تشوف auto-range أو zero the meter اعرف فوراً إنه auto-zero time.',
+      13: 'وجود كلمة calibration وكلمة automatic/computer control يدلك على ADC calibration time.',
+      14: 'AC (المتردد) رمزه خط متعرّج (~) يعني squiggly line، أما DC (المستمر) فرمزه خط متصل وخط متقطع (solid & dashed).',
+      15: 'DC بيستخدم الخط المتصل (solid) والخط المتقطع (dashed) مع بعض، فعشان كده الإجابة c&d.',
+      16: 'الـ DMM جهاز شامل بيقيس تيار وجهد AC و DC وكمان المقاومة (Resistance).',
+      17: 'المالتيميتر التناظري (Analog) أقل تأثراً بالضوضاء الكهربائية ولا يحتاج مصدر طاقة (Power supply) للتشغيل.',
+      18: 'المالتيميتر الرقمي بيحوّل الإشارة بـ A/D converter وبيطلع خرج كهربائي (electrical) للتوصيل مع أجهزة خارجية.',
+      19: 'الـ DMM الرقمي بيتكون أساساً من: A/D converter + attenuator + counter (وليست دوائر amplifier/oscillator).',
+      20: 'عشان يقيس مقاومة مجهولة، الـ DMM بيمرّر فيها تيار معروف وثابت (constant current source) ويقيس هبوط الجهد عليها.',
+      21: 'فرق الجهد (Voltage) دائماً يتقاس بالتوازي (Parallel) مع العنصر، أما التيار فبالتوالي.',
+      22: 'مقاومة الفولتميتر/المالتيميتر لازم تكون عالية جداً (Very high) عشان ما يسحبش تيار من الدائرة ويغيّر القراءة.',
+      23: 'الحساسية (Sensitivity) وحدتها kΩ/V (مقاومة لكل فولت)، وكل ما الرقم يزيد الحساسية تزيد.',
+      24: 'بما إن 30 kΩ/V أكبر من 10 kΩ/V، إذن المالتيميتر B أكثر حساسية (أقل تأثيراً على الدائرة).',
+      25: 'الأوسيلوسكوب بيعرض شكل الموجة الكامل بدقة عالية، فهو أدق من الفولتميتر والمالتيميتر في قياس الجهد.',
+      26: 'الألواح الأفقية (Horizontal plates) بتتغذّى بموجة سن المنشار (Sawtooth wave) عشان الشعاع يمشي أفقياً بسرعة ثابتة.',
+      27: 'الأوسيلوسكوب بيقيس الجهد (Voltage) والتردد (Frequency) وفرق الطور (Phase) — يعني All of above.',
+      30: 'الشعاع بينحرف في اتجاهين فقط: أفقي (X للزمن) ورأسي (Y للجهد) عشان يرسم صورة ثنائية الأبعاد.',
+      31: 'الأوسيلوسكوب راسم سريع جداً (fast x-y plotter) وبيقدر يعرض إشارات في زمن الميكرو والنانو ثانية.',
+      32: 'عكس الجملة! هو بيعرض إشارات سريعة جداً بالميكروثانية وحتى النانوثانية، عشان كده الإجابة False.',
+      33: 'الشاشة / أنبوبة أشعة الكاثود (CRT) هي اللي بتولّد وتسرّع وتحرف الشعاع، فبتتسمى قلب الأوسيلوسكوب.',
+      34: 'في الوضع الطبيعي: المحور الأفقي (X) للزمن (time)، والمحور الرأسي (Y) للجهد (voltage).',
+      37: 'مولد المسح (sweep generator) يولّد موجة Sawtooth للمسح الأفقي (horizontal deflection) — مش الرأسي ولا جيبية.',
+      39: 'شاشة أنبوبة الكاثود المطلية بـ zinc silicate بتطلع لون أخضر (Green color).',
+      40: 'لما يسقط التيار وتقف الإلكترونات، التوهّج بيفضل شوية صغيرين (persist for some time) وبعدين يختفي.',
+      41: 'قراءة عدد المربعات الرأسية على الشاشة × volts/div بتطلعلك الجهد من قمة لقمة (Peak to peak voltage).',
+      42: 'أهم ميزة في DSO إنه بيتغلب على عيوب التخزين التناظري باستخدام الذاكرة الرقمية (digital storage).',
+      43: 'حسب بنك الأسئلة: الذاكرة الرقمية في DSO بتخزن البيانات طالما فيه طاقة بدون تدهور، عشان كده الجملة False.',
+      45: 'ذاكرة الـ DSO الرقمية بتستهلك طاقة قليلة (low) وممكن تشتغل ببطارية صغيرة.',
+      46: 'الصورة المخزنة في الذاكرة الرقمية تفضل معروضة لوقت غير محدود (infinite time) طول ما الجهاز واصل بالكهرباء.',
+      47: 'التحويل من Analog لـ Digital بيتم بـ A/D converter (العكس D/A من رقمي لتناظري).',
+      48: 'حسب شرح بنك الأسئلة: البيانات بتمر على معالج دقيق (microprocessor) يعالجها ويعرضها على الشاشة.',
+      49: 'الـ DSO فيه 3 أوضاع تشغيل فقط: Store و Roll و Hold/Save.',
+      51: 'فرّق بينهم: volts/div = vertical (رأسي/الجهد) | sec/div = horizontal (أفقي/الزمن) | stabilize = trigger | شبكة الخطوط = Graticule.',
+      52: 'sec/div معناها كام ثانية في المربع الأفقي (time base / horizontal).',
+      53: 'Trigger وظيفته يثبّت الإشارة المتكررة أو يمسك الحدث العابر (stabilize).',
+      54: 'Graticule هي شبكة المربعات/الخطوط اللي على الشاشة وبنستخدمها كمسطرة للقياس.',
+      55: 'محاكي المريض (patient simulator) بيعمل محاكاة لفسيولوجيا الإنسان زي العلامات الحيوية والأعراض.',
+      56: 'جهاز ECG وظيفته عرض إشارات القلب (show heart signals)، مش التحكم فيها أو توليدها.',
+      57: 'كل محاكيات عدم انتظام ضربات القلب (Arrhythmias) بتتجمع في مجموعات موجات مترابطة.',
+      58: 'إعدادات الـ Pacemaker هي اللي بتعدّل ارتفاع (amplitude) موجات TV Paced.',
+      59: 'الطرق التلاتة (Fick dye + Doppler + Bio-impedance) كلهم طرق لقياس النتاج القلبي (Cardiac output).',
+      60: 'الخطوة الأولى الصح في اختبار تسريب الضغط إنك تعمله بدون المونيتور (without monitor) الأول عشان تتأكد إن الجهاز نفسه مش بيسرّب.',
+      61: 'نص السؤال في البنك بيستخدم حرف الجر on the bottom للـ red LEDs.',
+      62: 'في إعدادات SpO2 تقدر تعلّي وتوطّي نسبة تشبع الأكسجين (raise or lower).',
+      63: 'الاختبار بيشتغل تحت أي إضاءة (any light) مش لون معين.',
+      64: 'بعض أجهزة المحاكاة تقدر (can) تختبر Massimo Rainbow SpO2.',
+      65: 'الاختبار الضوئي لحساس SpO2 بيتم عن طريق إصبع صناعي (artificial finger).',
+      66: 'Oximeter Limits Test بيضم التلاتة: حدود الأكسجين + معدل النبض + سعة النبض (a,b&c).',
+      67: 'التسلسل التلقائي اللي بيغير الخرج لوحده خطوة بخطوة اسمه Autosequences.',
+      68: 'حسب نص بنك الأسئلة: لو الجهاز هيقعد أكتر من شهر من غير استخدام، خليه متوصل في الشاحن (keep it in charger).',
+      69: 'احفظ الاختصارات: SpHb = هيموجلوبين | SpMet = ميثيموغلوبين | SpCO = أول أكسيد الكربون. (وانتبه إن البنك فيه خطأ مطبعي كاتب d لكن الإجابة الصح Bold هي b).',
+      70: 'الجهاز اللي بيتحقق من دقة وسرعة مضخات المحاليل اسمه Infusion Pump Analyzer.',
+      71: 'الإنذارات بتشمل وجود هواء في الأنبوبة + ضغط مرتفع + السرنجة فاضية (a,b&c).',
+      72: 'الخطر من فقاعات الهواء في الوريد اسمه Air Embolism، وكمية 3–8 mL/kg قد تسبب توقف القلب.',
+      73: 'لما المضخة تكون أعلى من القلب بـ 300 مم مع فتح المشبك بالكامل، المحلول ينزل لوحده بالجاذبية وده اسمه Free Flow or Siphonage.',
+      74: 'المدة القياسية لاختبار دقة الحجم والتدفق هي من 20 دقيقة إلى ساعتين (20 min and 2hour).',
+      75: 'فرّق بين حساسات التدفق الخمسة: فرق حرارة = Mass | فقاعة هواء = Bubble tracking | حجم خلال زمن = Volumetric | ضغط خط = Pressure based | مكبس سرنجة = Displacement.',
+      76: 'inserted air bubble → Bubble tracking مباشرة.',
+      77: 'certain volume over certain time → Volumetric (حجمي).',
+      78: 'set line pressure → Pressure based (مبني على الضغط).',
+      79: 'syringe plunger → Displacement of syringe plunger.',
+      80: 'قطع وتخثر وتجفيف وحرق الأنسجة بتيار عالي التردد = ESU (وحدة الجراحة الكهربائية).',
+      81: 'أوضاع الجراحة الكهربائية اتنين: Monopolar (أحادي القطب) و Bipolar (ثنائي القطب) — الإجابة a&b.',
+      82: 'الجهاز اللي بيختبر الـ ESU تلقائياً هو ESU analyzer.',
+      83: 'توصيل حمل مقاوم (resistive load) وقراءة الـ watts أو تيار التردد العالي ده اختبار Generator Output Test.',
+      84: 'اختبار Basic Contact Quality Monitor بيتعمل من غير ما تشغل المولد (without energizing) ومن غير ما توصل القطب الفعال.',
+      85: 'دائرة الـ Basic Contact Quality Monitor هي اللي بتدي إنذار لو المريض فقد التلامس مع باد واحدة أو الاتنين.',
+      86: 'اختبار التسريب عالي التردد اسمه حرفياً High frequency leakage test.',
+      87: 'فوق تردد 400 kHz التيار بيميل يتسرّب/يشرد (stray) وممكن يأذي المريض.',
+      88: 'عشان الجهاز ما يسخنش (overheat) لازم يكون فيه تهوية كويسة (ventilation).',
+      89: 'عشان تتجنب الصدمة الكهربائية الشديدة قبل تغيير الفيوزات، لازم تفصل مصدر الطاقة (disconnect the power source).',
+      90: 'الجهاز المخصص لاختبارات السلامة الكهربائية والتأكد من المطابقة اسمه Electrical safety analyzer.',
+      91: 'محلل السلامة بيقيس الجهد وتسريب الأرضي وتسريب الجهاز — مفيش حاجة اسمها تسريب واي فاي (Wi-Fi leakage).',
+      92: 'احفظها بسهولة: L1 = Live condition | L2 = Natural condition.',
+      93: 'احفظها بسهولة: L1 = Live condition | L2 = Natural condition.',
+      94: 'وظيفة Point-to-Point بتقيس المقاومة والتيار المنخفض (resistance and low current).',
+      95: 'قياسات الـ True RMS بتستخدم في قياس تيار التسريب (measuring leakage current).'
+    };
+
+    const TF_WHY = {
+      tf1: 'التردد وحدته Hertz (هرتز)، أما Henry (هنري) فهي وحدة الحث الكهربائي (Inductance).',
+      tf2: 'اختصار DUT يعني Device Under Test (جهاز قيد الاختبار) مش calibration.',
+      tf3: 'المالتيميتر الرقمي (DMM) بقى الأكثر انتشاراً لأنه رخيص نسبياً وأدق في القراءة.',
+      tf4: 'الزمن على الأوسيلوسكوب بيتعرض من اليسار لليمين أفقياً (left to right horizontally) مش من اليمين لليسار ولا رأسياً.',
+      tf5: 'المحور الأفقي خاص بالزمن (Time)، والجهد (Volt) بيظهر على المحور الرأسي (Vertically).',
+      tf6: 'إنت بتغير البطارية لما يظهر مؤشر البطارية المنخفضة (low battery indicator) مش العالية.',
+      tf7: 'ممنوع استخدام الجهاز قرب الغازات القابلة للانفجار أو الأماكن الرطبة لتفادي الحريق أو الصدمة.',
+      tf8: 'فعلاً مكوّن البلس أوكسيميتر في الجهاز غير مخصص للتحقق من دقة SpO2 حسب مواصفات البنك.',
+      tf9: 'ممنوع وضع سوائل على سطح الجهاز لأن تسربها للدوائر الإلكترونية ممكن يبوّظه.',
+      tf10: 'اللي بيرفع الضغط لقيمة الضبط هو مصدر الضغط (pressure source) مش المقياس (pressure gauge).',
+      tf11: 'ممنوع تطبيق جهد أعلى من الجهد المقنّن (rated voltage) عشان مايتلفش الجهاز أو يحصل خطر.',
+      tf12: 'صح — لو الجهاز تالف (damaged) ممنوع استخدامه.',
+      tf13: 'لازم تقيس جهد معروف أولاً (Measure a known voltage first) عشان تتأكد إن الجهاز شغال سليم.'
+    };
+
+    function buildFeedbackHtml(q, picked, isCorrect) {
+      if (isCorrect) {
+        return `<div class="text-xs sm:text-sm rounded-xl px-3.5 py-2.5 border bg-emerald-500/10 border-emerald-500/30 text-emerald-700">
+          <strong>صح! 👏</strong>
+          <div class="mt-0.5 text-xs opacity-90">${escapeHtml(q.exp)}</div>
+        </div>`;
+      }
+      const detail = MCQ_DETAIL_NOTES[q.id] || q.exp;
+      return `<div class="text-xs sm:text-sm rounded-xl p-3.5 border bg-rose-500/10 border-rose-500/30 space-y-2">
+        <div class="font-bold text-rose-700">غلط المرة دي — خلينا نفهمها عشان ماتغلطش فيها تاني:</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs ltr">
+          <div class="rounded-lg px-2.5 py-1.5 bg-rose-500/15 text-rose-800"><strong>إنت اخترت:</strong> ${escapeHtml(q.opts[picked])}</div>
+          <div class="rounded-lg px-2.5 py-1.5 bg-emerald-500/15 text-emerald-800"><strong>الإجابة الصح:</strong> ${escapeHtml(q.opts[q.ans])}</div>
+        </div>
+        <div class="text-xs leading-relaxed"><strong>معنى السؤال:</strong> ${escapeHtml(q.ar)}</div>
+        <div class="text-xs"><strong>الكلمة المفتاحية اللي تلقطها في اللجنة:</strong> <span class="ltr kw-highlight">${escapeHtml(q.kw)}</span></div>
+        <div class="text-xs leading-relaxed pt-1 border-t border-rose-500/20"><strong>ليه دي الصح؟</strong> ${escapeHtml(detail)}</div>
+      </div>`;
+    }
+
     // ===================== AUDIO (Web Audio API) =====================
     let audioCtx = null;
     function getAudioCtx() {
@@ -1014,10 +1141,7 @@
                 return `<button type="button" data-mcq="${q.id}" data-oi="${oi}" class="${cls}" ${answered ? 'disabled' : ''}>${escapeHtml(opt)}</button>`;
               }).join('')}
             </div>
-            ${answered ? `<div class="text-xs sm:text-sm rounded-xl px-3 py-2 border ${ok ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-700' : 'bg-rose-500/10 border-rose-500/30 text-rose-700'}">
-              <strong>${ok ? 'صح! 👏' : 'غلط — الصح: ' + escapeHtml(q.opts[q.ans])}</strong>
-              <div class="mt-0.5 text-xs opacity-90">${escapeHtml(q.exp)}</div>
-            </div>` : ''}
+            ${answered ? buildFeedbackHtml(q, picked, ok) : ''}
           </div>`;
       }).join('');
 
@@ -1093,10 +1217,18 @@
                 return `<button type="button" data-tf="${item.id}" data-val="${val}" class="${cls}" ${answered ? 'disabled' : ''}>${val ? 'True' : 'False'}</button>`;
               }).join('')}
             </div>
-            ${answered ? `<div class="text-xs sm:text-sm rounded-xl px-3 py-2 border ${ok ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-700' : 'bg-rose-500/10 border-rose-500/30 text-rose-700'}">
-              <strong>${ok ? 'صح! 👏' : 'غلط — الصح: ' + (item.ans ? 'True' : 'False')}</strong>
-              <div class="mt-0.5 text-xs">${escapeHtml(item.fix)}</div>
-            </div>` : ''}
+            ${answered ? (ok
+              ? `<div class="text-xs sm:text-sm rounded-xl px-3.5 py-2.5 border bg-emerald-500/10 border-emerald-500/30 text-emerald-700">
+                  <strong>صح! 👏</strong>
+                  <div class="mt-0.5 text-xs opacity-90">${escapeHtml(TF_WHY[item.id] || item.fix)}</div>
+                </div>`
+              : `<div class="text-xs sm:text-sm rounded-xl p-3.5 border bg-rose-500/10 border-rose-500/30 space-y-1.5">
+                  <div class="font-bold text-rose-700">غلط — الصح هو: <span class="ltr">${item.ans ? 'True' : 'False'}</span></div>
+                  <div class="text-xs"><strong>معنى الجملة:</strong> ${escapeHtml(item.ar)}</div>
+                  <div class="text-xs"><strong>التصحيح:</strong> ${escapeHtml(item.fix)}</div>
+                  <div class="text-xs pt-1 border-t border-rose-500/20"><strong>الشرح:</strong> ${escapeHtml(TF_WHY[item.id] || '')}</div>
+                </div>`
+            ) : ''}
           </div>`;
       }).join('');
 
@@ -1301,9 +1433,11 @@
 
         const fb = document.getElementById('exFeedback');
         fb.classList.remove('hidden');
-        fb.className = `flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm rounded-xl px-3.5 py-2.5 border ${ok ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-700' : 'bg-rose-500/10 border-rose-500/30 text-rose-700'}`;
-        fb.innerHTML = `<div><strong>${ok ? 'صح! 👏' : 'غلط — الصح: ' + escapeHtml(q.opts[q.ans])}</strong><div class="text-xs opacity-90">${escapeHtml(q.exp)}</div></div>
-          <button type="button" id="exNextBtn" class="px-4 py-2 rounded-lg bg-teal-700 text-white text-xs font-bold shrink-0 hover:bg-teal-800">${examIdx + 1 < examQs.length ? 'السؤال التالي ←' : 'اعرض النتيجة'}</button>`;
+        fb.className = 'space-y-2.5';
+        fb.innerHTML = `${buildFeedbackHtml(q, oi, ok)}
+          <div class="flex justify-end">
+            <button type="button" id="exNextBtn" class="px-5 py-2.5 rounded-xl bg-teal-700 text-white text-xs sm:text-sm font-bold hover:bg-teal-800">${examIdx + 1 < examQs.length ? 'السؤال التالي ←' : 'اعرض النتيجة'}</button>
+          </div>`;
         document.getElementById('exNextBtn').addEventListener('click', () => {
           examIdx++;
           if (examIdx < examQs.length) renderExamQuestion();
