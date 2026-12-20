@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Cpath d='M8 34h12l6-14 8 28 7-18 5 4h10' fill='none' stroke='%23ffffff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <title>مراجعة ليلة الامتحان | بنك أجهزة القياس الطبية كامل</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --card: #ffffff;
+      --card-sub: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #0f766e;
+    }
+    html.dark {
+      --bg: #0b1120;
+      --card: #131c2e;
+      --card-sub: #1a263c;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #26344f;
+      --primary: #14b8a6;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", "Segoe UI", Tahoma, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .ltr {
+      direction: ltr;
+      text-align: left;
+      unicode-bidi: isolate;
+    }
+    .card-soft {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .sub-surface {
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+    }
+    .muted-text {
+      color: var(--muted);
+    }
+    .tab-btn {
+      transition: all 0.18s ease;
+      background: var(--card-sub);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .tab-btn.active {
+      background: #0f766e;
+      color: #ffffff;
+      border-color: #0f766e;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+    }
+    .kw-highlight {
+      background: #fef08a;
+      color: #854d0e;
+      padding: 0 0.3rem;
+      border-radius: 0.3rem;
+      font-weight: 700;
+    }
+    .opt-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: #0f766e;
+      background: rgba(15, 118, 110, 0.08);
+    }
+    .opt-correct {
+      background: #dcfce7 !important;
+      border-color: #16a34a !important;
+      color: #14532d !important;
+    }
+    .opt-wrong {
+      background: #fee2e2 !important;
+      border-color: #dc2626 !important;
+      color: #7f1d1d !important;
+    }
+    html.dark .opt-correct {
+      background: rgba(22, 163, 74, 0.25) !important;
+      color: #bbf7d0 !important;
+    }
+    html.dark .opt-wrong {
+      background: rgba(220, 38, 38, 0.25) !important;
+      color: #fecaca !important;
+    }
+    .fade-in {
+      animation: fadeIn 0.2s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* 3D Flashcard */
+    .flip-scene {
+      perspective: 1100px;
+    }
+    .flip-card {
+      position: relative;
+      width: 100%;
+      min-height: 240px;
+      transform-style: preserve-3d;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .flip-card.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+    .match-tile {
+      transition: all 0.15s ease;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+    }
+    .match-tile.selected {
+      border-color: #4f46e5;
+      background: rgba(79, 70, 229, 0.12);
+      transform: scale(1.02);
+    }
+    .match-tile.matched {
+      border-color: #16a34a;
+      background: rgba(22, 163, 74, 0.15);
+      opacity: 0.72;
+      pointer-events: none;
+    }
+    .match-tile.shake {
+      border-color: #dc2626;
+      background: rgba(220, 38, 38, 0.15);
+      animation: shake 0.3s ease;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.65rem 1.25rem;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.35);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .toast.show {
+      opacity: 1;
+    }
+    nav::-webkit-scrollbar { height: 4px; }
+    nav::-webkit-scrollbar-thumb { background: rgba(100,116,139,0.3); border-radius: 99px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 border-b" style="background: var(--card); border-color: var(--border);">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-col gap-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <!-- Brand Icon matching Favicon -->
+          <div class="w-10 h-10 rounded-xl bg-teal-700 text-white flex items-center justify-center shrink-0 shadow-sm">
+            <svg viewBox="0 0 64 64" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 34h12l7-16 8 30 7-20 6 6h12" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="font-bold text-base sm:text-lg truncate">مراجعة ليلة الامتحان — البنك كامل</h1>
+            <p class="text-[11px] sm:text-xs muted-text truncate">95 اختياري + 13 صح وغلط + 8 مقالي + ألعاب وبطاقات حفظ</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="soundToggleBtn" type="button" title="الصوت" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold sub-surface hover:opacity-80">
+            🔊
+          </button>
+          <button id="darkToggleBtn" type="button" title="الوضع الليلي" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold sub-surface hover:opacity-80">
+            🌙
+          </button>
+          <button id="resetAllBtn" type="button" class="text-xs font-semibold text-rose-600 hover:bg-rose-500/10 px-2.5 py-1.5 rounded-lg border border-rose-300/60 shrink-0">
+            تصفير
+          </button>
+        </div>
+      </div>
+
+      <!-- Single-line responsive Nav -->
+      <nav class="flex items-center gap-1.5 overflow-x-auto pb-1" aria-label="أقسام المذاكرة">
+        <button type="button" data-tab="dashboard" class="tab-btn active px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap">الرئيسية</button>
+        <button type="button" data-tab="essay" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap">المقالي (8)</button>
+        <button type="button" data-tab="keywords" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap">شفرة الكلمات</button>
+        <button type="button" data-tab="mcq" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap">بنك الاختياري (95)</button>
+        <button type="button" data-tab="tf" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap">صح وغلط (13)</button>
+        <button type="button" data-tab="flashcards" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap">بطاقات الحفظ</button>
+        <button type="button" data-tab="match" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap">تحدي التوصيل</button>
+        <button type="button" data-tab="exam" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap">امتحان تجريبي</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-5 space-y-5">
+
+    <!-- 1. DASHBOARD -->
+    <section id="view-dashboard" class="space-y-4 fade-in">
+      <div class="bg-gradient-to-l from-teal-700 to-teal-900 text-white rounded-2xl p-5 sm:p-6 shadow-md">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <p class="text-teal-200 text-xs font-semibold mb-1">كل أسئلة الملفين في مكان واحد (116 سؤال)</p>
+            <h2 class="text-xl sm:text-2xl font-bold mb-1">ذاكر بالكلمات المفتاحية وحل البنك كله!</h2>
+            <p class="text-teal-100 text-xs sm:text-sm">كل سؤال إنجليزي معاه تلميح «الكلمة المفتاحية» وترجمة مخفية، وكمان بطاقات حفظ ولعبة توصيل وامتحان تجريبي بوقت.</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <div class="bg-white/10 backdrop-blur rounded-xl px-3.5 py-2.5 text-center min-w-[96px]">
+              <div id="overallPct" class="text-2xl sm:text-3xl font-extrabold">0%</div>
+              <div class="text-[11px] text-teal-100">إنجازك الكلي</div>
+            </div>
+            <div class="bg-amber-400/20 backdrop-blur rounded-xl px-3.5 py-2.5 text-center min-w-[84px]">
+              <div id="streakStat" class="text-2xl sm:text-3xl font-extrabold text-amber-200">0</div>
+              <div class="text-[11px] text-amber-100">سلسلة صح 🔥</div>
+            </div>
+          </div>
+        </div>
+        <div class="mt-4 bg-white/20 rounded-full h-2.5 overflow-hidden">
+          <div id="overallBar" class="bg-amber-300 h-full transition-all duration-300" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <button type="button" data-goto="essay" class="card-soft p-4 text-right hover:border-teal-500 transition flex flex-col gap-1.5">
+          <div class="flex items-center justify-between w-full">
+            <span class="text-xl">📝</span>
+            <span id="dashEssayStat" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-teal-500/15 text-teal-700">0 / 8</span>
+          </div>
+          <div class="font-bold text-sm">أسئلة المقالي</div>
+          <div class="text-[11px] muted-text">إجابات إنجليزي سهلة</div>
+        </button>
+
+        <button type="button" data-goto="mcq" class="card-soft p-4 text-right hover:border-indigo-500 transition flex flex-col gap-1.5">
+          <div class="flex items-center justify-between w-full">
+            <span class="text-xl">🎯</span>
+            <span id="dashMcqStat" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-700">0 / 95</span>
+          </div>
+          <div class="font-bold text-sm">بنك الاختياري</div>
+          <div class="text-[11px] muted-text">الـ 95 سؤال كاملين</div>
+        </button>
+
+        <button type="button" data-goto="tf" class="card-soft p-4 text-right hover:border-emerald-500 transition flex flex-col gap-1.5">
+          <div class="flex items-center justify-between w-full">
+            <span class="text-xl">✅</span>
+            <span id="dashTfStat" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700">0 / 13</span>
+          </div>
+          <div class="font-bold text-sm">الصح والغلط</div>
+          <div class="text-[11px] muted-text">الـ 13 سؤال كاملين</div>
+        </button>
+
+        <button type="button" data-goto="exam" class="card-soft p-4 text-right hover:border-amber-500 transition flex flex-col gap-1.5">
+          <div class="flex items-center justify-between w-full">
+            <span class="text-xl">⏱️</span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700">تحدي</span>
+          </div>
+          <div class="font-bold text-sm">امتحان تجريبي</div>
+          <div class="text-[11px] muted-text">اختبر نفسك بوقت</div>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <button type="button" data-goto="keywords" class="card-soft p-4 text-right hover:border-teal-500 transition">
+          <div class="font-bold text-sm mb-1">🔑 شفرة الكلمات المفتاحية</div>
+          <p class="text-xs muted-text">جدول سريع قابل للبحث: أول ما تشوف الكلمة الإنجليزي اختار الإجابة فوراً.</p>
+        </button>
+        <button type="button" data-goto="flashcards" class="card-soft p-4 text-right hover:border-indigo-500 transition">
+          <div class="font-bold text-sm mb-1">🃏 بطاقات الحفظ (3D)</div>
+          <p class="text-xs muted-text">اقلب الكارت بالضغط أو بزر المسافة (Space) عشان تثبّت الكلمة والإجابة.</p>
+        </button>
+        <button type="button" data-goto="match" class="card-soft p-4 text-right hover:border-emerald-500 transition">
+          <div class="font-bold text-sm mb-1">🧩 تحدي التوصيل</div>
+          <p class="text-xs muted-text">وصّل الكلمات المفتاحية بالإجابات بسرعة واكسب أعلى كومبو.</p>
+        </button>
+      </div>
+
+      <div class="card-soft p-4 border-r-4 border-r-amber-500">
+        <h3 class="font-bold text-amber-600 text-sm mb-2">⚠️ تنبيه على 3 أخطاء مطبعية في ملف bank devices.pdf</h3>
+        <ul class="text-xs sm:text-sm space-y-1.5 list-disc pr-5 muted-text">
+          <li><strong>سؤال 69 (<span class="ltr">methemoglobin</span>):</strong> مفتاح الإجابة مكتوب <span class="ltr font-semibold">d (Leak Test)</span>، والصح والمعمول Bold هو <strong class="ltr text-teal-700">b- SpMet</strong>.</li>
+          <li><strong>سؤال 80 (<span class="ltr">cut, coagulate, desiccate, fulgurate</span>):</strong> سطر الإجابة محذوف في الملف، والصح هو <strong class="ltr text-teal-700">b- ESU</strong>.</li>
+          <li><strong>صح وغلط رقم 6:</strong> التصحيح مكتوب <span class="ltr font-semibold">high</span> بالخطأ، والمقصود تغيير البطارية عند مؤشر <strong class="ltr text-teal-700">low battery</strong>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2. ESSAY -->
+    <section id="view-essay" class="hidden space-y-4 fade-in">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="font-bold text-lg">أسئلة المقالي الـ 8</h2>
+          <p class="text-xs muted-text">إجابات إنجليزي سهلة الحفظ + الشرح العربي + علامة «حفظته».</p>
+        </div>
+        <span id="essayBadge" class="text-xs font-bold bg-teal-500/15 text-teal-700 px-3 py-1 rounded-full self-start">حفظت 0 من 8</span>
+      </div>
+      <div id="essayList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- 3. KEYWORDS -->
+    <section id="view-keywords" class="hidden space-y-4 fade-in">
+      <div class="card-soft p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="font-bold text-lg">شفرة الكلمات المفتاحية</h2>
+            <p class="text-xs muted-text">ابحث بأي كلمة إنجليزي أو عربي عشان تجيب الإجابة فوراً.</p>
+          </div>
+          <span id="kwCount" class="text-xs font-bold muted-text"></span>
+        </div>
+        <input id="kwSearch" type="text" placeholder="ابحث مثلاً: sawtooth أو 400 أو SpMet أو parallel..."
+          class="w-full px-3.5 py-2.5 rounded-xl text-sm sub-surface focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        <div id="kwCategories" class="flex flex-wrap gap-1.5"></div>
+      </div>
+      <div id="kwList" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+    </section>
+
+    <!-- 4. ALL 95 MCQs -->
+    <section id="view-mcq" class="hidden space-y-4 fade-in">
+      <div class="card-soft p-4 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="font-bold text-lg">بنك الاختياري كامل (95 سؤال)</h2>
+            <p class="text-xs muted-text">كل أسئلة الملف من 1 لـ 95 مع ترجمة وتلميح بالكلمة المفتاحية.</p>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-bold">
+            <span class="bg-emerald-500/15 text-emerald-700 px-2.5 py-1 rounded-lg">صح: <span id="mcqRight">0</span></span>
+            <span class="bg-rose-500/15 text-rose-700 px-2.5 py-1 rounded-lg">غلط: <span id="mcqWrong">0</span></span>
+            <button id="mcqResetBtn" type="button" class="px-2 py-1 rounded-lg sub-surface hover:opacity-80">إعادة</button>
+          </div>
+        </div>
+        <input id="mcqSearch" type="text" placeholder="ابحث برقم السؤال (مثلاً 69) أو أي كلمة في السؤال..."
+          class="w-full px-3.5 py-2 rounded-xl text-sm sub-surface focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <div id="mcqFilters" class="flex flex-wrap items-center gap-1.5"></div>
+        <div class="flex items-center justify-between text-xs muted-text">
+          <span id="mcqShowing"></span>
+          <button id="mcqToggleAllAr" type="button" class="font-semibold text-teal-700 hover:underline">إظهار/إخفاء كل الترجمات</button>
+        </div>
+      </div>
+      <div id="mcqContainer" class="space-y-3"></div>
+    </section>
+
+    <!-- 5. TRUE / FALSE -->
+    <section id="view-tf" class="hidden space-y-4 fade-in">
+      <div class="card-soft p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="font-bold text-lg">أسئلة الصح والغلط كاملة (13 سؤال)</h2>
+          <p class="text-xs muted-text">بعد ما تختار هيظهرلك التصحيح لو الجملة غلط.</p>
+        </div>
+        <div class="flex items-center gap-2 text-xs font-bold">
+          <span class="bg-emerald-500/15 text-emerald-700 px-2.5 py-1 rounded-lg">صح: <span id="tfRight">0</span></span>
+          <span class="bg-rose-500/15 text-rose-700 px-2.5 py-1 rounded-lg">غلط: <span id="tfWrong">0</span></span>
+          <button id="tfResetBtn" type="button" class="px-2 py-1 rounded-lg sub-surface hover:opacity-80">إعادة</button>
+        </div>
+      </div>
+      <div id="tfContainer" class="space-y-3"></div>
+    </section>
+
+    <!-- 6. FLASHCARDS -->
+    <section id="view-flashcards" class="hidden space-y-4 fade-in">
+      <div class="card-soft p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="font-bold text-lg">بطاقات الحفظ التفاعلية (3D)</h2>
+          <p class="text-xs muted-text">اضغط على الكارت (أو زر المسافة Space) عشان تقلبه وتشوف الإجابة.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="fcCounter" class="text-xs font-bold px-2.5 py-1 rounded-lg sub-surface">1 / 1</span>
+          <button id="fcShuffleBtn" type="button" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700">خلط الكروت</button>
+        </div>
+      </div>
+
+      <div class="max-w-xl mx-auto space-y-4">
+        <div class="flip-scene">
+          <div id="fcCard" class="flip-card" role="button" tabindex="0" aria-label="بطاقة حفظ قابلة للقلب">
+            <div class="flip-face card-soft border-2 border-teal-500/30">
+              <span id="fcCat" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-teal-500/15 text-teal-700 mb-3"></span>
+              <div id="fcFront" class="ltr text-lg sm:text-xl font-bold leading-relaxed"></div>
+              <div class="mt-4 text-xs muted-text">اضغط عشان تشوف الإجابة ↺</div>
+            </div>
+            <div class="flip-face flip-back bg-gradient-to-br from-teal-700 to-teal-900 text-white shadow-lg">
+              <div class="text-xs text-teal-200 mb-2">الإجابة</div>
+              <div id="fcBack" class="ltr text-xl sm:text-2xl font-extrabold mb-3"></div>
+              <div id="fcAr" class="text-xs sm:text-sm text-teal-100 max-w-md"></div>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-3">
+          <button id="fcPrevBtn" type="button" class="flex-1 py-2.5 rounded-xl font-bold text-sm sub-surface hover:opacity-85">السابق</button>
+          <button id="fcFlipBtn" type="button" class="flex-1 py-2.5 rounded-xl font-bold text-sm bg-teal-700 text-white hover:bg-teal-800">اقلب الكارت</button>
+          <button id="fcNextBtn" type="button" class="flex-1 py-2.5 rounded-xl font-bold text-sm sub-surface hover:opacity-85">التالي</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. MATCHING GAME -->
+    <section id="view-match" class="hidden space-y-4 fade-in">
+      <div class="card-soft p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="font-bold text-lg">تحدي التوصيل السريع</h2>
+          <p class="text-xs muted-text">اختار كلمة مفتاحية من العمود الأول وبعدين إجابتها من العمود الثاني.</p>
+        </div>
+        <div class="flex items-center gap-2 text-xs font-bold">
+          <span class="px-2.5 py-1 rounded-lg sub-surface">⏱️ <span id="matchTimer">0</span>s</span>
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-700">توصيل: <span id="matchDone">0</span>/6</span>
+          <button id="matchNewBtn" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700">جولة جديدة</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 ltr">
+        <div class="space-y-2">
+          <div class="text-xs font-bold muted-text text-center">الكلمة المفتاحية</div>
+          <div id="matchLeft" class="space-y-2"></div>
+        </div>
+        <div class="space-y-2">
+          <div class="text-xs font-bold muted-text text-center">الإجابة</div>
+          <div id="matchRight" class="space-y-2"></div>
+        </div>
+      </div>
+      <div id="matchWinBox" class="hidden card-soft p-5 text-center border-2 border-emerald-500 bg-emerald-500/10 space-y-2">
+        <div class="text-2xl">🎉</div>
+        <div class="font-bold text-lg">عاش جداً! خلصت الجولة</div>
+        <p id="matchWinMsg" class="text-sm muted-text"></p>
+        <button id="matchReplayBtn" type="button" class="mt-2 px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700">العب جولة تانية</button>
+      </div>
+    </section>
+
+    <!-- 8. EXAM SIMULATOR -->
+    <section id="view-exam" class="hidden space-y-4 fade-in">
+      <div id="examSetup" class="card-soft p-6 text-center space-y-4">
+        <div class="text-4xl">⏱️</div>
+        <h2 class="font-bold text-xl">امتحان تجريبي عشوائي من البنك كله</h2>
+        <p class="text-sm muted-text max-w-md mx-auto">الأسئلة بتظهر بالإنجليزي بالظبط زي اللجنة، وتقدر تفعّل أو تخفي الترجمة والتلميح وقت اللزوم.</p>
+        <div class="flex flex-wrap justify-center gap-2.5">
+          <button type="button" data-start-exam="15" class="px-5 py-2.5 rounded-xl bg-teal-700 text-white font-bold text-sm hover:bg-teal-800">امتحان سريع (15 سؤال)</button>
+          <button type="button" data-start-exam="30" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-sm hover:bg-indigo-700">امتحان متوسط (30 سؤال)</button>
+          <button type="button" data-start-exam="95" class="px-5 py-2.5 rounded-xl bg-slate-800 text-white font-bold text-sm hover:bg-slate-900">البنك كامل (95 سؤال)</button>
+        </div>
+      </div>
+
+      <div id="examActive" class="hidden space-y-4">
+        <div class="card-soft p-4 space-y-2">
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span id="examProgressText">سؤال 1 من 15</span>
+            <span class="flex items-center gap-3">
+              <span>⏱️ <span id="examTimer">00:00</span></span>
+              <span class="text-emerald-700">الدرجة: <span id="examScore">0</span></span>
+            </span>
+          </div>
+          <div class="w-full h-2 rounded-full sub-surface overflow-hidden">
+            <div id="examBar" class="h-full bg-teal-600 transition-all duration-300" style="width:0%"></div>
+          </div>
+        </div>
+        <div id="examCard" class="card-soft p-5 space-y-4"></div>
+      </div>
+
+      <div id="examResult" class="hidden card-soft p-6 text-center space-y-4">
+        <div id="examEmoji" class="text-5xl">🏆</div>
+        <h2 class="font-bold text-2xl">خلصت الامتحان!</h2>
+        <div id="examFinalScore" class="text-3xl font-extrabold text-teal-700"></div>
+        <p id="examFinalMsg" class="text-sm muted-text"></p>
+        <div id="examWeakBox" class="text-right max-w-md mx-auto"></div>
+        <button id="examRestartBtn" type="button" class="px-5 py-2.5 rounded-xl bg-teal-700 text-white font-bold text-sm hover:bg-teal-800">ابدأ امتحان جديد</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-5xl w-full mx-auto px-4 py-4 text-center text-xs muted-text">
+    بالتوفيق في الامتحان! شامل كل أسئلة <span class="ltr">اسئلة المقالي.pdf</span> و <span class="ltr">bank devices.pdf</span> (95 MCQ + 13 T/F).
+  </footer>
+
+  <!-- In-page Confirm Modal -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="card-soft max-w-sm w-full p-5 space-y-4 shadow-xl">
+      <h3 class="font-bold text-base">تأكيد تصفير التقدم</h3>
+      <p class="text-sm muted-text">هتمسح كل إجاباتك وعلامات الحفظ وتبدأ من الأول؟</p>
+      <div class="flex items-center justify-end gap-2">
+        <button id="cancelResetBtn" type="button" class="px-3.5 py-2 rounded-xl text-sm font-semibold sub-surface">إلغاء</button>
+        <button id="confirmResetBtn" type="button" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700">أيوه امسح</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // ===================== DATA =====================
+    const ESSAY_DATA = [
+      { id: 'e1', title: '1- Calibration', enPoints: ['Verify the device meets manufacturer’s specifications.', 'Ensure measurement accuracy.', 'Reduce factors that cause inaccurate measurements.'], arPoints: ['التحقق من أن الجهاز يتوافق مع مواصفات الشركة المصنعة.', 'التأكد من دقة قياس الجهاز.', 'تقليل العوامل التي قد تسبب قياسات غير دقيقة.'], tip: 'Specifications / Accuracy / Reduce inaccuracy' },
+      { id: 'e2', title: '2- Digital storage oscilloscopes (DSOs)', enPoints: ['Capture and display single-event (transient) signals.', 'Store waveform information in digital (binary) form.', 'Waveforms can be archived, printed, and processed.'], arPoints: ['يلتقط ويعرض الأحداث العابرة التي قد تحدث مرة واحدة فقط.', 'معلومات الشكل الموجي مخزنة في شكل رقمي (قيم ثنائية).', 'يمكن أرشفتها وطباعتها ومعالجتها.'], tip: 'Single-event + Digital binary + Archive/Print/Process' },
+      { id: 'e3', title: '3- ECG simulator', enPoints: ['Patient simulators model human physiology (vital signs and clinical symptoms).', 'Capable of simulating: ECG waveforms, arrhythmias, and pacemaker waveforms.'], arPoints: ['نموذج لفسيولوجيا الإنسان مثل العلامات الحيوية والأعراض السريرية.', 'يحاكي: أشكال موجة القلب، عدم انتظام ضربات القلب، والأشكال الموجية لجهاز تنظيم ضربات القلب.'], tip: 'ECG / Arrhythmias / Pacemaker' },
+      { id: 'e4', title: '4- Infusion pump analyzer', enPoints: ['Verifies the accuracy and speed of infusion pumps.', 'Checks that the pump delivers the required flow rate.'], arPoints: ['التحقق من دقة وسرعة أداء أجهزة الضخ.', 'التحقق من أن الجهاز يضخ معدل التدفق المطلوب.'], tip: 'Accuracy + Speed + Flow rate' },
+      { id: 'e5', title: '5- SpO2 analyzer', enPoints: ['Tests the patient monitor or pulse oximeter.', 'Generates a light signal to test the electronic circuits of the pulse oximeter.'], arPoints: ['يستخدم لاختبار شاشة متابعة المريض أو جهاز قياس نسبة الأكسجين بالدم.', 'يولّد إشارة ضوئية لاختبار الدوائر الإلكترونية بالجهاز.'], tip: 'Light signal to test pulse oximeter circuits' },
+      { id: 'e6', title: '6- Problems associated with infusion pump', enPoints: ['Air embolism', 'Free flow or siphonage', 'Occlusion', 'Bolus'], arPoints: ['دخول هواء للوريد (Air embolism)', 'التدفق الحر أو السحب بالجاذبية (Free flow / siphonage)', 'انسداد (Occlusion)', 'جرعة زائدة مفاجئة (Bolus)'], tip: 'Air / Free flow / Occlusion / Bolus' },
+      { id: 'e7', title: '7- Electrosurgery unit (ESU) analyzer', enPoints: ['Tests electrosurgical units, checks circuits and safety features.', 'Accurately measures: generator output performance, patient contact quality, and high-frequency leakage.'], arPoints: ['يختبر أجهزة الجراحة الكهربائية ويفحص الدوائر وخصائص السلامة.', 'يقيس بدقة: أداء المولدات الكهربائية، جودة الاتصال مع المريض، والتسريب عند الترددات العالية.'], tip: 'Generator output / Contact quality / HF leakage' },
+      { id: 'e8', title: '8- Electrical safety analyzer', enPoints: ['A device dedicated to various electrical safety tests.', 'Verifies that the device under test (DUT) complies with electrical safety requirements.'], arPoints: ['جهاز مخصص لمجموعة متنوعة من اختبارات السلامة الكهربائية.', 'التحقق من أن الجهاز قيد الاختبار يتوافق مع متطلبات السلامة الكهربية.'], tip: 'Electrical safety tests → DUT compliance' }
+    ];
+
+    const KEYWORDS_DATA = [
+      { cat: 'عام و DMM', kw: 'manufacturer’s specifications', ans: 'Calibration', ar: 'مطابقة مواصفات المصنّع' },
+      { cat: 'عام و DMM', kw: 'not industry specific', ans: 'General Test Equipment', ar: 'معدات اختبار عامة' },
+      { cat: 'عام و DMM', kw: 'mechanical equipment testing', ans: 'mechanical equipment', ar: 'اختبار المعدات الميكانيكية' },
+      { cat: 'عام و DMM', kw: 'create signals and capture responses', ans: 'a&c (Electrical & electronic)', ar: 'توليد إشارات والتقاط الاستجابة' },
+      { cat: 'عام و DMM', kw: 'Ohmmeter measure', ans: 'Resistance', ar: 'الأوميتر يقيس المقاومة' },
+      { cat: 'عام و DMM', kw: 'DMMs resolution', ans: '16 bits', ar: 'دقة المالتيميتر الرقمي' },
+      { cat: 'عام و DMM', kw: 'DMM sounds', ans: 'continuity', ar: 'وضع الصفارة' },
+      { cat: 'عام و DMM', kw: 'after input has been switched', ans: 'switch time', ar: 'زمن تبديل المدخل' },
+      { cat: 'عام و DMM', kw: 'basic time required to make measurement', ans: 'signal measure time', ar: 'زمن القياس الأساسي' },
+      { cat: 'عام و DMM', kw: 'applied to input ... settle', ans: 'settling time', ar: 'زمن الاستقرار' },
+      { cat: 'عام و DMM', kw: 'auto-range / zero the meter', ans: 'auto-zero time', ar: 'زمن التصفير التلقائي' },
+      { cat: 'عام و DMM', kw: 'automatic or computer control', ans: 'ADC calibration time', ar: 'زمن معايرة الـ ADC' },
+      { cat: 'عام و DMM', kw: 'alternating current (AC) symbol', ans: 'squiggly line', ar: 'خط متعرج (~)' },
+      { cat: 'عام و DMM', kw: 'direct current (DC) symbol', ans: 'c&d (solid & dashed)', ar: 'خط متصل ومتقطع' },
+      { cat: 'عام و DMM', kw: 'building blocks of DMM', ans: 'A/D, attenuator, counter', ar: 'المكونات الأساسية' },
+      { cat: 'عام و DMM', kw: 'Resistance is measured using', ans: 'constant current source', ar: 'مصدر تيار ثابت' },
+      { cat: 'عام و DMM', kw: 'connected in ... potential difference', ans: 'Parallel', ar: 'توصيل على التوازي' },
+      { cat: 'عام و DMM', kw: 'multimeter should have ... resistance', ans: 'Very high', ar: 'مقاومة عالية جداً' },
+      { cat: 'عام و DMM', kw: 'sensitivity of a multimeter', ans: 'kΩ/V', ar: 'وحدة الحساسية' },
+      { cat: 'الأوسيلوسكوب و DSO', kw: 'most accurate device for voltage', ans: 'oscilloscope', ar: 'أدق جهاز لقياس الجهد' },
+      { cat: 'الأوسيلوسكوب و DSO', kw: 'horizontal plates / sweep generator', ans: 'Sawtooth wave', ar: 'موجة سن المنشار' },
+      { cat: 'الأوسيلوسكوب و DSO', kw: 'fast ... plotter', ans: 'fast x-y plotter', ar: 'راسم سريع x-y' },
+      { cat: 'الأوسيلوسكوب و DSO', kw: 'heart of oscilloscope', ans: 'Screen', ar: 'الشاشة / CRT' },
+      { cat: 'الأوسيلوسكوب و DSO', kw: 'zinc silicate fluorescent screen', ans: 'Green color', ar: 'اللون الأخضر' },
+      { cat: 'الأوسيلوسكوب و DSO', kw: 'voltage of waveform (division)', ans: 'Peak to peak voltage', ar: 'جهد قمة لقمة' },
+      { cat: 'الأوسيلوسكوب و DSO', kw: 'DSO 3 modes', ans: 'Store, Roll, Hold or Save', ar: 'أوضاع الـ DSO الثلاثة' },
+      { cat: 'الأوسيلوسكوب و DSO', kw: 'analog signal digitized using', ans: 'A/D converter', ar: 'محول تناظري لرقمي' },
+      { cat: 'الأوسيلوسكوب و DSO', kw: 'data displayed (DSO)', ans: 'microprocessor', ar: 'عرض البيانات عبر معالج' },
+      { cat: 'الأوسيلوسكوب و DSO', kw: 'volts/div', ans: 'vertical', ar: 'المحور الرأسي' },
+      { cat: 'الأوسيلوسكوب و DSO', kw: 'sec/div', ans: 'horizontal', ar: 'المحور الأفقي (الزمن)' },
+      { cat: 'الأوسيلوسكوب و DSO', kw: 'stabilize repeated signal', ans: 'trigger', ar: 'تثبيت الإشارة' },
+      { cat: 'الأوسيلوسكوب و DSO', kw: 'network of lines', ans: 'Graticule', ar: 'شبكة الخطوط' },
+      { cat: 'محاكي المريض و SpO2', kw: 'modeling of human physiology', ans: 'patient simulator', ar: 'محاكي المريض' },
+      { cat: 'محاكي المريض و SpO2', kw: 'Function of ECG', ans: 'show heart signals', ar: 'عرض إشارات القلب' },
+      { cat: 'محاكي المريض و SpO2', kw: 'related wave groups', ans: 'Arrhythmias simulation', ar: 'عدم انتظام الضربات' },
+      { cat: 'محاكي المريض و SpO2', kw: 'TV Paced waveforms', ans: 'Pacemaker', ar: 'منظم ضربات القلب' },
+      { cat: 'محاكي المريض و SpO2', kw: 'Cardiac output techniques', ans: 'a,b&c (Fick, Doppler, Bio)', ar: 'طرق قياس النتاج القلبي' },
+      { cat: 'محاكي المريض و SpO2', kw: 'pressure leak test on a monitor', ans: 'without monitor', ar: 'بدون المونيتور الأول' },
+      { cat: 'محاكي المريض و SpO2', kw: 'red LEDs ... bottom', ans: 'on', ar: 'الليدات بالأسفل' },
+      { cat: 'محاكي المريض و SpO2', kw: 'test SpO2 under ... light', ans: 'any', ar: 'تحت أي إضاءة' },
+      { cat: 'محاكي المريض و SpO2', kw: 'optically through an', ans: 'artificial finger', ar: 'الإصبع الصناعي' },
+      { cat: 'محاكي المريض و SpO2', kw: 'not used for more than a month', ans: 'keep it in charger', ar: 'اتركه على الشاحن' },
+      { cat: 'محاكي المريض و SpO2', kw: 'methemoglobin', ans: 'SpMet', ar: 'ميثيموغلوبين (تصحيح البنك)' },
+      { cat: 'مضخة المحاليل', kw: '3-8 mL of air per kg', ans: 'Air Embolism', ar: 'انسداد هوائي بالدم' },
+      { cat: 'مضخة المحاليل', kw: 'higher than 300mm / roller clamp', ans: 'Free Flow or Siphonage', ar: 'تدفق حر بالجاذبية' },
+      { cat: 'مضخة المحاليل', kw: 'delivery volume time periods', ans: '20 min and 2hour', ar: 'مدة اختبار الدقة' },
+      { cat: 'مضخة المحاليل', kw: 'temperature difference (flow)', ans: 'Mass', ar: 'فرق الحرارة' },
+      { cat: 'مضخة المحاليل', kw: 'inserted air bubble (flow)', ans: 'Bubble tracking', ar: 'تتبع فقاعة هواء' },
+      { cat: 'مضخة المحاليل', kw: 'certain volume over certain time', ans: 'Volumetric', ar: 'حجم خلال زمن' },
+      { cat: 'مضخة المحاليل', kw: 'set line pressure (flow)', ans: 'Pressure based', ar: 'ضغط الخط' },
+      { cat: 'مضخة المحاليل', kw: 'syringe plunger over time', ans: 'Displacement of syringe plunger', ar: 'إزاحة مكبس السرنجة' },
+      { cat: 'ESU', kw: 'cut, coagulate, desiccate, fulgurate', ans: 'ESU', ar: 'الجراحة الكهربائية' },
+      { cat: 'ESU', kw: 'Electrosurgery Modes', ans: 'a&b (monopolar & bipolar)', ar: 'أحادي وثنائي القطب' },
+      { cat: 'ESU', kw: 'resistive load / watts or HF current', ans: 'Generator Output Test', ar: 'اختبار خرج المولد' },
+      { cat: 'ESU', kw: 'without energizing / one or both pads', ans: 'Basic Contact Quality Monitor', ar: 'جودة تلامس المريض' },
+      { cat: 'ESU', kw: 'frequencies exceeding ... kHz', ans: '400', ar: 'فوق 400 كيلوهرتز' },
+      { cat: 'ESU', kw: 'does not overheat', ans: 'ventilation', ar: 'تهوية جيدة' },
+      { cat: 'ESU', kw: 'before replacing fuses', ans: 'disconnect the power source', ar: 'افصل الطاقة أولاً' },
+      { cat: 'السلامة الكهربائية', kw: 'tests except', ans: 'Basic (Wi-Fi) leakage', ar: 'تسريب واي فاي غير موجود' },
+      { cat: 'السلامة الكهربائية', kw: 'DUT_L1', ans: 'live condition', ar: 'حالة التوصيل الحي' },
+      { cat: 'السلامة الكهربائية', kw: 'DUT_L2', ans: 'natural condition', ar: 'الحالة الطبيعية' },
+      { cat: 'السلامة الكهربائية', kw: 'Point-to-Point function', ans: 'resistance and low current', ar: 'المقاومة والتيار المنخفض' },
+      { cat: 'السلامة الكهربائية', kw: 'true rms measurements', ans: 'measuring leakage current', ar: 'قياس تيار التسريب' }
+    ];
+
+    // ALL 95 EXACT MCQs FROM bank devices.pdf
+    const MCQ_DATA = [
+      { id: 1, cat: 'عام و DMM', q: '…………………. is the process of verifying that a device is within the manufacturer’s specifications for certain measurement capabilities.', kw: 'manufacturer’s specifications', ar: 'التحقق من أن الجهاز ضمن مواصفات المصنّع.', opts: ['Testing', 'Calibration', 'General testing', 'General calibration'], ans: 1, exp: 'مواصفات المصنّع = Calibration.' },
+      { id: 2, cat: 'عام و DMM', q: '…………………. is not industry specific and is typically used for the measurement, analysis or simulation of a broad range of physical properties or component level troubleshooting.', kw: 'not industry specific', ar: 'معدات ليست مخصصة لصناعة واحدة لقياس وتحليل خصائص فيزيائية متنوعة.', opts: ['General Test Equipment', 'General Basic Equipment', 'Test equipment', 'Basic equipment'], ans: 0, exp: 'General Test Equipment.' },
+      { id: 3, cat: 'عام و DMM', q: '…………………. is used to measure, test, analyze, control, calibrate, display and record data in a wide range of mechanical equipment testing situations.', kw: 'mechanical equipment testing', ar: 'لقياس واختبار وتحليل البيانات في المعدات الميكانيكية.', opts: ['Electrical equipment', 'mechanical equipment', 'electronic equipment', 'a&c'], ans: 1, exp: 'mechanical equipment.' },
+      { id: 4, cat: 'عام و DMM', q: '………………… is used to create signals and capture responses from electronic devices under test (DUTs).', kw: 'create signals and capture responses', ar: 'توليد إشارات والتقاط الاستجابة من الأجهزة الإلكترونية تحت الاختبار.', opts: ['Electrical equipment', 'mechanical equipment', 'electronic equipment', 'a&c'], ans: 3, exp: 'الإجابة a&c (المعدات الكهربائية والإلكترونية).' },
+      { id: 5, cat: 'عام و DMM', q: 'Ohmmeter measure ……………', kw: 'Ohmmeter', ar: 'الأوميتر يقيس ماذا؟', opts: ['Resistance', 'Volt', 'current', 'Inductance'], ans: 0, exp: 'Resistance (المقاومة).' },
+      { id: 6, cat: 'عام و DMM', q: 'A multi-meter or a multitester is a ………………….', kw: 'multi-meter or multitester', ar: 'المالتيميتر يعتبر من المعدات:', opts: ['Electrical equipment', 'mechanical equipment', 'electronic equipment', 'a&c'], ans: 2, exp: 'electronic equipment.' },
+      { id: 7, cat: 'عام و DMM', q: 'Typically for DMMs resolution levels of …………….. bits are generally used.', kw: 'resolution ... bits', ar: 'دقة المالتيميتر الرقمي المعتادة كام بت؟', opts: ['12', '18', '16', '20'], ans: 2, exp: '16 bits.' },
+      { id: 8, cat: 'عام و DMM', q: 'When in this mode, the DMM sounds when two points are connected to each other.', kw: 'DMM sounds', ar: 'يصدر المالتيميتر صوتاً عند توصيل نقطتين ببعض.', opts: ['continuity', 'resistance', 'volt', 'current'], ans: 0, exp: 'continuity (وضع الصفارة).' },
+      { id: 9, cat: 'عام و DMM', q: 'Is the time required for the instrument to settle after the input has been switched.', kw: 'input has been switched', ar: 'الوقت المطلوب للاستقرار بعد تبديل المدخل.', opts: ['settling time', 'switch time', 'signal measure time', 'auto-zero time'], ans: 1, exp: 'switch time.' },
+      { id: 10, cat: 'عام و DMM', q: 'This is the basic time required to make the measurement itself.', kw: 'measurement itself', ar: 'الوقت الأساسي لإجراء القياس نفسه.', opts: ['settling time', 'switch time', 'signal measure time', 'auto-zero time'], ans: 2, exp: 'signal measure time.' },
+      { id: 11, cat: 'عام و DMM', q: 'Once the value to be measured has been applied to the input, a certain time will be required for it to settle.', kw: 'applied to input ... settle', ar: 'الوقت المطلوب لاستقرار القيمة بعد تطبيقها على المدخل.', opts: ['settling time', 'switch time', 'signal measure time', 'auto-zero time'], ans: 0, exp: 'settling time.' },
+      { id: 12, cat: 'عام و DMM', q: 'When auto-range is selected, or range changes are made, it is necessary to zero the meter to ensure accuracy.', kw: 'auto-range / zero the meter', ar: 'تصفير الجهاز عند اختيار auto-range أو تغيير المدى.', opts: ['settling time', 'switch time', 'signal measure time', 'auto-zero time'], ans: 3, exp: 'auto-zero time.' },
+      { id: 13, cat: 'عام و DMM', q: 'In some DMMs a calibration is periodically performed. This must be accounted for, especially where measurements are taken under automatic or computer control.', kw: 'automatic or computer control', ar: 'معايرة دورية خاصة عند التحكم التلقائي أو بالكمبيوتر.', opts: ['settling time', 'switch time', 'ADC calibration time', 'auto-zero time'], ans: 2, exp: 'ADC calibration time.' },
+      { id: 14, cat: 'عام و DMM', q: 'Stands for alternating current (AC) in multi-meter symbols.', kw: 'alternating current (AC)', ar: 'رمز التيار المتردد AC.', opts: ['c&d', 'squiggly line', 'solid line', 'dashed line'], ans: 1, exp: 'squiggly line (~).' },
+      { id: 15, cat: 'عام و DMM', q: 'You use these settings when you are measuring a circuit with direct current in multi-meter symbols.', kw: 'direct current', ar: 'رمز التيار المستمر DC.', opts: ['c&d', 'squiggly line', 'solid line', 'dashed line'], ans: 0, exp: 'c&d (solid & dashed line).' },
+      { id: 16, cat: 'عام و DMM', q: 'Digital multimeter is used for _________', kw: 'Digital multimeter is used for', ar: 'المالتيميتر الرقمي يستخدم لقياس:', opts: ['measuring a.c. and d.c. current, voltage and resistance', 'measuring a.c. current and voltage', 'measuring d.c. current and resistance', 'measuring a.c. voltage and resistance'], ans: 0, exp: 'يقيس تيار وجهد AC و DC والمقاومة.' },
+      { id: 17, cat: 'عام و DMM', q: 'Analog multimeters require power supply.', kw: 'Analog ... power supply', ar: 'المالتيميتر التناظري يحتاج مصدر طاقة.', opts: ['True', 'False'], ans: 1, exp: 'False — لا يحتاج مصدر طاقة.' },
+      { id: 18, cat: 'عام و DMM', q: 'Output of a digital multimeter is _________', kw: 'Output of a digital multimeter', ar: 'خرج المالتيميتر الرقمي هو:', opts: ['mechanical', 'optical', 'electrical', 'analog'], ans: 2, exp: 'electrical signal.' },
+      { id: 19, cat: 'عام و DMM', q: 'Basic building blocks of digital multimeter are _________', kw: 'Basic building blocks', ar: 'المكونات الأساسية للمالتيميتر الرقمي:', opts: ['oscillator, amplifier', 'diode, op amp', 'rectifier, schmitt trigger', 'A/D, attenuator, counter'], ans: 3, exp: 'A/D, attenuator, counter.' },
+      { id: 20, cat: 'عام و DMM', q: 'Resistance is measured using _________', kw: 'Resistance is measured', ar: 'تقاس المقاومة باستخدام:', opts: ['constant current source', 'constant voltage source', 'variable current source', 'variable voltage source'], ans: 0, exp: 'constant current source.' },
+      { id: 21, cat: 'عام و DMM', q: 'A multimeter is connected in a ………….. with the circuit component as which potential difference is to be measured.', kw: 'potential difference', ar: 'يوصل المالتيميتر ... لقياس فرق الجهد.', opts: ['Parallel', 'Series', 'Series or parallel', 'None of the above'], ans: 0, exp: 'Parallel (على التوازي).' },
+      { id: 22, cat: 'عام و DMM', q: 'multimeter should have ………. resistance', kw: 'should have ... resistance', ar: 'مقاومة المالتيميتر يجب أن تكون:', opts: ['Zero', 'Very high', 'Very low', 'None of the above'], ans: 1, exp: 'Very high.' },
+      { id: 23, cat: 'عام و DMM', q: 'The sensitivity of a multimeter is given in ……………..', kw: 'sensitivity', ar: 'وحدة حساسية المالتيميتر:', opts: ['Ω', 'Amperes', 'kΩ/V', 'none of the above'], ans: 2, exp: 'kΩ/V.' },
+      { id: 24, cat: 'عام و DMM', q: 'Two multimeters A and B have sensitivities of 10 kΩ/V and 30 kΩ/V respectively. Then …………..', kw: '10 kΩ/V and 30 kΩ/V', ar: 'مالتيميتر A حساسيته 10 و B حساسيته 30، أيهما أكثر حساسية؟', opts: ['Multimeter A is more sensitive', 'Multimeter B is more sensitive', 'Both are equally sensitive', 'None of the above'], ans: 1, exp: 'الأعلى رقم هو الأكثر حساسية (B).' },
+      { id: 25, cat: 'الأوسيلوسكوب و DSO', q: 'The most accurate device for measuring voltage is ………….', kw: 'most accurate ... voltage', ar: 'أدق جهاز لقياس الجهد:', opts: ['Voltmeter', 'Multimeter', 'oscilloscope'], ans: 2, exp: 'oscilloscope.' },
+      { id: 26, cat: 'الأوسيلوسكوب و DSO', q: 'The horizontal plates of an oscilloscope are supplied with …………. to observe the waveform of signal.', kw: 'horizontal plates', ar: 'تُغذّى الألواح الأفقية للأوسيلوسكوب بموجة:', opts: ['Sinusoidal wave', 'Cosine wave', 'Sawtooth wave', 'None of the above'], ans: 2, exp: 'Sawtooth wave.' },
+      { id: 27, cat: 'الأوسيلوسكوب و DSO', q: 'An oscilloscope is used to measure ………….', kw: 'oscilloscope is used to measure', ar: 'الأوسيلوسكوب يستخدم لقياس:', opts: ['Voltage', 'Frequency', 'Phase', 'All of above'], ans: 3, exp: 'All of above.' },
+      { id: 28, cat: 'الأوسيلوسكوب و DSO', q: 'Oscilloscope gives __________', kw: 'Oscilloscope gives', ar: 'الأوسيلوسكوب يعطي تمثيلاً ... للإشارة.', opts: ['actual representation', 'visual representation', 'approximate representation', 'incorrect representation'], ans: 1, exp: 'visual representation (مرئي).' },
+      { id: 29, cat: 'الأوسيلوسكوب و DSO', q: 'Oscilloscope is __________', kw: 'Oscilloscope is', ar: 'الأوسيلوسكوب أساساً عبارة عن:', opts: ['a ohmmeter', 'an ammeter', 'a voltmeter', 'a multimeter'], ans: 2, exp: 'a voltmeter.' },
+      { id: 30, cat: 'الأوسيلوسكوب و DSO', q: 'Electron beam is deflected in __________', kw: 'Electron beam is deflected', ar: 'ينحرف شعاع الإلكترونات في كام اتجاه؟', opts: ['1 direction', '4 directions', '3 directions', '2 directions'], ans: 3, exp: '2 directions (X و Y).' },
+      { id: 31, cat: 'الأوسيلوسكوب و DSO', q: 'Oscilloscope is a __________', kw: 'plotter', ar: 'الأوسيلوسكوب هو:', opts: ['fast x-y plotter', 'slow x-y plotter', 'medium x-y plotter', 'not a plotter'], ans: 0, exp: 'fast x-y plotter.' },
+      { id: 32, cat: 'الأوسيلوسكوب و DSO', q: 'Oscilloscope can’t display micro seconds time.', kw: 'can’t display micro seconds', ar: 'الأوسيلوسكوب لا يستطيع عرض زمن بالميكروثانية.', opts: ['True', 'False'], ans: 1, exp: 'False — يعرض ميكرو ونانوثانية.' },
+      { id: 33, cat: 'الأوسيلوسكوب و DSO', q: 'Screen is the heart of oscilloscope.', kw: 'heart of oscilloscope', ar: 'الشاشة هي قلب الأوسيلوسكوب.', opts: ['True', 'False'], ans: 0, exp: 'True.' },
+      { id: 34, cat: 'الأوسيلوسكوب و DSO', q: 'Typically oscilloscope represents __________', kw: 'Typically oscilloscope represents', ar: 'يمثل الأوسيلوسكوب عادةً:', opts: ['current and time', 'resistance and time', 'voltage and time', 'power and time'], ans: 2, exp: 'voltage and time.' },
+      { id: 35, cat: 'الأوسيلوسكوب و DSO', q: 'Oscilloscope gives visual representation of time varying signals. The display of the signal is:', kw: 'display of the signal', ar: 'عرض الإشارة يكون:', opts: ['One dimensional', 'Two dimensional', 'Three dimensional', 'Four dimensional'], ans: 1, exp: 'Two dimensional.' },
+      { id: 36, cat: 'الأوسيلوسكوب و DSO', q: 'Principally oscilloscope is a', kw: 'Principally oscilloscope', ar: 'من حيث المبدأ الأوسيلوسكوب هو:', opts: ['Ammeter', 'Voltmeter', 'Wattmeter', 'Watt-hour meter'], ans: 1, exp: 'Voltmeter.' },
+      { id: 37, cat: 'الأوسيلوسكوب و DSO', q: 'The sweep generator of an oscilloscope is used to produce:', kw: 'sweep generator', ar: 'مولد المسح ينتج:', opts: ['Sinusoidal voltage for horizontal deflection', 'Saw tooth voltage for vertical deflection', 'Sinusoidal voltage for vertical deflection', 'Saw tooth voltage for horizontal deflection'], ans: 3, exp: 'Saw tooth للمسح الأفقي.' },
+      { id: 38, cat: 'الأوسيلوسكوب و DSO', q: 'Which part is called as heart of oscilloscope?', kw: 'heart of oscilloscope', ar: 'أي جزء يسمى قلب الأوسيلوسكوب؟', opts: ['Screen', 'Sweep generator', 'Trigger circuit', 'Amplifier'], ans: 0, exp: 'Screen.' },
+      { id: 39, cat: 'الأوسيلوسكوب و DSO', q: 'The light emitted by the zinc silicate coated fluorescent screen of cathode ray tube is usually of:', kw: 'zinc silicate', ar: 'لون الضوء الصادر من شاشة سيليكات الزنك:', opts: ['Green color', 'Yellow color', 'Blue color', 'White color'], ans: 0, exp: 'Green color.' },
+      { id: 40, cat: 'الأوسيلوسكوب و DSO', q: 'If the bombardment of electrons ceases (signal becomes zero), the light emitted by the screen will:', kw: 'bombardment of electrons ceases', ar: 'عند توقف الإلكترونات، الضوء الصادر من الشاشة:', opts: ['Disappear immediately', 'Persist for some time then it will disappear', 'Will not disappear at all', 'None of these'], ans: 1, exp: 'يستمر لفترة قصيرة ثم يختفي.' },
+      { id: 41, cat: 'الأوسيلوسكوب و DSO', q: 'In terms of the division on screen, the voltage of the waveform in oscilloscope is:', kw: 'division on screen', ar: 'الجهد المحسوب من المربعات على الشاشة:', opts: ['Average voltage', 'RMS voltage', 'Peak to peak voltage', 'Maximum voltage'], ans: 2, exp: 'Peak to peak voltage.' },
+      { id: 42, cat: 'الأوسيلوسكوب و DSO', q: 'What is the main advantage of using a digital storage oscilloscope?', kw: 'main advantage ... DSO', ar: 'الميزة الرئيسية للأوسيلوسكوب الرقمي DSO:', opts: ['uses digital storage', 'uses analog storage', 'uses mixed mode storage', 'uses disc storage'], ans: 0, exp: 'uses digital storage.' },
+      { id: 43, cat: 'الأوسيلوسكوب و DSO', q: 'The memory of a digital storage oscilloscope is limited.', kw: 'memory ... limited', ar: 'ذاكرة الـ DSO محدودة.', opts: ['True', 'False'], ans: 1, exp: 'False (حسب البنك).' },
+      { id: 44, cat: 'الأوسيلوسكوب و DSO', q: 'The waveform is stored in _________', kw: 'waveform is stored in', ar: 'تخزَّن الموجة في DSO في صورة:', opts: ['compressed form', 'analog form', 'digital form', 'mixed form'], ans: 2, exp: 'digital form.' },
+      { id: 45, cat: 'الأوسيلوسكوب و DSO', q: 'Power requirement (DSO) is _________', kw: 'Power requirement', ar: 'استهلاك الطاقة في الـ DSO:', opts: ['low', 'high', 'medium', 'zero'], ans: 0, exp: 'low.' },
+      { id: 46, cat: 'الأوسيلوسكوب و DSO', q: 'The stored image can be displayed _________', kw: 'stored image ... displayed', ar: 'يمكن عرض الصورة المخزنة لمدة:', opts: ['for a limited time', 'for infinite time', 'for zero time', 'for an intermediate time'], ans: 1, exp: 'for infinite time.' },
+      { id: 47, cat: 'الأوسيلوسكوب و DSO', q: 'The analog signal is digitized using _________', kw: 'digitized using', ar: 'تحويل الإشارة التناظرية لرقمية يتم بـ:', opts: ['D/A converter', 'Oscillator', 'A/D converter', 'Rectifier'], ans: 2, exp: 'A/D converter.' },
+      { id: 48, cat: 'الأوسيلوسكوب و DSO', q: 'How is the data displayed (DSO)?', kw: 'data displayed', ar: 'كيف تُعرض البيانات في الـ DSO؟', opts: ['through a screen', 'through a computer', 'through an FPGA', 'through a microprocessor'], ans: 3, exp: 'through a microprocessor.' },
+      { id: 49, cat: 'الأوسيلوسكوب و DSO', q: 'A digital storage oscilloscope has _________', kw: 'DSO has ... modes', ar: 'كام وضع تشغيل في الـ DSO؟', opts: ['3 modes', '2 modes', '4 modes', '5 modes'], ans: 0, exp: '3 modes (Store, Roll, Hold/Save).' },
+      { id: 50, cat: 'الأوسيلوسكوب و DSO', q: 'A type of electronic test instrument that allows the observation of the change of an electrical signal over time against a calibrated scale.', kw: 'observation of the change ... over time', ar: 'جهاز يراقب تغير الإشارة الكهربائية مع الزمن.', opts: ['ECG', 'DMM', 'oscilloscope', 'DVOM'], ans: 2, exp: 'oscilloscope.' },
+      { id: 51, cat: 'الأوسيلوسكوب و DSO', q: 'This is the attenuation or amplification of the signal. Use the volts/div control to adjust the amplitude.', kw: 'volts/div', ar: 'التحكم في السعة عبر volts/div.', opts: ['Graticule', 'vertical', 'horizontal', 'trigger'], ans: 1, exp: 'vertical.' },
+      { id: 52, cat: 'الأوسيلوسكوب و DSO', q: 'This is the time base. Use the sec/div control to set the amount of time per division represented.', kw: 'sec/div', ar: 'قاعدة الزمن عبر sec/div.', opts: ['Graticule', 'vertical', 'horizontal', 'trigger'], ans: 2, exp: 'horizontal.' },
+      { id: 53, cat: 'الأوسيلوسكوب و DSO', q: 'Used to stabilize a repeated signal or single event.', kw: 'stabilize', ar: 'تثبيت الإشارة المتكررة أو الحدث الواحد.', opts: ['Graticule', 'vertical', 'horizontal', 'trigger'], ans: 3, exp: 'trigger.' },
+      { id: 54, cat: 'الأوسيلوسكوب و DSO', q: 'A network of lines representing meridians and parallels on the screen of an oscilloscope, used as a measuring scale.', kw: 'network of lines', ar: 'شبكة الخطوط على شاشة الأوسيلوسكوب.', opts: ['Graticule', 'vertical', 'horizontal', 'trigger'], ans: 0, exp: 'Graticule.' },
+      { id: 55, cat: 'محاكي المريض و SpO2', q: '…………………. is the modeling of the human physiology such as vital signs, clinical signs and symptoms.', kw: 'human physiology', ar: 'نموذج لفسيولوجيا الإنسان والعلامات الحيوية.', opts: ['ECG', 'patient', 'patient simulator', 'Spo2'], ans: 2, exp: 'patient simulator.' },
+      { id: 56, cat: 'محاكي المريض و SpO2', q: 'Function of ECG ………………….', kw: 'Function of ECG', ar: 'وظيفة رسم القلب ECG:', opts: ['Control heart signals', 'show heart signals', 'silence heart signals', 'create heart signals'], ans: 1, exp: 'show heart signals.' },
+      { id: 57, cat: 'محاكي المريض و SpO2', q: 'All ……………… simulations are grouped into related wave groups.', kw: 'related wave groups', ar: 'محاكيات ... مجمعة في مجموعات موجات مترابطة.', opts: ['Arrhythmias simulation', 'Pacemaker', 'Normal Sinus Rhythm simulation', 'a&c'], ans: 0, exp: 'Arrhythmias simulation.' },
+      { id: 58, cat: 'محاكي المريض و SpO2', q: '………………… can adjust the amplitude of all TV Paced waveforms.', kw: 'TV Paced waveforms', ar: 'يعدّل سعة موجات TV Paced.', opts: ['Arrhythmias simulation', 'Pacemaker', 'Normal Sinus Rhythm simulation', 'a&c'], ans: 1, exp: 'Pacemaker.' },
+      { id: 59, cat: 'محاكي المريض و SpO2', q: 'Cardiac output measurement devices that use different techniques are:', kw: 'Cardiac output', ar: 'طرق قياس النتاج القلبي:', opts: ['Fick dye injection', 'Doppler ultrasonography', 'Bio-impedance', 'a,b&C'], ans: 3, exp: 'a,b&C (كلهم).' },
+      { id: 60, cat: 'محاكي المريض و SpO2', q: 'Before you do a pressure leak test on a monitor, do the pressure leak test ………………….', kw: 'pressure leak test', ar: 'قبل عمل اختبار تسريب الضغط على المونيتور، اعمله:', opts: ['without monitor', 'with monitor', 'with the nurse', 'a&c'], ans: 0, exp: 'without monitor.' },
+      { id: 61, cat: 'محاكي المريض و SpO2', q: 'When you put the oximeter sensor on the artificial finger, make sure the red LEDs are ……………. the bottom.', kw: 'red LEDs', ar: 'تأكد أن الليدات الحمراء تكون ... الأسفل.', opts: ['off', 'in', 'at', 'on'], ans: 3, exp: 'on the bottom.' },
+      { id: 62, cat: 'محاكي المريض و SpO2', q: 'You can ……………… the degree of oxygen saturation in Spo2 parameters.', kw: 'degree of oxygen saturation', ar: 'يمكنك ... درجة تشبع الأكسجين في SpO2.', opts: ['raise only', 'lower only', 'raise or lower', 'no answer'], ans: 2, exp: 'raise or lower.' },
+      { id: 63, cat: 'محاكي المريض و SpO2', q: 'You can test SpO2 under ……………….. light.', kw: 'under ... light', ar: 'يمكن اختبار SpO2 تحت إضاءة:', opts: ['white', 'red', 'yellow', 'any'], ans: 3, exp: 'any light.' },
+      { id: 64, cat: 'محاكي المريض و SpO2', q: 'Some simulators …………… test Massimo Rainbow SpO2.', kw: 'Massimo Rainbow', ar: 'بعض أجهزة المحاكاة ... اختبار Massimo Rainbow.', opts: ['can’t', 'can', 'always', 'no correct answer'], ans: 1, exp: 'can.' },
+      { id: 65, cat: 'محاكي المريض و SpO2', q: 'The manufacturer must be known before you do a pulse oximeter test, optically through an ………………..', kw: 'optically through an', ar: 'الاختبار الضوئي يتم من خلال:', opts: ['real leg', 'real finger', 'artificial finger', 'artificial leg'], ans: 2, exp: 'artificial finger.' },
+      { id: 66, cat: 'محاكي المريض و SpO2', q: 'Oximeter Limits Test:', kw: 'Oximeter Limits Test', ar: 'اختبار حدود الأوكسيميتر يشمل:', opts: ['Oxygen Limits Test', 'Pulse Rate Test', 'Pulse Amplitude Test', 'a,b&C'], ans: 3, exp: 'a,b&C (الثلاثة معاً).' },
+      { id: 67, cat: 'محاكي المريض و SpO2', q: 'Are a series of steps that change the output of the simulator automatically.', kw: 'automatically', ar: 'خطوات تغير خرج المحاكي تلقائياً:', opts: ['Oxygen Limits Test', 'Pulse Rate Test', 'Pulse Amplitude Test', 'Autosequences'], ans: 3, exp: 'Autosequences.' },
+      { id: 68, cat: 'محاكي المريض و SpO2', q: 'If the tester is not to be used for more than a month:', kw: 'more than a month', ar: 'لو الجهاز مش هيُستخدم لأكثر من شهر:', opts: ['remove it from charger', 'keep it in charger', 'get new charger', 'call for new tester'], ans: 1, exp: 'keep it in charger.' },
+      { id: 69, cat: 'محاكي المريض و SpO2', q: 'is a breakthrough measurement that allows clinicians to noninvasively and continuously monitor levels of methemoglobin in the blood.', kw: 'methemoglobin', ar: 'قياس لمراقبة الميثيموغلوبين في الدم.', opts: ['SpHb', 'SpMet', 'SpCO', 'Leak Test'], ans: 1, exp: 'SpMet (انتبه: البنك كاتب خطأ مطبعي d لكن Bold هو b).' },
+      { id: 70, cat: 'مضخة المحاليل', q: '…………………. is an instrument to accurately and swiftly verify the performance of infusion devices.', kw: 'verify ... infusion devices', ar: 'جهاز للتحقق من أداء أجهزة ضخ المحاليل.', opts: ['Air Embolism', 'Free Flow or Siphonage', 'Infusion Pump Analyzer', 'a&b'], ans: 2, exp: 'Infusion Pump Analyzer.' },
+      { id: 71, cat: 'مضخة المحاليل', q: 'most infusion devices incorporate detecting warnings and alarm systems including:', kw: 'alarm systems', ar: 'أنظمة الإنذار في مضخات المحاليل تشمل:', opts: ['air in tube', 'excessive upstream pressure', 'syringe empty', 'a,b&c'], ans: 3, exp: 'a,b&c (الكل).' },
+      { id: 72, cat: 'مضخة المحاليل', q: 'Air in the tubing can be dangerous to the patient if it gets into the blood as approximately 3-8mL of air per kg can cause cardiac arrest.', kw: '3-8mL of air per kg', ar: '3-8 مل هواء/كجم تسبب توقف القلب.', opts: ['Air Embolism', 'Free Flow or Siphonage', 'Infusion Pump Analyzer', 'a&b'], ans: 0, exp: 'Air Embolism.' },
+      { id: 73, cat: 'مضخة المحاليل', q: 'If the pump is higher than 300mm above the patient’s heart, and the roller clamp is fully open on a basic gravity infusion set-up:', kw: 'higher than 300mm', ar: 'المضخة أعلى من القلب بأكثر من 300 مم مع فتح المشبك.', opts: ['Air Embolism', 'Free Flow or Siphonage', 'Infusion Pump Analyzer', 'a&b'], ans: 1, exp: 'Free Flow or Siphonage.' },
+      { id: 74, cat: 'مضخة المحاليل', q: 'Aim is to measure the accuracy of delivery volume and flow rate over a range of time periods, typically between:', kw: 'time periods', ar: 'الفترة الزمنية المعتادة لاختبار دقة التدفق.', opts: ['20 min and 2hour', '10 min and 2 hour', '20 min and 1 hour', 'no correct answer'], ans: 0, exp: '20 min and 2hour.' },
+      { id: 75, cat: 'مضخة المحاليل', q: 'A Flow is calculated based on temperature difference between two points within the sensor, the greater the temperature difference the lower the flow.', kw: 'temperature difference', ar: 'حساب التدفق من فرق درجة الحرارة.', opts: ['Volumetric', 'Bubble tracking', 'Mass', 'Pressure based'], ans: 2, exp: 'Mass.' },
+      { id: 76, cat: 'مضخة المحاليل', q: 'Flow calculated based on the displacement of an inserted air bubble into the flow sensor part.', kw: 'inserted air bubble', ar: 'حساب التدفق من إزاحة فقاعة هواء.', opts: ['Volumetric', 'Bubble tracking', 'Mass', 'Pressure based'], ans: 1, exp: 'Bubble tracking.' },
+      { id: 77, cat: 'مضخة المحاليل', q: 'Flow calculated after a certain volume has been delivered. The greater the volume over a certain time, the greater the flow.', kw: 'certain volume ... certain time', ar: 'حجم معيّن خلال زمن معيّن.', opts: ['Volumetric', 'Bubble tracking', 'Mass', 'Pressure based'], ans: 0, exp: 'Volumetric.' },
+      { id: 78, cat: 'مضخة المحاليل', q: 'Flow is regulated within the flow sensor to a set line pressure.', kw: 'set line pressure', ar: 'تنظيم التدفق عند ضغط خط محدد.', opts: ['Volumetric', 'Bubble tracking', 'Mass', 'Pressure based'], ans: 3, exp: 'Pressure based.' },
+      { id: 79, cat: 'مضخة المحاليل', q: 'Flow rate is calculated based on volume displaced by the syringe plunger over time.', kw: 'syringe plunger', ar: 'حساب التدفق من إزاحة مكبس السرنجة.', opts: ['Volumetric', 'Bubble tracking', 'Mass', 'Displacement of syringe plunger'], ans: 3, exp: 'Displacement of syringe plunger.' },
+      { id: 80, cat: 'ESU', q: '…………………. application of a high-frequency electric current to biological tissue as a means to cut, coagulate, desiccate, or fulgurate tissue.', kw: 'cut, coagulate, desiccate', ar: 'تطبيق تيار عالي التردد للقطع والتخثر والتجفيف والحرق.', opts: ['ECG', 'ESU', 'EMG', 'EFG'], ans: 1, exp: 'ESU (سطر الإجابة كان محذوف في الملف).' },
+      { id: 81, cat: 'ESU', q: 'Electrosurgery Modes …………………..', kw: 'Electrosurgery Modes', ar: 'أوضاع الجراحة الكهربائية:', opts: ['monopolar', 'bipolar', 'dipolar', 'a&b'], ans: 3, exp: 'a&b (monopolar & bipolar).' },
+      { id: 82, cat: 'ESU', q: 'automate the testing and inspection of the output circuits and safety features of ESUs.', kw: 'testing ... of ESUs', ar: 'أتمتة اختبار دوائر الخرج والسلامة في الـ ESU:', opts: ['ECG analyzer', 'ESU analyzer', 'EMG analyzer', 'EFG analyzer'], ans: 1, exp: 'ESU analyzer.' },
+      { id: 83, cat: 'ESU', q: '……………… The Analyzer provides an effective method of attaching a resistive load to the ESU under test and displays the output in watts or HF current.', kw: 'resistive load / watts', ar: 'توصيل حمل مقاوم وعرض الخرج بالوات أو التيار عالي التردد.', opts: ['Generator Output Test', 'Basic Contact Quality Monitor', 'High frequency leakage test', 'a&c'], ans: 0, exp: 'Generator Output Test.' },
+      { id: 84, cat: 'ESU', q: 'Perform this test on electrosurgical units without energizing the generator output. Do not connect the ESU active electrode.', kw: 'without energizing', ar: 'يجرى بدون تشغيل المولد ودون توصيل القطب الفعال.', opts: ['Generator Output Test', 'Basic Contact Quality Monitor', 'High frequency leakage test', 'a&c'], ans: 1, exp: 'Basic Contact Quality Monitor.' },
+      { id: 85, cat: 'ESU', q: 'The ………… test circuit issues an alarm only if the patient loses contact with one or both of the two pads.', kw: 'one or both of the two pads', ar: 'يطلق إنذار لو المريض فقد التلامس مع باد واحدة أو الاتنين.', opts: ['Generator Output Test', 'Basic Contact Quality Monitor', 'High frequency leakage test', 'a&c'], ans: 1, exp: 'Basic Contact Quality Monitor.' },
+      { id: 86, cat: 'ESU', q: 'High frequency leakage test of electrosurgical generators is required as specified in the standard.', kw: 'High frequency leakage test', ar: 'اختبار التسريب عالي التردد مطلوب حسب المعيار.', opts: ['Generator Output Test', 'Basic Contact Quality Monitor', 'High frequency leakage test', 'a&c'], ans: 2, exp: 'High frequency leakage test.' },
+      { id: 87, cat: 'ESU', q: 'At frequencies exceeding ……… kHz, the electrical current has a tendency to stray leading to potential patient injury.', kw: 'frequencies exceeding ... kHz', ar: 'فوق تردد كام كيلوهرتز يميل التيار للتسرب؟', opts: ['300', '200', '400', '250'], ans: 2, exp: '400 kHz.' },
+      { id: 88, cat: 'ESU', q: 'The Analyzer requires proper …………………… so that it does not overheat during operation.', kw: 'overheat', ar: 'يحتاج الجهاز إلى ... جيد حتى لا يسخن.', opts: ['ventilation', 'test', 'light', 'patient'], ans: 0, exp: 'ventilation (تهوية).' },
+      { id: 89, cat: 'ESU', q: 'To avoid severe electrical shock, ……………………………………. before replacing fuses.', kw: 'before replacing fuses', ar: 'لتفادي الصدمة الكهربائية قبل تغيير الفيوز:', opts: ['disconnect the power source', 'switch on device', 'don’t take action', 'leave it'], ans: 0, exp: 'disconnect the power source.' },
+      { id: 90, cat: 'السلامة الكهربائية', q: '…… is a device dedicated to a various range of electrical safety tests in order to check compliance with electrical safety requirements.', kw: 'electrical safety tests', ar: 'جهاز لاختبارات السلامة الكهربائية والتحقق من المطابقة.', opts: ['spo2', 'ESU', 'An Electrical safety analyzer', 'ESU analyzer'], ans: 2, exp: 'An Electrical safety analyzer.' },
+      { id: 91, cat: 'السلامة الكهربائية', q: 'The Analyzer does the following tests except ………..', kw: 'tests except', ar: 'محلل السلامة يفعل كل الاختبارات ما عدا:', opts: ['Line (Mains) voltage', 'Ground Wire (Earth) leakage', 'Direct equipment leakage', 'Basic(Wi-Fi) leakage'], ans: 3, exp: 'Basic(Wi-Fi) leakage.' },
+      { id: 92, cat: 'السلامة الكهربائية', q: 'DUT_L1 meaning is ………………..', kw: 'DUT_L1', ar: 'معنى الرمز DUT_L1:', opts: ['test voltage', 'device under test natural condition', 'device under test live condition', 'device under test'], ans: 2, exp: 'live condition.' },
+      { id: 93, cat: 'السلامة الكهربائية', q: 'DUT_L2 meaning is ………………..', kw: 'DUT_L2', ar: 'معنى الرمز DUT_L2:', opts: ['test voltage', 'device under test natural condition', 'device under test live condition', 'device under'], ans: 1, exp: 'natural condition.' },
+      { id: 94, cat: 'السلامة الكهربائية', q: 'The Analyzer can make resistance and low current measurements through its Point-to-Point function.', kw: 'Point-to-Point', ar: 'قياس المقاومة والتيار المنخفض يتم بوظيفة:', opts: ['measuring leakage current', 'measure resistance', 'signal measure time', 'making point to point measure'], ans: 3, exp: 'making point to point measure.' },
+      { id: 95, cat: 'السلامة الكهربائية', q: 'The Analyzer can make true rms measurements:', kw: 'true rms', ar: 'قياسات الـ true rms تستخدم في:', opts: ['measuring leakage current', 'measure resistance', 'signal measure time', 'making point to point measure'], ans: 0, exp: 'measuring leakage current.' }
+    ];
+
+    const TF_DATA = [
+      { id: 'tf1', q: 'Frequency is in henry.', ar: 'التردد يقاس بالهنري.', ans: false, fix: 'hertz (الهرتز وليس الهنري).' },
+      { id: 'tf2', q: 'DUT is device under calibration.', ar: 'اختصار DUT يعني جهاز تحت المعايرة.', ans: false, fix: 'device under test.' },
+      { id: 'tf3', q: 'Digital multi-meters are now far more common due to their cost and precision.', ar: 'المالتيميتر الرقمي أكثر شيوعاً بسبب تكلفته ودقته.', ans: true, fix: 'صحيح.' },
+      { id: 'tf4', q: 'Time is displayed on oscilloscope from right to left vertically.', ar: 'الزمن يعرض على الأوسيلوسكوب من اليمين لليسار رأسياً.', ans: false, fix: 'left to right horizontally.' },
+      { id: 'tf5', q: 'Volt appears on oscilloscope horizontally.', ar: 'الجهد يظهر على الأوسيلوسكوب أفقياً.', ans: false, fix: 'الزمن أفقياً والجهد رأسياً.' },
+      { id: 'tf6', q: 'Replace the batteries when the high battery indicator shows to prevent incorrect measurements.', ar: 'استبدل البطاريات عند ظهور مؤشر البطارية العالية.', ans: false, fix: 'low battery indicator (خطأ مطبعي في البنك).' },
+      { id: 'tf7', q: 'Use the Product around explosive gas, vapor, or in damp or wet environments.', ar: 'استخدم الجهاز قرب الغازات القابلة للانفجار أو الأماكن الرطبة.', ans: false, fix: 'don’t use.' },
+      { id: 'tf8', q: 'The pulse oximeter component of the device is not intended to validate the SpO2 accuracy of pulse oximeter equipment.', ar: 'مكوّن البلس أوكسيميتر غير مخصص للتحقق من دقة SpO2.', ans: true, fix: 'صحيح.' },
+      { id: 'tf9', q: 'You can put fluid onto the Product surface. Fluid seepage into the electrical circuitry may cause the tester to fail.', ar: 'يمكن وضع سوائل على سطح الجهاز.', ans: false, fix: 'can’t.' },
+      { id: 'tf10', q: 'Pressure Gauge: This test causes the system to rise to the Set point pressure, which was defined when the auto sequence was edited.', ar: 'مقياس الضغط يرفع النظام لضغط نقطة الضبط.', ans: false, fix: 'pressure source.' },
+      { id: 'tf11', q: 'Apply more than the rated voltage, between the terminals or between each terminal and earth ground.', ar: 'طبّق جهداً أعلى من الجهد المقنّن.', ans: false, fix: 'don’t apply.' },
+      { id: 'tf12', q: 'Do not use the Product if device is damaged.', ar: 'لا تستخدم الجهاز إذا كان تالفاً.', ans: true, fix: 'صحيح.' },
+      { id: 'tf13', q: 'Do not Measure a known voltage first to make sure that the Product operates correctly.', ar: 'لا تقِس جهداً معروفاً أولاً للتأكد من عمل الجهاز.', ans: false, fix: 'measure first.' }
+    ];
+
+    // ===================== AUDIO (Web Audio API) =====================
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+    function playTone(type) {
+      if (!state.soundOn) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        if (type === 'ok') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.11);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.23);
+        } else if (type === 'bad') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(155, now + 0.16);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.23);
+        } else if (type === 'win') {
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+            const o = ctx.createOscillator();
+            const g = ctx.createGain();
+            o.type = 'sine';
+            o.frequency.value = freq;
+            o.connect(g); g.connect(ctx.destination);
+            g.gain.setValueAtTime(0.09, now + i * 0.09);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.3);
+            o.start(now + i * 0.09);
+            o.stop(now + i * 0.09 + 0.32);
+          });
+        }
+      } catch (e) {}
+    }
+
+    // ===================== STATE =====================
+    const STORAGE_KEY = 'med_devices_study_v2';
+    const defaultState = {
+      essayDone: {},
+      mcqAns: {},
+      tfAns: {},
+      streak: 0,
+      dark: false,
+      soundOn: true,
+      activeTab: 'dashboard',
+      kwCat: 'الكل',
+      mcqFilter: 'الكل',
+      showAllAr: false
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...defaultState };
+        const p = JSON.parse(raw);
+        return { ...defaultState, ...p, essayDone: p.essayDone || {}, mcqAns: p.mcqAns || {}, tfAns: p.tfAns || {} };
+      } catch (e) {
+        return { ...defaultState };
+      }
+    }
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function applyThemeAndSound() {
+      document.documentElement.classList.toggle('dark', !!state.dark);
+      document.getElementById('darkToggleBtn').textContent = state.dark ? '☀️' : '🌙';
+      document.getElementById('soundToggleBtn').textContent = state.soundOn ? '🔊' : '🔇';
+    }
+
+    document.getElementById('darkToggleBtn').addEventListener('click', () => {
+      state.dark = !state.dark;
+      saveState();
+      applyThemeAndSound();
+    });
+    document.getElementById('soundToggleBtn').addEventListener('click', () => {
+      state.soundOn = !state.soundOn;
+      saveState();
+      applyThemeAndSound();
+      if (state.soundOn) playTone('ok');
+    });
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // ===================== NAVIGATION =====================
+    function switchTab(tab) {
+      state.activeTab = tab;
+      saveState();
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
+      ['dashboard', 'essay', 'keywords', 'mcq', 'tf', 'flashcards', 'match', 'exam'].forEach(id => {
+        document.getElementById('view-' + id).classList.toggle('hidden', id !== tab);
+      });
+      if (tab === 'match' && !matchStarted) startMatchRound();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+    document.querySelectorAll('[data-goto]').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.goto)));
+
+    // ===================== STATS =====================
+    function updateStats() {
+      const eDone = ESSAY_DATA.filter(e => state.essayDone[e.id]).length;
+      const mDone = Object.keys(state.mcqAns).length;
+      const mRight = MCQ_DATA.filter(q => state.mcqAns[q.id] === q.ans).length;
+      const mWrong = mDone - mRight;
+      const tDone = Object.keys(state.tfAns).length;
+      const tRight = TF_DATA.filter(q => state.tfAns[q.id] === q.ans).length;
+      const tWrong = tDone - tRight;
+
+      const total = ESSAY_DATA.length + MCQ_DATA.length + TF_DATA.length;
+      const done = eDone + mDone + tDone;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById('overallPct').textContent = pct + '%';
+      document.getElementById('overallBar').style.width = pct + '%';
+      document.getElementById('streakStat').textContent = state.streak || 0;
+      document.getElementById('dashEssayStat').textContent = `${eDone} / ${ESSAY_DATA.length}`;
+      document.getElementById('dashMcqStat').textContent = `${mDone} / ${MCQ_DATA.length}`;
+      document.getElementById('dashTfStat').textContent = `${tDone} / ${TF_DATA.length}`;
+      document.getElementById('essayBadge').textContent = `حفظت ${eDone} من ${ESSAY_DATA.length}`;
+      document.getElementById('mcqRight').textContent = mRight;
+      document.getElementById('mcqWrong').textContent = mWrong;
+      document.getElementById('tfRight').textContent = tRight;
+      document.getElementById('tfWrong').textContent = tWrong;
+    }
+
+    // ===================== ESSAY =====================
+    function renderEssays() {
+      const c = document.getElementById('essayList');
+      c.innerHTML = ESSAY_DATA.map(item => {
+        const done = !!state.essayDone[item.id];
+        return `
+          <div class="card-soft p-4 flex flex-col gap-3 ${done ? 'ring-2 ring-emerald-400' : ''}">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="font-bold ltr text-sm sm:text-base">${item.title}</h3>
+              <button type="button" data-essay-done="${item.id}" class="text-xs font-bold px-2.5 py-1 rounded-lg border shrink-0 transition ${done ? 'bg-emerald-600 text-white border-emerald-600' : 'sub-surface hover:border-emerald-500'}">
+                ${done ? 'حفظته ✓' : 'علّم كمحفوظ'}
+              </button>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-toggle="en-${item.id}" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-teal-500/15 text-teal-700">الإجابة الإنجليزي</button>
+              <button type="button" data-toggle="ar-${item.id}" class="text-xs font-semibold px-2.5 py-1 rounded-lg sub-surface">الشرح العربي</button>
+            </div>
+            <div id="en-${item.id}" class="ltr rounded-xl p-3 text-sm bg-teal-500/10 border border-teal-500/25 space-y-1">
+              <ul class="list-disc pl-5 space-y-1">${item.enPoints.map(p => `<li>${p}</li>`).join('')}</ul>
+              <div class="pt-1.5 mt-1.5 border-t border-teal-500/25 text-xs font-semibold text-teal-700">${item.tip}</div>
+            </div>
+            <div id="ar-${item.id}" class="hidden rounded-xl p-3 text-xs sm:text-sm sub-surface">
+              <ul class="list-disc pr-5 space-y-1">${item.arPoints.map(p => `<li>${p}</li>`).join('')}</ul>
+            </div>
+          </div>`;
+      }).join('');
+
+      c.querySelectorAll('[data-essay-done]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.essayDone;
+          state.essayDone[id] = !state.essayDone[id];
+          if (state.essayDone[id]) playTone('ok');
+          saveState(); renderEssays(); updateStats();
+        });
+      });
+      c.querySelectorAll('[data-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const el = document.getElementById(btn.dataset.toggle);
+          if (el) el.classList.toggle('hidden');
+        });
+      });
+    }
+
+    // ===================== KEYWORDS =====================
+    function renderKeywords() {
+      const cats = ['الكل', ...Array.from(new Set(KEYWORDS_DATA.map(k => k.cat)))];
+      const cw = document.getElementById('kwCategories');
+      cw.innerHTML = cats.map(c => `<button type="button" data-kwcat="${c}" class="text-xs font-semibold px-3 py-1 rounded-full border transition ${state.kwCat === c ? 'bg-teal-700 text-white border-teal-700' : 'sub-surface'}">${c}</button>`).join('');
+      cw.querySelectorAll('[data-kwcat]').forEach(btn => btn.addEventListener('click', () => {
+        state.kwCat = btn.dataset.kwcat; saveState(); renderKeywords();
+      }));
+
+      const q = (document.getElementById('kwSearch').value || '').trim().toLowerCase();
+      const filtered = KEYWORDS_DATA.filter(item =>
+        (state.kwCat === 'الكل' || item.cat === state.kwCat) &&
+        (!q || item.kw.toLowerCase().includes(q) || item.ans.toLowerCase().includes(q) || item.ar.toLowerCase().includes(q))
+      );
+      document.getElementById('kwCount').textContent = `${filtered.length} كلمة`;
+      const list = document.getElementById('kwList');
+      list.innerHTML = filtered.length ? filtered.map(item => `
+        <div class="card-soft p-3.5 flex flex-col gap-1.5">
+          <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full sub-surface self-start">${item.cat}</span>
+          <div class="ltr flex flex-col sm:flex-row sm:items-center justify-between gap-1 rounded-lg px-2.5 py-2 sub-surface">
+            <span class="text-xs font-bold kw-highlight">${escapeHtml(item.kw)}</span>
+            <span class="text-xs muted-text hidden sm:inline">→</span>
+            <span class="text-xs sm:text-sm font-bold text-teal-700">${escapeHtml(item.ans)}</span>
+          </div>
+          <div class="text-xs muted-text pr-1">${escapeHtml(item.ar)}</div>
+        </div>`).join('') : `<div class="card-soft p-6 text-center text-sm muted-text col-span-full">مفيش نتائج.</div>`;
+    }
+    document.getElementById('kwSearch').addEventListener('input', renderKeywords);
+
+    // ===================== MCQ (ALL 95) =====================
+    function renderMcq() {
+      const cats = ['الكل', 'لم يُحل بعد', 'الأخطاء فقط', 'عام و DMM', 'الأوسيلوسكوب و DSO', 'محاكي المريض و SpO2', 'مضخة المحاليل', 'ESU', 'السلامة الكهربائية'];
+      const fw = document.getElementById('mcqFilters');
+      fw.innerHTML = cats.map(c => `<button type="button" data-mcqfilter="${c}" class="text-xs font-semibold px-2.5 py-1 rounded-full border transition ${state.mcqFilter === c ? 'bg-indigo-700 text-white border-indigo-700' : 'sub-surface'}">${c}</button>`).join('');
+      fw.querySelectorAll('[data-mcqfilter]').forEach(btn => btn.addEventListener('click', () => {
+        state.mcqFilter = btn.dataset.mcqfilter; saveState(); renderMcq();
+      }));
+
+      const search = (document.getElementById('mcqSearch').value || '').trim().toLowerCase();
+      const list = MCQ_DATA.filter(q => {
+        const matchF = state.mcqFilter === 'الكل' ? true
+          : state.mcqFilter === 'لم يُحل بعد' ? state.mcqAns[q.id] === undefined
+          : state.mcqFilter === 'الأخطاء فقط' ? (state.mcqAns[q.id] !== undefined && state.mcqAns[q.id] !== q.ans)
+          : q.cat === state.mcqFilter;
+        const matchS = !search || String(q.id) === search || q.q.toLowerCase().includes(search) || q.ar.toLowerCase().includes(search) || q.kw.toLowerCase().includes(search);
+        return matchF && matchS;
+      });
+
+      document.getElementById('mcqShowing').textContent = `معروض ${list.length} من 95 سؤال`;
+      const container = document.getElementById('mcqContainer');
+      if (!list.length) {
+        container.innerHTML = `<div class="card-soft p-6 text-center text-sm muted-text">مفيش أسئلة في الفلتر ده حالياً.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(q => {
+        const picked = state.mcqAns[q.id];
+        const answered = picked !== undefined;
+        const ok = picked === q.ans;
+        return `
+          <div class="card-soft p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-700">#${q.id} • ${q.cat}</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-toggle="mcq-kw-${q.id}" class="text-[11px] font-semibold px-2 py-1 rounded-lg bg-amber-500/15 text-amber-700">💡 الكلمة المفتاحية</button>
+                <button type="button" data-toggle="mcq-ar-${q.id}" class="text-[11px] font-semibold px-2 py-1 rounded-lg sub-surface">ترجمة</button>
+              </div>
+            </div>
+            <div class="ltr font-semibold text-sm sm:text-base leading-relaxed">${escapeHtml(q.q)}</div>
+            <div id="mcq-kw-${q.id}" class="hidden text-xs bg-amber-500/10 border border-amber-500/30 rounded-lg px-3 py-2">
+              دوّر في السؤال على: <strong class="ltr kw-highlight">${escapeHtml(q.kw)}</strong>
+            </div>
+            <div id="mcq-ar-${q.id}" class="${state.showAllAr ? '' : 'hidden'} text-xs sub-surface rounded-lg px-3 py-2">${escapeHtml(q.ar)}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 ltr">
+              ${q.opts.map((opt, oi) => {
+                let cls = 'opt-btn w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium';
+                if (answered) {
+                  if (oi === q.ans) cls += ' opt-correct font-bold';
+                  else if (oi === picked) cls += ' opt-wrong';
+                  else cls += ' opacity-65';
+                }
+                return `<button type="button" data-mcq="${q.id}" data-oi="${oi}" class="${cls}" ${answered ? 'disabled' : ''}>${escapeHtml(opt)}</button>`;
+              }).join('')}
+            </div>
+            ${answered ? `<div class="text-xs sm:text-sm rounded-xl px-3 py-2 border ${ok ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-700' : 'bg-rose-500/10 border-rose-500/30 text-rose-700'}">
+              <strong>${ok ? 'صح! 👏' : 'غلط — الصح: ' + escapeHtml(q.opts[q.ans])}</strong>
+              <div class="mt-0.5 text-xs opacity-90">${escapeHtml(q.exp)}</div>
+            </div>` : ''}
+          </div>`;
+      }).join('');
+
+      container.querySelectorAll('[data-toggle]').forEach(btn => btn.addEventListener('click', () => {
+        const el = document.getElementById(btn.dataset.toggle);
+        if (el) el.classList.toggle('hidden');
+      }));
+      container.querySelectorAll('[data-mcq]').forEach(btn => btn.addEventListener('click', () => {
+        const id = Number(btn.dataset.mcq);
+        const oi = Number(btn.dataset.oi);
+        if (state.mcqAns[id] !== undefined) return;
+        const q = MCQ_DATA.find(x => x.id === id);
+        state.mcqAns[id] = oi;
+        if (oi === q.ans) {
+          state.streak = (state.streak || 0) + 1;
+          playTone('ok');
+        } else {
+          state.streak = 0;
+          playTone('bad');
+        }
+        saveState(); renderMcq(); updateStats();
+      }));
+    }
+    document.getElementById('mcqSearch').addEventListener('input', renderMcq);
+    document.getElementById('mcqToggleAllAr').addEventListener('click', () => {
+      state.showAllAr = !state.showAllAr;
+      saveState(); renderMcq();
+    });
+    document.getElementById('mcqResetBtn').addEventListener('click', () => {
+      state.mcqAns = {}; state.streak = 0; saveState(); renderMcq(); updateStats();
+      showToast('تم إعادة ضبط الاختياري');
+    });
+
+    // ===================== TRUE / FALSE =====================
+    function renderTf() {
+      const c = document.getElementById('tfContainer');
+      c.innerHTML = TF_DATA.map((item, idx) => {
+        const picked = state.tfAns[item.id];
+        const answered = picked !== undefined;
+        const ok = picked === item.ans;
+        return `
+          <div class="card-soft p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700">صح وغلط • ${idx + 1}</span>
+              <button type="button" data-toggle="tf-ar-${item.id}" class="text-[11px] font-semibold px-2 py-1 rounded-lg sub-surface">ترجمة</button>
+            </div>
+            <div class="ltr font-semibold text-sm sm:text-base">${escapeHtml(item.q)}</div>
+            <div id="tf-ar-${item.id}" class="hidden text-xs sub-surface rounded-lg px-3 py-2">${escapeHtml(item.ar)}</div>
+            <div class="flex gap-2 ltr">
+              ${[true, false].map(val => {
+                let cls = 'opt-btn flex-1 py-2.5 rounded-xl text-sm font-bold';
+                if (answered) {
+                  if (val === item.ans) cls += ' opt-correct';
+                  else if (val === picked) cls += ' opt-wrong';
+                  else cls += ' opacity-60';
+                }
+                return `<button type="button" data-tf="${item.id}" data-val="${val}" class="${cls}" ${answered ? 'disabled' : ''}>${val ? 'True' : 'False'}</button>`;
+              }).join('')}
+            </div>
+            ${answered ? `<div class="text-xs sm:text-sm rounded-xl px-3 py-2 border ${ok ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-700' : 'bg-rose-500/10 border-rose-500/30 text-rose-700'}">
+              <strong>${ok ? 'صح! 👏' : 'غلط — الصح: ' + (item.ans ? 'True' : 'False')}</strong>
+              <div class="mt-0.5 text-xs">${escapeHtml(item.fix)}</div>
+            </div>` : ''}
+          </div>`;
+      }).join('');
+
+      c.querySelectorAll('[data-toggle]').forEach(btn => btn.addEventListener('click', () => {
+        const el = document.getElementById(btn.dataset.toggle);
+        if (el) el.classList.toggle('hidden');
+      }));
+      c.querySelectorAll('[data-tf]').forEach(btn => btn.addEventListener('click', () => {
+        const id = btn.dataset.tf;
+        const val = btn.dataset.val === 'true';
+        if (state.tfAns[id] !== undefined) return;
+        const item = TF_DATA.find(x => x.id === id);
+        state.tfAns[id] = val;
+        if (val === item.ans) { state.streak = (state.streak || 0) + 1; playTone('ok'); }
+        else { state.streak = 0; playTone('bad'); }
+        saveState(); renderTf(); updateStats();
+      }));
+    }
+    document.getElementById('tfResetBtn').addEventListener('click', () => {
+      state.tfAns = {}; saveState(); renderTf(); updateStats(); showToast('تم إعادة ضبط الصح والغلط');
+    });
+
+    // ===================== FLASHCARDS =====================
+    let fcDeck = KEYWORDS_DATA.slice();
+    let fcIdx = 0;
+    const fcCardEl = document.getElementById('fcCard');
+    function renderFlashcard() {
+      const card = fcDeck[fcIdx];
+      fcCardEl.classList.remove('is-flipped');
+      document.getElementById('fcCounter').textContent = `${fcIdx + 1} / ${fcDeck.length}`;
+      document.getElementById('fcCat').textContent = card.cat;
+      document.getElementById('fcFront').textContent = card.kw;
+      document.getElementById('fcBack').textContent = card.ans;
+      document.getElementById('fcAr').textContent = card.ar;
+    }
+    function toggleFlip() { fcCardEl.classList.toggle('is-flipped'); }
+    fcCardEl.addEventListener('click', toggleFlip);
+    document.getElementById('fcFlipBtn').addEventListener('click', toggleFlip);
+    document.getElementById('fcNextBtn').addEventListener('click', () => {
+      fcIdx = (fcIdx + 1) % fcDeck.length; renderFlashcard();
+    });
+    document.getElementById('fcPrevBtn').addEventListener('click', () => {
+      fcIdx = (fcIdx - 1 + fcDeck.length) % fcDeck.length; renderFlashcard();
+    });
+    document.getElementById('fcShuffleBtn').addEventListener('click', () => {
+      fcDeck = shuffle(KEYWORDS_DATA); fcIdx = 0; renderFlashcard(); showToast('تم خلط الكروت');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (state.activeTab !== 'flashcards') return;
+      if (e.code === 'Space') { e.preventDefault(); toggleFlip(); }
+      if (e.code === 'ArrowLeft') { fcIdx = (fcIdx + 1) % fcDeck.length; renderFlashcard(); }
+      if (e.code === 'ArrowRight') { fcIdx = (fcIdx - 1 + fcDeck.length) % fcDeck.length; renderFlashcard(); }
+    });
+
+    // ===================== MATCHING GAME =====================
+    let matchStarted = false;
+    let matchPairs = [];
+    let matchSelLeft = null;
+    let matchCount = 0;
+    let matchSeconds = 0;
+    let matchTimerId = null;
+
+    function startMatchRound() {
+      matchStarted = true;
+      if (matchTimerId) clearInterval(matchTimerId);
+      matchSeconds = 0; matchCount = 0; matchSelLeft = null;
+      document.getElementById('matchTimer').textContent = '0';
+      document.getElementById('matchDone').textContent = '0';
+      document.getElementById('matchWinBox').classList.add('hidden');
+
+      const pool = shuffle(KEYWORDS_DATA);
+      const picked = [];
+      const usedAns = new Set();
+      for (const item of pool) {
+        if (!usedAns.has(item.ans)) {
+          picked.push({ id: picked.length, kw: item.kw, ans: item.ans });
+          usedAns.add(item.ans);
+        }
+        if (picked.length === 6) break;
+      }
+      matchPairs = picked;
+
+      const leftWrap = document.getElementById('matchLeft');
+      const rightWrap = document.getElementById('matchRight');
+      leftWrap.innerHTML = shuffle(picked).map(p => `<button type="button" data-ml="${p.id}" class="match-tile w-full px-3 py-3 rounded-xl text-xs sm:text-sm font-semibold text-left">${escapeHtml(p.kw)}</button>`).join('');
+      rightWrap.innerHTML = shuffle(picked).map(p => `<button type="button" data-mr="${p.id}" class="match-tile w-full px-3 py-3 rounded-xl text-xs sm:text-sm font-bold text-left text-teal-700">${escapeHtml(p.ans)}</button>`).join('');
+
+      leftWrap.querySelectorAll('[data-ml]').forEach(btn => btn.addEventListener('click', () => {
+        if (btn.classList.contains('matched')) return;
+        leftWrap.querySelectorAll('[data-ml]').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        matchSelLeft = btn.dataset.ml;
+      }));
+
+      rightWrap.querySelectorAll('[data-mr]').forEach(btn => btn.addEventListener('click', () => {
+        if (matchSelLeft === null || btn.classList.contains('matched')) return;
+        const leftBtn = leftWrap.querySelector(`[data-ml="${matchSelLeft}"]`);
+        if (btn.dataset.mr === matchSelLeft) {
+          leftBtn.classList.remove('selected');
+          leftBtn.classList.add('matched');
+          btn.classList.add('matched');
+          matchCount++;
+          matchSelLeft = null;
+          document.getElementById('matchDone').textContent = String(matchCount);
+          playTone('ok');
+          if (matchCount === 6) {
+            clearInterval(matchTimerId);
+            playTone('win');
+            document.getElementById('matchWinMsg').textContent = `خلصت الـ 6 توصيلات في ${matchSeconds} ثانية!`;
+            document.getElementById('matchWinBox').classList.remove('hidden');
+          }
+        } else {
+          btn.classList.add('shake');
+          leftBtn.classList.add('shake');
+          playTone('bad');
+          setTimeout(() => { btn.classList.remove('shake'); leftBtn.classList.remove('shake', 'selected'); matchSelLeft = null; }, 320);
+        }
+      }));
+
+      matchTimerId = setInterval(() => {
+        matchSeconds++;
+        document.getElementById('matchTimer').textContent = String(matchSeconds);
+      }, 1000);
+    }
+    document.getElementById('matchNewBtn').addEventListener('click', startMatchRound);
+    document.getElementById('matchReplayBtn').addEventListener('click', startMatchRound);
+
+    // ===================== EXAM SIMULATOR =====================
+    let examQs = [], examIdx = 0, examScore = 0, examWrongCats = {}, examSec = 0, examTimerId = null;
+
+    function fmtTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function startExam(count) {
+      if (examTimerId) clearInterval(examTimerId);
+      examQs = shuffle(MCQ_DATA).slice(0, Math.min(count, MCQ_DATA.length));
+      examIdx = 0; examScore = 0; examWrongCats = {}; examSec = 0;
+      document.getElementById('examSetup').classList.add('hidden');
+      document.getElementById('examResult').classList.add('hidden');
+      document.getElementById('examActive').classList.remove('hidden');
+      document.getElementById('examScore').textContent = '0';
+      document.getElementById('examTimer').textContent = '00:00';
+      examTimerId = setInterval(() => {
+        examSec++;
+        document.getElementById('examTimer').textContent = fmtTime(examSec);
+      }, 1000);
+      renderExamQuestion();
+    }
+
+    function renderExamQuestion() {
+      const q = examQs[examIdx];
+      document.getElementById('examProgressText').textContent = `سؤال ${examIdx + 1} من ${examQs.length}`;
+      document.getElementById('examBar').style.width = `${Math.round(((examIdx) / examQs.length) * 100)}%`;
+      const card = document.getElementById('examCard');
+      card.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-700">${q.cat}</span>
+          <div class="flex gap-1.5">
+            <button type="button" id="exKwBtn" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-700">💡 تلميح</button>
+            <button type="button" id="exArBtn" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg sub-surface">ترجمة</button>
+          </div>
+        </div>
+        <div class="ltr font-bold text-base sm:text-lg leading-relaxed">${escapeHtml(q.q)}</div>
+        <div id="exKw" class="hidden text-xs bg-amber-500/10 border border-amber-500/30 rounded-lg px-3 py-2">الكلمة المفتاحية: <strong class="ltr kw-highlight">${escapeHtml(q.kw)}</strong></div>
+        <div id="exAr" class="hidden text-xs sub-surface rounded-lg px-3 py-2">${escapeHtml(q.ar)}</div>
+        <div class="grid grid-cols-1 gap-2 ltr">
+          ${q.opts.map((opt, oi) => `<button type="button" data-exopt="${oi}" class="opt-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold">${escapeHtml(opt)}</button>`).join('')}
+        </div>
+        <div id="exFeedback" class="hidden"></div>
+      `;
+
+      document.getElementById('exKwBtn').addEventListener('click', () => document.getElementById('exKw').classList.toggle('hidden'));
+      document.getElementById('exArBtn').addEventListener('click', () => document.getElementById('exAr').classList.toggle('hidden'));
+
+      card.querySelectorAll('[data-exopt]').forEach(btn => btn.addEventListener('click', () => {
+        const oi = Number(btn.dataset.exopt);
+        const ok = oi === q.ans;
+        card.querySelectorAll('[data-exopt]').forEach((b, idx) => {
+          b.disabled = true;
+          if (idx === q.ans) b.classList.add('opt-correct');
+          else if (idx === oi) b.classList.add('opt-wrong');
+          else b.classList.add('opacity-60');
+        });
+        if (ok) { examScore++; document.getElementById('examScore').textContent = String(examScore); playTone('ok'); }
+        else { examWrongCats[q.cat] = (examWrongCats[q.cat] || 0) + 1; playTone('bad'); }
+
+        const fb = document.getElementById('exFeedback');
+        fb.classList.remove('hidden');
+        fb.className = `flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm rounded-xl px-3.5 py-2.5 border ${ok ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-700' : 'bg-rose-500/10 border-rose-500/30 text-rose-700'}`;
+        fb.innerHTML = `<div><strong>${ok ? 'صح! 👏' : 'غلط — الصح: ' + escapeHtml(q.opts[q.ans])}</strong><div class="text-xs opacity-90">${escapeHtml(q.exp)}</div></div>
+          <button type="button" id="exNextBtn" class="px-4 py-2 rounded-lg bg-teal-700 text-white text-xs font-bold shrink-0 hover:bg-teal-800">${examIdx + 1 < examQs.length ? 'السؤال التالي ←' : 'اعرض النتيجة'}</button>`;
+        document.getElementById('exNextBtn').addEventListener('click', () => {
+          examIdx++;
+          if (examIdx < examQs.length) renderExamQuestion();
+          else finishExam();
+        });
+      }));
+    }
+
+    function finishExam() {
+      clearInterval(examTimerId);
+      playTone('win');
+      document.getElementById('examActive').classList.add('hidden');
+      document.getElementById('examResult').classList.remove('hidden');
+      const pct = Math.round((examScore / examQs.length) * 100);
+      document.getElementById('examEmoji').textContent = pct >= 85 ? '🏆' : pct >= 60 ? '💪' : '📚';
+      document.getElementById('examFinalScore').textContent = `${examScore} / ${examQs.length} (${pct}%)`;
+      document.getElementById('examFinalMsg').textContent = `خلصت في ${fmtTime(examSec)} — ${pct >= 85 ? 'ممتاز، جاهز تقفل الامتحان!' : pct >= 60 ? 'مستوى كويس، راجع بس الأخطاء وهتقفل!' : 'كمّل لفة على شفرة الكلمات وارجع جرّب تاني.'}`;
+      const weak = Object.entries(examWrongCats).sort((a, b) => b[1] - a[1]);
+      document.getElementById('examWeakBox').innerHTML = weak.length
+        ? `<div class="sub-surface rounded-xl p-3 text-xs space-y-1"><div class="font-bold mb-1">أقسام محتاجة مراجعة سريعة:</div>${weak.map(([k, v]) => `<div>• ${k}: <strong>${v}</strong> خطأ</div>`).join('')}</div>`
+        : `<div class="text-xs text-emerald-700 font-bold text-center">مفيش أي أخطاء! 💯</div>`;
+    }
+
+    document.querySelectorAll('[data-start-exam]').forEach(btn => btn.addEventListener('click', () => startExam(Number(btn.dataset.startExam))));
+    document.getElementById('examRestartBtn').addEventListener('click', () => {
+      document.getElementById('examResult').classList.add('hidden');
+      document.getElementById('examSetup').classList.remove('hidden');
+    });
+
+    // ===================== GLOBAL RESET =====================
+    const modal = document.getElementById('confirmModal');
+    document.getElementById('resetAllBtn').addEventListener('click', () => modal.classList.remove('hidden'));
+    document.getElementById('cancelResetBtn').addEventListener('click', () => modal.classList.add('hidden'));
+    document.getElementById('confirmResetBtn').addEventListener('click', () => {
+      state = { ...defaultState, dark: state.dark, soundOn: state.soundOn, essayDone: {}, mcqAns: {}, tfAns: {} };
+      saveState(); modal.classList.add('hidden');
+      renderEssays(); renderKeywords(); renderMcq(); renderTf(); updateStats(); switchTab('dashboard');
+      showToast('تم تصفير التقدم بالكامل');
+    });
+
+    // ===================== INIT =====================
+    applyThemeAndSound();
+    renderEssays();
+    renderKeywords();
+    renderMcq();
+    renderTf();
+    renderFlashcard();
+    updateStats();
+    switchTab(state.activeTab || 'dashboard');
+  </script>
+</body>
+</html>
