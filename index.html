@@ -362,6 +362,8 @@
           <div class="flex items-center gap-2 text-xs font-bold">
             <span class="bg-emerald-500/15 text-emerald-700 px-2.5 py-1 rounded-lg">صح: <span id="mcqRight">0</span></span>
             <span class="bg-rose-500/15 text-rose-700 px-2.5 py-1 rounded-lg">غلط: <span id="mcqWrong">0</span></span>
+            <button id="mcqShuffleBtn" type="button" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 transition">🔀 ترتيب عشوائي</button>
+            <button id="mcqOrderResetBtn" type="button" class="hidden px-2 py-1 rounded-lg sub-surface hover:opacity-80">الترتيب الأصلي</button>
             <button id="mcqResetBtn" type="button" class="px-2 py-1 rounded-lg sub-surface hover:opacity-80">إعادة</button>
           </div>
         </div>
@@ -386,6 +388,8 @@
         <div class="flex items-center gap-2 text-xs font-bold">
           <span class="bg-emerald-500/15 text-emerald-700 px-2.5 py-1 rounded-lg">صح: <span id="tfRight">0</span></span>
           <span class="bg-rose-500/15 text-rose-700 px-2.5 py-1 rounded-lg">غلط: <span id="tfWrong">0</span></span>
+          <button id="tfShuffleBtn" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 transition">🔀 ترتيب عشوائي</button>
+          <button id="tfOrderResetBtn" type="button" class="hidden px-2 py-1 rounded-lg sub-surface hover:opacity-80">الترتيب الأصلي</button>
           <button id="tfResetBtn" type="button" class="px-2 py-1 rounded-lg sub-surface hover:opacity-80">إعادة</button>
         </div>
       </div>
@@ -953,6 +957,8 @@
     document.getElementById('kwSearch').addEventListener('input', renderKeywords);
 
     // ===================== MCQ (ALL 95) =====================
+    let mcqOrder = MCQ_DATA.slice();
+    let mcqIsShuffled = false;
     function renderMcq() {
       const cats = ['الكل', 'لم يُحل بعد', 'الأخطاء فقط', 'عام و DMM', 'الأوسيلوسكوب و DSO', 'محاكي المريض و SpO2', 'مضخة المحاليل', 'ESU', 'السلامة الكهربائية'];
       const fw = document.getElementById('mcqFilters');
@@ -962,7 +968,8 @@
       }));
 
       const search = (document.getElementById('mcqSearch').value || '').trim().toLowerCase();
-      const list = MCQ_DATA.filter(q => {
+      document.getElementById('mcqOrderResetBtn').classList.toggle('hidden', !mcqIsShuffled);
+      const list = mcqOrder.filter(q => {
         const matchF = state.mcqFilter === 'الكل' ? true
           : state.mcqFilter === 'لم يُحل بعد' ? state.mcqAns[q.id] === undefined
           : state.mcqFilter === 'الأخطاء فقط' ? (state.mcqAns[q.id] !== undefined && state.mcqAns[q.id] !== q.ans)
@@ -1039,15 +1046,31 @@
       state.showAllAr = !state.showAllAr;
       saveState(); renderMcq();
     });
+    document.getElementById('mcqShuffleBtn').addEventListener('click', () => {
+      mcqOrder = shuffle(MCQ_DATA);
+      mcqIsShuffled = true;
+      playTone('ok');
+      renderMcq();
+      showToast('تم تغيير ترتيب أسئلة الاختياري عشوائياً 🔀');
+    });
+    document.getElementById('mcqOrderResetBtn').addEventListener('click', () => {
+      mcqOrder = MCQ_DATA.slice();
+      mcqIsShuffled = false;
+      renderMcq();
+      showToast('رجّعنا الأسئلة للترتيب الأصلي');
+    });
     document.getElementById('mcqResetBtn').addEventListener('click', () => {
       state.mcqAns = {}; state.streak = 0; saveState(); renderMcq(); updateStats();
       showToast('تم إعادة ضبط الاختياري');
     });
 
     // ===================== TRUE / FALSE =====================
+    let tfOrder = TF_DATA.slice();
+    let tfIsShuffled = false;
     function renderTf() {
       const c = document.getElementById('tfContainer');
-      c.innerHTML = TF_DATA.map((item, idx) => {
+      document.getElementById('tfOrderResetBtn').classList.toggle('hidden', !tfIsShuffled);
+      c.innerHTML = tfOrder.map((item, idx) => {
         const picked = state.tfAns[item.id];
         const answered = picked !== undefined;
         const ok = picked === item.ans;
@@ -1092,6 +1115,19 @@
         saveState(); renderTf(); updateStats();
       }));
     }
+    document.getElementById('tfShuffleBtn').addEventListener('click', () => {
+      tfOrder = shuffle(TF_DATA);
+      tfIsShuffled = true;
+      playTone('ok');
+      renderTf();
+      showToast('تم تغيير ترتيب أسئلة الصح والغلط عشوائياً 🔀');
+    });
+    document.getElementById('tfOrderResetBtn').addEventListener('click', () => {
+      tfOrder = TF_DATA.slice();
+      tfIsShuffled = false;
+      renderTf();
+      showToast('رجّعنا أسئلة الصح والغلط للترتيب الأصلي');
+    });
     document.getElementById('tfResetBtn').addEventListener('click', () => {
       state.tfAns = {}; saveState(); renderTf(); updateStats(); showToast('تم إعادة ضبط الصح والغلط');
     });
