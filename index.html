@@ -363,7 +363,7 @@
         </button>
       </div>
 
-      <div class="card-soft p-4 border-r-4 border-r-amber-500">
+      <div id="medDevicesErrataBox" class="card-soft p-4 border-r-4 border-r-amber-500">
         <h3 class="font-bold text-amber-600 text-sm mb-2">⚠️ تنبيه على 3 أخطاء مطبعية في ملف bank devices.pdf</h3>
         <ul class="text-xs sm:text-sm space-y-1.5 list-disc pr-5 muted-text">
           <li><strong>سؤال 69 (<span class="ltr">methemoglobin</span>):</strong> مفتاح الإجابة مكتوب <span class="ltr font-semibold">d (Leak Test)</span>، والصح والمعمول Bold هو <strong class="ltr text-teal-700">b- SpMet</strong>.</li>
@@ -1191,6 +1191,8 @@
         slidesBtn.classList.toggle('hidden', !SLIDES_DATA.length);
         slidesBtn.textContent = `صور العملي (${SLIDES_DATA.length})`;
       }
+      const errataBox = document.getElementById('medDevicesErrataBox');
+      if (errataBox) errataBox.classList.toggle('hidden', subId !== 'med-calibration');
 
       const b = ensureProgressBucket(subId);
       state.essayDone = b.essayDone || {};
@@ -1448,6 +1450,7 @@
       } else if (screen === 'track-subjects') {
         studyNav.classList.add('hidden');
         backHomeBtn.classList.remove('hidden');
+        backHomeBtn.textContent = '← الشُعب';
         const tr = TRACKS_DATA.find(t => t.id === state.selectedTrackId) || TRACKS_DATA[0];
         titleEl.textContent = tr.name;
         subEl.textContent = 'اختار المادة عشان تفتح بنك الأسئلة والمراجعة';
@@ -1456,6 +1459,7 @@
       } else {
         studyNav.classList.remove('hidden');
         backHomeBtn.classList.remove('hidden');
+        backHomeBtn.textContent = '← المواد';
         const curSub = SUBJECTS_DATA[ACTIVE_SUBJECT_ID] || SUBJECTS_DATA['med-calibration'];
         titleEl.textContent = curSub.name;
         subEl.textContent = `${curSub.mcqData.length} اختياري` + (curSub.tfData.length ? ` + ${curSub.tfData.length} ${curSub.tfLabel || 'صح وغلط'}` : '') + ` + ${curSub.essayData.length} مقالي + ألعاب وبطاقات حفظ`;
@@ -1479,9 +1483,21 @@
     }
     document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
     document.querySelectorAll('[data-goto]').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.goto)));
-    document.getElementById('backHomeBtn').addEventListener('click', () => showScreen('tracks'));
+    document.getElementById('backHomeBtn').addEventListener('click', () => {
+      if (state.screen === 'study') {
+        const curSub = SUBJECTS_DATA[ACTIVE_SUBJECT_ID];
+        if (curSub && curSub.trackId) state.selectedTrackId = curSub.trackId;
+        showScreen('track-subjects');
+      } else {
+        showScreen('tracks');
+      }
+    });
     document.getElementById('subjectsBackBtn').addEventListener('click', () => showScreen('tracks'));
-    document.getElementById('dashBackToSubjects').addEventListener('click', () => showScreen('track-subjects'));
+    document.getElementById('dashBackToSubjects').addEventListener('click', () => {
+      const curSub = SUBJECTS_DATA[ACTIVE_SUBJECT_ID];
+      if (curSub && curSub.trackId) state.selectedTrackId = curSub.trackId;
+      showScreen('track-subjects');
+    });
 
     // ===================== STATS =====================
     function updateStats() {
