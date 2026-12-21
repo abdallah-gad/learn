@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f766e" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Cpath d='M8 34h12l6-14 8 28 7-18 5 4h10' fill='none' stroke='%23ffffff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
-  <title>مراجعة ليلة الامتحان | بنوك الشعب كلها بالكامل</title>
+  <title>مراجعة ليلة الامتحان | بنوك الشعب كلها بالكامل< </title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     :root {
@@ -206,6 +206,7 @@
           </div>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
+          <span id="studentInfoBtn" title="تم تسجيل بياناتك بالفعل (لمرة واحدة)" class="hidden text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-teal-500/15 text-teal-800 border border-teal-500/30 whitespace-nowrap max-w-[140px] sm:max-w-[200px] truncate select-none"></span>
           <button id="backHomeBtn" type="button" class="hidden text-xs font-semibold px-2.5 py-1.5 rounded-lg sub-surface hover:opacity-80 whitespace-nowrap">🏠 الشُعب</button>
           <button id="soundToggleBtn" type="button" title="الصوت" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold sub-surface hover:opacity-80">
             🔊
@@ -622,6 +623,50 @@
         <button id="confirmResetBtn" type="button" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700">أيوه امسح</button>
       </div>
     </div>
+  </div>
+
+  <!-- Student Registration Modal (opened after selecting a track) -->
+  <div id="studentRegModal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="regModalTitle">
+    <form id="studentRegForm" class="card-soft max-w-md w-full p-5 sm:p-6 space-y-4 shadow-2xl border-2 border-teal-500/25 fade-in" novalidate>
+      <div class="flex items-start justify-between gap-3">
+        <div class="space-y-1">
+          <h3 id="regModalTitle" class="font-extrabold text-lg">سجّل بياناتك للدخول</h3>
+          <p class="text-xs muted-text">التسجيل بيتم <strong>مرة واحدة فقط</strong> — اكتب اسمك الحقيقي وجروبك في المعهد عشان تدخل مباشرة على مواد شعبتك.</p>
+        </div>
+        <button id="regCloseBtn" type="button" aria-label="إغلاق" class="px-2 py-1 rounded-lg sub-surface text-xs font-bold hover:opacity-80">✕</button>
+      </div>
+
+      <div id="regTrackBadge" class="flex items-center gap-2.5 p-3 rounded-xl bg-teal-500/10 border border-teal-500/25">
+        <span id="regTrackIcon" class="text-xl">🩺</span>
+        <div class="min-w-0">
+          <div class="text-[11px] font-semibold muted-text">الشعبة المختارة</div>
+          <div id="regTrackName" class="font-bold text-sm text-teal-800 truncate">صيانة الأجهزة الطبية</div>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <div class="space-y-1">
+          <label for="regNameInput" class="block text-xs font-bold">الاسم الكامل <span class="text-rose-500">*</span></label>
+          <input id="regNameInput" type="text" autocomplete="name" required placeholder="مثال: أحمد محمد علي"
+            class="w-full px-3.5 py-2.5 rounded-xl border text-sm sub-surface focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        </div>
+        <div id="regGroupWrap" class="space-y-1">
+          <label for="regGroupInput" class="block text-xs font-bold">الجروب في المعهد <span class="text-rose-500">*</span></label>
+          <input id="regGroupInput" type="text" required placeholder="مثال: جروب 1 أو A2"
+            class="w-full px-3.5 py-2.5 rounded-xl border text-sm sub-surface focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        </div>
+      </div>
+
+      <p id="regErrorMsg" class="hidden text-xs font-semibold text-rose-600 bg-rose-500/10 border border-rose-500/25 rounded-lg px-3 py-2"></p>
+
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button id="regCancelBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold sub-surface hover:opacity-80">إلغاء</button>
+        <button id="regSubmitBtn" type="submit" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-teal-700 hover:bg-teal-800 transition flex items-center gap-2">
+          <span>دخول إلى المواد</span>
+          <span aria-hidden="true">←</span>
+        </button>
+      </div>
+    </form>
   </div>
 
   <div id="toast" class="toast"></div>
@@ -1086,7 +1131,7 @@
         name: 'صيانة الأجهزة الطبية',
         enName: 'Medical Equipment Maintenance',
         icon: '🩺',
-        desc: '5 مواد متاحة بالكامل: الأجهزة الطبية + تقنيات الأجهزة + الكيمياء + الكهربية + الإلكترونيات.',
+        desc: 'بنوك الأسئلة والمراجعات الخاصة بشعبة صيانة الأجهزة الطبية.',
         available: true,
         subjectIds: ['med-calibration', 'device-tech', 'applied-chem', 'electrical-power', 'electronics-circuits']
       },
@@ -1104,13 +1149,15 @@
         name: 'المختبرات الطبية',
         enName: 'Medical Laboratories',
         icon: '🧪',
-        desc: 'مادة الباثولوجيا العملية جاهزة: 100 اختياري + ملخص 60 نقطة + 22 صورة عملي مع اختبار صور.',
+        desc: 'بنوك الأسئلة والمراجعات الخاصة بشعبة المختبرات الطبية.',
         available: true,
         subjectIds: ['pathology']
       }
     ];
 
     // ===================== STATE =====================
+    // ضع رابط Google Apps Script Web App هنا لاستقبال بيانات الطلاب على Google Sheet تلقائياً
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxgMqUIC8g--hL9wR0dlpGI9vWP5LT888Jym-7OSQIRLHCN-Q-sdiccQJfj2PYA2kaZ/exec';
     const STORAGE_KEY = 'med_devices_study_v3';
     const defaultState = {
       progress: {},
@@ -1126,7 +1173,8 @@
       activeTab: 'dashboard',
       kwCat: 'الكل',
       mcqFilter: 'الكل',
-      showAllAr: false
+      showAllAr: false,
+      studentInfo: null
     };
 
     let state = loadState();
@@ -1317,28 +1365,18 @@
       const grid = document.getElementById('tracksGrid');
       grid.innerHTML = TRACKS_DATA.map(tr => {
         if (tr.available) {
-          const prog = getTrackProgress(tr);
-          const countTxt = tr.subjectIds.length === 1 ? '1 مادة متاحة' : `${tr.subjectIds.length} مواد متاحة`;
           return `
             <button type="button" data-open-track="${tr.id}" class="card-soft p-5 text-right hover:border-teal-500 hover:shadow-md transition flex flex-col gap-3 h-full border-2 border-teal-500/20">
               <div class="flex items-center justify-between w-full">
                 <div class="w-12 h-12 rounded-2xl bg-teal-500/15 flex items-center justify-center text-2xl">${tr.icon}</div>
-                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-700">${countTxt}</span>
               </div>
               <div class="space-y-1">
                 <h4 class="font-extrabold text-base sm:text-lg">${escapeHtml(tr.name)}</h4>
                 <div class="ltr text-xs font-semibold text-teal-700">${escapeHtml(tr.enName)}</div>
                 <p class="text-xs muted-text leading-relaxed">${escapeHtml(tr.desc)}</p>
               </div>
-              <div class="mt-auto pt-2 space-y-1.5 w-full">
-                <div class="flex items-center justify-between text-[11px] font-semibold">
-                  <span class="muted-text">تقدمك (${prog.done}/${prog.total})</span>
-                  <span class="text-teal-700">${prog.pct}%</span>
-                </div>
-                <div class="w-full h-1.5 rounded-full sub-surface overflow-hidden">
-                  <div class="h-full bg-teal-600 transition-all duration-300" style="width:${prog.pct}%"></div>
-                </div>
-                <div class="text-xs font-bold text-teal-700 pt-1">دخول الشعبة ←</div>
+              <div class="mt-auto pt-2 w-full">
+                <div class="text-xs font-bold text-teal-700">دخول الشعبة ←</div>
               </div>
             </button>`;
         }
@@ -1357,8 +1395,14 @@
 
       grid.querySelectorAll('[data-open-track]').forEach(btn => {
         btn.addEventListener('click', () => {
-          state.selectedTrackId = btn.dataset.openTrack;
-          showScreen('track-subjects');
+          const trackId = btn.dataset.openTrack;
+          const info = state.studentInfo;
+          if (!isStudentRegistered(info)) {
+            openStudentRegModal(trackId);
+          } else {
+            state.selectedTrackId = trackId;
+            showScreen('track-subjects');
+          }
         });
       });
       grid.querySelectorAll('[data-track-soon]').forEach(btn => {
@@ -2042,8 +2086,187 @@
     renderFlashcard();
     updateStats();
     renderTracks();
-    showScreen(state.screen || 'tracks');
+    updateStudentBadge();
+    if (!isStudentRegistered(state.studentInfo)) {
+      showScreen('tracks');
+    } else {
+      showScreen(state.screen || 'tracks');
+    }
   
+    // ===================== STUDENT REGISTRATION & GOOGLE SHEET SYNC (ONE-TIME) =====================
+    let pendingTrackId = null;
+
+    function isTrackNeedsGroup(trackId) {
+      return trackId === 'biomed';
+    }
+
+    function isStudentRegistered(info) {
+      if (!info || !info.name) return false;
+      if (isTrackNeedsGroup(info.trackId)) return !!info.group;
+      return true;
+    }
+
+    function normalizeArabicName(s) {
+      return String(s || '')
+        .trim()
+        .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+        .replace(/[أإآ]/g, 'ا')
+        .replace(/ة/g, 'ه')
+        .replace(/ى/g, 'ي')
+        .replace(/\s+/g, ' ')
+        .toLowerCase();
+    }
+
+    function updateStudentBadge() {
+      const el = document.getElementById('studentInfoBtn');
+      if (!el) return;
+      const info = state.studentInfo;
+      if (isStudentRegistered(info)) {
+        el.textContent = info.group ? `👤 ${info.name} • ${info.group}` : `👤 ${info.name}`;
+        el.classList.remove('hidden');
+      } else {
+        el.classList.add('hidden');
+      }
+    }
+
+    function openStudentRegModal(trackId) {
+      if (isStudentRegistered(state.studentInfo)) {
+        state.selectedTrackId = trackId || state.selectedTrackId || 'biomed';
+        showScreen('track-subjects');
+        return;
+      }
+      pendingTrackId = trackId || state.selectedTrackId || 'biomed';
+      const tr = TRACKS_DATA.find(t => t.id === pendingTrackId) || TRACKS_DATA[0];
+      const needsGroup = isTrackNeedsGroup(tr.id);
+
+      document.getElementById('regTrackIcon').textContent = tr.icon;
+      document.getElementById('regTrackName').textContent = tr.name;
+
+      const subText = document.querySelector('#studentRegForm p.muted-text');
+      if (subText) {
+        subText.innerHTML = needsGroup
+          ? 'التسجيل بيتم <strong>مرة واحدة فقط</strong> — اكتب اسمك الحقيقي وجروبك في المعهد عشان تدخل مباشرة على مواد شعبتك.'
+          : 'التسجيل بيتم <strong>مرة واحدة فقط</strong> — اكتب اسمك الحقيقي عشان تدخل مباشرة على مواد شعبتك.';
+      }
+
+      const grpWrap = document.getElementById('regGroupWrap');
+      const grpIn = document.getElementById('regGroupInput');
+      if (grpWrap && grpIn) {
+        grpWrap.classList.toggle('hidden', !needsGroup);
+        grpIn.required = needsGroup;
+        grpIn.value = '';
+      }
+
+      const errEl = document.getElementById('regErrorMsg');
+      errEl.classList.add('hidden');
+      errEl.textContent = '';
+
+      const nameIn = document.getElementById('regNameInput');
+      nameIn.value = '';
+      document.getElementById('studentRegModal').classList.remove('hidden');
+      setTimeout(() => nameIn.focus(), 60);
+    }
+
+    function closeStudentRegModal() {
+      document.getElementById('studentRegModal').classList.add('hidden');
+    }
+
+    async function sendStudentToGoogleSheet(payload) {
+      if (!GOOGLE_SCRIPT_URL || !GOOGLE_SCRIPT_URL.startsWith('https://')) {
+        return { ok: true, skipped: true, duplicate: false };
+      }
+      try {
+        const res = await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => null);
+        if (data && typeof data === 'object') return data;
+        return { ok: true, duplicate: false };
+      } catch (err) {
+        try {
+          await fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+        } catch (e2) {}
+        return { ok: true, duplicate: false, offlineFallback: true };
+      }
+    }
+
+    document.getElementById('regCloseBtn')?.addEventListener('click', closeStudentRegModal);
+    document.getElementById('regCancelBtn')?.addEventListener('click', closeStudentRegModal);
+    document.getElementById('studentRegModal')?.addEventListener('click', (e) => {
+      if (e.target.id === 'studentRegModal') closeStudentRegModal();
+    });
+
+    document.getElementById('studentRegForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (isStudentRegistered(state.studentInfo)) {
+        closeStudentRegModal();
+        showScreen('track-subjects');
+        return;
+      }
+
+      const trackId = pendingTrackId || state.selectedTrackId || 'biomed';
+      const needsGroup = isTrackNeedsGroup(trackId);
+      const name = document.getElementById('regNameInput').value.trim().replace(/\s+/g, ' ');
+      const group = needsGroup ? document.getElementById('regGroupInput').value.trim().replace(/\s+/g, ' ') : '';
+      const errEl = document.getElementById('regErrorMsg');
+
+      if (!name || (needsGroup && !group)) {
+        errEl.textContent = needsGroup
+          ? 'من فضلك اكتب الاسم الكامل والجروب في المعهد للمتابعة.'
+          : 'من فضلك اكتب الاسم الكامل للمتابعة.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      errEl.classList.add('hidden');
+      const submitBtn = document.getElementById('regSubmitBtn');
+      const origHtml = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span>جاري التحقق والتسجيل...</span>';
+
+      const tr = TRACKS_DATA.find(t => t.id === trackId) || TRACKS_DATA[0];
+      const payload = {
+        timestamp: new Date().toLocaleString('ar-EG'),
+        name,
+        normalizedName: normalizeArabicName(name),
+        group,
+        trackName: tr.name,
+        trackId: tr.id
+      };
+
+      const result = await sendStudentToGoogleSheet(payload);
+
+      state.studentInfo = {
+        timestamp: payload.timestamp,
+        name,
+        group,
+        trackName: tr.name,
+        trackId: tr.id,
+        locked: true
+      };
+      state.selectedTrackId = tr.id;
+      saveState();
+      updateStudentBadge();
+
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = origHtml;
+      closeStudentRegModal();
+
+      if (result && result.duplicate) {
+        showToast('اسمك مسجل بالفعل — تم دخولك بدون تكرار ✓');
+      } else {
+        showToast(`أهلاً يا ${name} 👋`);
+      }
+      showScreen('track-subjects');
+    });
+
     // ===================== PRACTICAL SLIDES GALLERY & PHOTO QUIZ =====================
     let sqDeck = [], sqIdx = 0, sqScore = 0, sqAnswered = 0, sqLocked = false;
 
