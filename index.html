@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f766e" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Cpath d='M8 34h12l6-14 8 28 7-18 5 4h10' fill='none' stroke='%23ffffff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
-  <title>مراجعة ليلة الامتحان | بنوك كل الشعب بالكامل</title>
+  <title>مراجعة ليلة الامتحان | بنوك الشعب كلها بالكامل </title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     :root {
@@ -186,6 +186,9 @@
     nav::-webkit-scrollbar { height: 4px; }
     nav::-webkit-scrollbar-thumb { background: rgba(100,116,139,0.3); border-radius: 99px; }
   </style>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -1201,6 +1204,10 @@
     // ضع رابط Google Apps Script Web App هنا لاستقبال بيانات الطلاب على Google Sheet تلقائياً
     const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxgMqUIC8g--hL9wR0dlpGI9vWP5LT888Jym-7OSQIRLHCN-Q-sdiccQJfj2PYA2kaZ/exec';
     const STORAGE_KEY = 'med_devices_study_v3';
+    // حدّث APP_VERSION مع ملف version.json على GitHub لإجبار كل الأجهزة المفتوحة على إعادة التحميل تلقائياً
+    const APP_VERSION = '2026-12-21-1';
+    // ارفع REG_VERSION (مثلاً 3) لو عايز كل الطلاب يعيدوا تسجيل بياناتهم فقط بدون مسح تقدم المذاكرة
+    const REG_VERSION = 2;
     const defaultState = {
       progress: {},
       essayDone: {},
@@ -1250,7 +1257,14 @@
           return { ...defaultState, progress: {} };
         }
         const p = JSON.parse(raw);
-        return { ...defaultState, ...p, progress: p.progress || {} };
+        const merged = { ...defaultState, ...p, progress: p.progress || {} };
+        const info = merged.studentInfo;
+        if (info && !info.isAdmin && (Number(info.regVersion) || 1) < REG_VERSION) {
+          merged.studentInfo = null;
+          merged.screen = 'tracks';
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(merged)); } catch (e) {}
+        }
+        return merged;
       } catch (e) {
         return { ...defaultState, progress: {} };
       }
@@ -2515,7 +2529,8 @@
         group,
         trackName: tr.name,
         trackId: tr.id,
-        locked: true
+        locked: true,
+        regVersion: REG_VERSION
       };
       state.selectedTrackId = tr.id;
       saveState();
@@ -2644,6 +2659,63 @@
     document.getElementById('slideLightbox')?.addEventListener('click', (e) => {
       if (e.target.id === 'slideLightbox') e.target.classList.add('hidden');
     });
+
+
+    // ===================== AUTO UPDATE CHECK (GITHUB PAGES / version.json) =====================
+    async function clearOldServiceWorkersAndCaches() {
+      try {
+        if ('serviceWorker' in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map(r => r.unregister()));
+        }
+      } catch (e) {}
+      try {
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map(k => caches.delete(k)));
+        }
+      } catch (e) {}
+    }
+
+    let __updateCheckBusy = false;
+    async function checkForPlatformUpdate() {
+      if (__updateCheckBusy) return;
+      if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
+      __updateCheckBusy = true;
+      try {
+        const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        const remoteVer = String((data && data.version) || '').trim();
+        if (!remoteVer || remoteVer === APP_VERSION) return;
+
+        // منع التكرار اللانهائي لو تم التحديث لرقم الإصدار ده بالفعل في نفس الجلسة
+        try {
+          if (sessionStorage.getItem('med_app_reloaded_ver') === remoteVer) return;
+          sessionStorage.setItem('med_app_reloaded_ver', remoteVer);
+        } catch (e) {}
+
+        if (typeof showToast === 'function') {
+          showToast('تم رصد تحديث جديد — جاري إعادة تحميل المنصة...');
+        }
+        await clearOldServiceWorkersAndCaches();
+
+        const nextUrl = new URL(location.href);
+        nextUrl.searchParams.set('v', remoteVer);
+        setTimeout(() => { location.replace(nextUrl.toString()); }, 600);
+      } catch (e) {
+        // تجاهل صامت لو الملف مش مرفوع أو مفيش نت
+      } finally {
+        __updateCheckBusy = false;
+      }
+    }
+
+    clearOldServiceWorkersAndCaches();
+    setTimeout(checkForPlatformUpdate, 1500);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') checkForPlatformUpdate();
+    });
+    setInterval(checkForPlatformUpdate, 5 * 60 * 1000);
 
   </script>
 </body>
