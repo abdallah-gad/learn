@@ -1779,7 +1779,7 @@
     const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxgMqUIC8g--hL9wR0dlpGI9vWP5LT888Jym-7OSQIRLHCN-Q-sdiccQJfj2PYA2kaZ/exec';
     const STORAGE_KEY = 'med_devices_study_v3';
     // حدّث APP_VERSION مع ملف version.json على GitHub لإجبار كل الأجهزة المفتوحة على إعادة التحميل تلقائياً
-    const APP_VERSION = '2026-12-22-2';
+    const APP_VERSION = '2026-12-22-3';
     // ارفع REG_VERSION (مثلاً 3) لو عايز كل الطلاب يعيدوا تسجيل بياناتهم فقط بدون مسح تقدم المذاكرة
     const REG_VERSION = 2;
     const defaultState = {
@@ -3078,7 +3078,7 @@
       showScreen('tracks');
     });
     document.addEventListener('keydown', (e) => {
-      if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+      if ((e.ctrlKey || e.metaKey) && e.altKey && !e.shiftKey && e.code === 'KeyM') {
         e.preventDefault();
         openAdminLoginModal();
       }
