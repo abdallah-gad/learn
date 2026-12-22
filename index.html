@@ -185,6 +185,371 @@
     }
     nav::-webkit-scrollbar { height: 4px; }
     nav::-webkit-scrollbar-thumb { background: rgba(100,116,139,0.3); border-radius: 99px; }
+
+    /* =================== ENHANCEMENTS =================== */
+    .bookmark-btn {
+      transition: transform 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+    .bookmark-btn.bookmarked {
+      background: rgba(245, 158, 11, 0.2) !important;
+      color: #b45309 !important;
+      border-color: rgba(245, 158, 11, 0.45) !important;
+    }
+    html.dark .bookmark-btn.bookmarked {
+      color: #fcd34d !important;
+    }
+    .bookmark-btn:active { transform: scale(0.92); }
+    .scroll-top-btn {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 1.25rem;
+      z-index: 40;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .scroll-top-btn.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    /* =================== MIND MAP STUDIO =================== */
+    .mm-toolbar {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 0.375rem;
+      overflow-x: auto;
+      padding-bottom: 0.2rem;
+    }
+    .mm-toolbar::-webkit-scrollbar { height: 4px; }
+    .mm-toolbar::-webkit-scrollbar-thumb { background: rgba(100,116,139,0.28); border-radius: 99px; }
+    .mm-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      padding: 0.38rem 0.65rem;
+      border-radius: 0.65rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: var(--card-sub);
+      color: var(--text);
+      transition: all 0.14s ease;
+      cursor: pointer;
+    }
+    .mm-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: rgba(15, 118, 110, 0.1);
+    }
+    .mm-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+    .mm-btn-primary {
+      background: #0f766e;
+      color: #ffffff;
+      border-color: #0f766e;
+    }
+    .mm-btn-primary:hover:not(:disabled) {
+      background: #115e59;
+      color: #ffffff;
+    }
+    .mm-btn-active {
+      background: rgba(79, 70, 229, 0.14);
+      border-color: #6366f1;
+      color: #4338ca;
+    }
+    html.dark .mm-btn-active {
+      color: #a5b4fc;
+      border-color: #818cf8;
+    }
+    .mm-btn-danger:hover:not(:disabled) {
+      border-color: #dc2626;
+      background: rgba(220, 38, 38, 0.12);
+      color: #dc2626;
+    }
+    .mm-sep {
+      width: 1px;
+      height: 22px;
+      background: var(--border);
+      flex-shrink: 0;
+      margin: 0 0.1rem;
+    }
+    .mm-stage {
+      position: relative;
+      width: 100%;
+      height: clamp(460px, 68vh, 720px);
+      overflow: hidden;
+      border-radius: 1rem;
+      border: 1px solid var(--border);
+      background-color: var(--card-sub);
+      background-image: radial-gradient(circle, rgba(100, 116, 139, 0.24) 1.15px, transparent 1.15px);
+      background-size: 22px 22px;
+      touch-action: none;
+      user-select: none;
+      cursor: grab;
+    }
+    html.dark .mm-stage {
+      background-color: #0d1526;
+      background-image: radial-gradient(circle, rgba(148, 163, 184, 0.18) 1.15px, transparent 1.15px);
+    }
+    .mm-stage.is-panning { cursor: grabbing; }
+    .mm-stage.mm-fullscreen {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      height: 100dvh;
+      width: 100vw;
+      border-radius: 0;
+      border: none;
+    }
+    .mm-fs-toolbar-wrap.mm-fs-active {
+      position: fixed;
+      top: 0.75rem;
+      left: 0.75rem;
+      right: 0.75rem;
+      z-index: 56;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.28);
+    }
+    .mm-world {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: 0 0;
+      will-change: transform;
+    }
+    .mm-svg {
+      position: absolute;
+      top: -4000px;
+      left: -4000px;
+      width: 8000px;
+      height: 8000px;
+      overflow: visible;
+      pointer-events: none;
+    }
+    .mm-node {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      min-width: 112px;
+      max-width: 245px;
+      padding: 0.52rem 0.85rem;
+      border-radius: 0.85rem;
+      background: var(--card);
+      color: var(--text);
+      border: 2px solid var(--node-color, #0f766e);
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.08);
+      font-size: 0.79rem;
+      font-weight: 700;
+      line-height: 1.38;
+      text-align: center;
+      cursor: pointer;
+      transition: box-shadow 0.14s ease, filter 0.16s ease, opacity 0.16s ease;
+      word-wrap: break-word;
+      overflow-wrap: anywhere;
+      touch-action: none;
+    }
+    html.dark .mm-node {
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+    .mm-node:hover {
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.16);
+      z-index: 4;
+    }
+    .mm-node.depth-0 {
+      min-width: 168px;
+      max-width: 280px;
+      padding: 0.8rem 1.25rem;
+      border-radius: 1.15rem;
+      font-size: 0.98rem;
+      font-weight: 800;
+      background: var(--node-color, #0f766e);
+      color: #ffffff !important;
+      border-color: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.22);
+      z-index: 3;
+    }
+    .mm-node.depth-1 {
+      min-width: 132px;
+      padding: 0.56rem 0.95rem;
+      font-size: 0.84rem;
+      font-weight: 800;
+      border-width: 2.5px;
+      background: color-mix(in srgb, var(--node-color, #0f766e) 12%, var(--card));
+    }
+    .mm-node.selected {
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.38), 0 10px 24px rgba(15, 23, 42, 0.18) !important;
+      z-index: 6;
+    }
+    .mm-node.is-match {
+      box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.85), 0 10px 24px rgba(15, 23, 42, 0.2) !important;
+      z-index: 7;
+    }
+    .mm-node.is-dragging {
+      opacity: 0.94;
+      cursor: grabbing;
+      z-index: 10;
+      box-shadow: 0 16px 34px rgba(15, 23, 42, 0.25) !important;
+    }
+    .mm-node-note {
+      margin-top: 0.24rem;
+      font-size: 0.68rem;
+      font-weight: 500;
+      opacity: 0.82;
+      line-height: 1.3;
+    }
+    .mm-node.depth-0 .mm-node-note { color: rgba(255, 255, 255, 0.92); opacity: 1; }
+    .mm-node.quiz-hidden .mm-node-text,
+    .mm-node.quiz-hidden .mm-node-note {
+      filter: blur(5.5px);
+      transition: filter 0.18s ease;
+    }
+    .mm-node.quiz-hidden::after {
+      content: "اضغط لإظهار";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: var(--node-color, #0f766e);
+      background: color-mix(in srgb, var(--card) 58%, transparent);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+    .mm-collapse-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--node-color, #0f766e);
+      color: #ffffff;
+      border: 2px solid var(--card);
+      font-size: 0.66rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.22);
+      z-index: 8;
+      padding: 0;
+      line-height: 1;
+    }
+    .mm-collapse-btn.side-left { left: -12px; }
+    .mm-collapse-btn.side-right { right: -12px; }
+    .mm-quick-add {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--node-color, #0f766e);
+      border: 1.5px solid var(--node-color, #0f766e);
+      font-size: 0.85rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.14s ease, transform 0.14s ease;
+      z-index: 8;
+      padding: 0;
+      line-height: 1;
+    }
+    .mm-quick-add.side-left { left: -28px; }
+    .mm-quick-add.side-right { right: -28px; }
+    .mm-node:hover .mm-quick-add,
+    .mm-node.selected .mm-quick-add {
+      opacity: 1;
+    }
+    .mm-node.has-children .mm-quick-add.side-left { left: -38px; }
+    .mm-node.has-children .mm-quick-add.side-right { right: -38px; }
+    .mm-inline-input {
+      width: 100%;
+      min-width: 120px;
+      background: rgba(255, 255, 255, 0.96);
+      color: #0f172a;
+      border: 2px solid #6366f1;
+      border-radius: 0.5rem;
+      padding: 0.25rem 0.45rem;
+      font-size: inherit;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+    }
+    .mm-inspector {
+      position: absolute;
+      bottom: 0.75rem;
+      right: 0.75rem;
+      width: min(320px, calc(100% - 1.5rem));
+      z-index: 20;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.2);
+      padding: 0.85rem;
+    }
+    .mm-stage.mm-fullscreen .mm-inspector {
+      bottom: 1rem;
+      right: 1rem;
+    }
+    .mm-color-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .mm-color-dot:hover { transform: scale(1.12); }
+    .mm-color-dot.active {
+      border-color: var(--text);
+      transform: scale(1.15);
+    }
+    .mm-hint-bar {
+      position: absolute;
+      bottom: 0.7rem;
+      left: 0.7rem;
+      z-index: 12;
+      background: color-mix(in srgb, var(--card) 86%, transparent);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.28rem 0.75rem;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    @media (max-width: 640px) {
+      .mm-hint-bar { display: none; }
+      .mm-stage { height: 64vh; min-height: 400px; }
+      .mm-inspector {
+        left: 0.5rem;
+        right: 0.5rem;
+        bottom: 0.5rem;
+        width: auto;
+      }
+    }
   </style>
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
@@ -229,6 +594,7 @@
         <button type="button" data-tab="essay" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap">المقالي (8)</button>
         <button type="button" data-tab="slides" id="slidesTabBtn" class="tab-btn hidden px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap">صور العملي (22)</button>
         <button type="button" data-tab="keywords" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap">شفرة الكلمات</button>
+        <button type="button" data-tab="mindmap" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap">🧠 خرائط ذهنية</button>
         <button type="button" data-tab="mcq" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap">بنك الاختياري (95)</button>
         <button type="button" data-tab="tf" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap">صح وغلط (13)</button>
         <button type="button" data-tab="flashcards" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap">بطاقات الحفظ</button>
@@ -254,6 +620,25 @@
               <path d="M6 34h12l7-16 8 30 7-20 6 6h12" />
             </svg>
           </div>
+        </div>
+      </div>
+
+      <div id="homeQuickStats" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="card-soft p-3.5 text-center">
+          <div id="homeTotalQs" class="text-xl sm:text-2xl font-extrabold text-teal-700">0</div>
+          <div class="text-[11px] muted-text font-semibold">إجمالي أسئلة المنصة</div>
+        </div>
+        <div class="card-soft p-3.5 text-center">
+          <div id="homeSolvedQs" class="text-xl sm:text-2xl font-extrabold text-indigo-600">0</div>
+          <div class="text-[11px] muted-text font-semibold">اللي أنجزته</div>
+        </div>
+        <div class="card-soft p-3.5 text-center">
+          <div id="homeBookmarks" class="text-xl sm:text-2xl font-extrabold text-amber-600">0</div>
+          <div class="text-[11px] muted-text font-semibold">أسئلة مفضّلة ⭐</div>
+        </div>
+        <div class="card-soft p-3.5 text-center">
+          <div id="homeMindMapsCount" class="text-xl sm:text-2xl font-extrabold text-emerald-600">0</div>
+          <div class="text-[11px] muted-text font-semibold">خرائط ذهنية 🧠</div>
         </div>
       </div>
 
@@ -352,7 +737,14 @@
         </button>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <button type="button" data-goto="mindmap" class="card-soft p-4 text-right border-2 border-purple-500/25 hover:border-purple-500 transition">
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-bold text-sm">🧠 الخرائط الذهنية</span>
+            <span id="dashMmStat" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-700">جديد</span>
+          </div>
+          <p class="text-xs muted-text">اعمل خريطتك الذهنية بإيدك أو ولّدها تلقائي من المادة وصدّرها صورة PNG.</p>
+        </button>
         <button type="button" data-goto="keywords" class="card-soft p-4 text-right hover:border-teal-500 transition">
           <div class="font-bold text-sm mb-1">🔑 شفرة الكلمات المفتاحية</div>
           <p class="text-xs muted-text">جدول سريع قابل للبحث: أول ما تشوف الكلمة الإنجليزي اختار الإجابة فوراً.</p>
@@ -384,7 +776,10 @@
           <h2 class="font-bold text-lg">أسئلة المقالي الـ 8</h2>
           <p class="text-xs muted-text">إجابات إنجليزي سهلة الحفظ + الشرح العربي + علامة «حفظته».</p>
         </div>
-        <span id="essayBadge" class="text-xs font-bold bg-teal-500/15 text-teal-700 px-3 py-1 rounded-full self-start">حفظت 0 من 8</span>
+        <div class="flex flex-wrap items-center gap-2 self-start">
+          <button id="essayToMindMapBtn" type="button" class="text-xs font-bold px-3 py-1.5 rounded-full bg-purple-600 text-white hover:bg-purple-700 transition">🧠 حوّل المقالي لخريطة ذهنية</button>
+          <span id="essayBadge" class="text-xs font-bold bg-teal-500/15 text-teal-700 px-3 py-1 rounded-full">حفظت 0 من 8</span>
+        </div>
       </div>
       <div id="essayList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
@@ -392,12 +787,15 @@
     <!-- 3. KEYWORDS -->
     <section id="view-keywords" class="hidden space-y-4 fade-in">
       <div class="card-soft p-4 space-y-3">
-        <div class="flex items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="font-bold text-lg">شفرة الكلمات المفتاحية</h2>
             <p class="text-xs muted-text">ابحث بأي كلمة إنجليزي أو عربي عشان تجيب الإجابة فوراً.</p>
           </div>
-          <span id="kwCount" class="text-xs font-bold muted-text"></span>
+          <div class="flex items-center gap-2">
+            <button id="kwToMindMapBtn" type="button" class="text-xs font-bold px-3 py-1.5 rounded-full bg-purple-600 text-white hover:bg-purple-700 transition">🧠 اعرضها كخريطة ذهنية</button>
+            <span id="kwCount" class="text-xs font-bold muted-text"></span>
+          </div>
         </div>
         <input id="kwSearch" type="text" placeholder="ابحث مثلاً: sawtooth أو 400 أو SpMet أو parallel..."
           class="w-full px-3.5 py-2.5 rounded-xl text-sm sub-surface focus:outline-none focus:ring-2 focus:ring-teal-500" />
@@ -606,6 +1004,125 @@
       </div>
     </section>
 
+    <!-- =================== MIND MAP STUDIO VIEW =================== -->
+    <section id="view-mindmap" class="hidden space-y-3 fade-in">
+      <!-- Header & Map Switcher -->
+      <div class="card-soft p-4 space-y-3">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-extrabold text-lg flex items-center gap-2">
+              <span>🧠 صانع الخرائط الذهنية التفاعلية</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-700">تفاعلي</span>
+            </h2>
+            <p class="text-xs muted-text mt-0.5">ارسم خريطتك الذهنية، اسحب الفروع بحرية، اختبر نفسك عليها، أو صدّرها صورة PNG واضحة للمذاكرة والمشاركة.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="mmNewBtn" type="button" class="mm-btn mm-btn-primary">+ خريطة جديدة</button>
+            <button id="mmAutoGenBtn" type="button" class="mm-btn" style="border-color: rgba(147,51,234,.4); color: #7e22ce;">⚡ توليد من المادة</button>
+            <button id="mmImportBtn" type="button" class="mm-btn">📥 استيراد JSON</button>
+            <input id="mmImportInput" type="file" accept=".json,application/json" class="hidden" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="mmMapSelect" class="text-xs font-bold muted-text shrink-0">الخريطة الحالية:</label>
+          <select id="mmMapSelect" class="flex-1 min-w-[180px] px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold sub-surface focus:outline-none focus:ring-2 focus:ring-teal-500"></select>
+          <button id="mmRenameMapBtn" type="button" class="mm-btn" title="تغيير اسم الخريطة">✏️ تسمية</button>
+          <button id="mmDeleteMapBtn" type="button" class="mm-btn mm-btn-danger" title="حذف الخريطة">🗑️ حذف</button>
+        </div>
+      </div>
+
+      <!-- Toolbar + Canvas Wrapper -->
+      <div id="mmToolbarWrap" class="mm-fs-toolbar-wrap card-soft p-2.5 space-y-2">
+        <div class="mm-toolbar">
+          <button id="mmAddChildBtn" type="button" class="mm-btn mm-btn-primary" title="إضافة فرع فرعي (Tab)">+ فرع فرعي</button>
+          <button id="mmAddSiblingBtn" type="button" class="mm-btn" title="إضافة فرع مجاور (Enter)">+ مجاور</button>
+          <button id="mmEditNodeBtn" type="button" class="mm-btn" title="تعديل النص (دبل كليك)">✏️ تعديل</button>
+          <button id="mmDelNodeBtn" type="button" class="mm-btn mm-btn-danger" title="حذف الفرع (Delete)">🗑️ حذف فرع</button>
+
+          <span class="mm-sep"></span>
+
+          <button id="mmUndoBtn" type="button" class="mm-btn" title="تراجع (Ctrl+Z)">↩️ تراجع</button>
+          <button id="mmRedoBtn" type="button" class="mm-btn" title="إعادة (Ctrl+Y)">↪️ إعادة</button>
+
+          <span class="mm-sep"></span>
+
+          <select id="mmLayoutSelect" class="px-2.5 py-1.5 rounded-lg text-xs font-bold sub-surface focus:outline-none" title="نمط توزيع الخريطة">
+            <option value="radial">متوازن (Radial)</option>
+            <option value="tree-rtl">شجرة عربي (←)</option>
+            <option value="tree-ltr">شجرة إنجليزي (→)</option>
+          </select>
+          <button id="mmAutoLayoutBtn" type="button" class="mm-btn" title="إعادة ترتيب تلقائي بدون تداخل">✨ ترتيب</button>
+
+          <span class="mm-sep"></span>
+
+          <button id="mmQuizModeBtn" type="button" class="mm-btn" title="إخفاء الفروع الفرعية لاختبار حفظك">👁️ وضع الاختبار</button>
+          <button id="mmExpandAllBtn" type="button" class="mm-btn" title="فتح كل الفروع المطوية">⊞ فتح الكل</button>
+          <button id="mmCollapseL1Btn" type="button" class="mm-btn" title="طي الفروع الفرعية">⊟ طي</button>
+
+          <span class="mm-sep"></span>
+
+          <button id="mmZoomOutBtn" type="button" class="mm-btn" title="تصغير">−</button>
+          <span id="mmZoomLabel" class="text-[11px] font-bold muted-text min-w-[40px] text-center">100%</span>
+          <button id="mmZoomInBtn" type="button" class="mm-btn" title="تكبير">+</button>
+          <button id="mmFitBtn" type="button" class="mm-btn" title="ملاءمة للشاشة">⊡ ملاءمة</button>
+          <button id="mmFullscreenBtn" type="button" class="mm-btn" title="ملء الشاشة">⛶ تكبير</button>
+
+          <span class="mm-sep"></span>
+
+          <button id="mmExportPngBtn" type="button" class="mm-btn" title="تحميل كصورة PNG واضحة">🖼️ PNG</button>
+          <button id="mmExportJsonBtn" type="button" class="mm-btn" title="تحميل ملف JSON لمشاركته مع زمايلك">📄 JSON</button>
+        </div>
+
+        <!-- Inline Search inside Mind Map -->
+        <div class="flex items-center gap-2">
+          <input id="mmSearchInput" type="text" placeholder="🔍 ابحث داخل الخريطة الذهنية للوصول السريع لأي فرع..."
+            class="flex-1 px-3 py-1.5 rounded-xl text-xs sub-surface focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          <span id="mmStatsLabel" class="text-[11px] font-bold muted-text whitespace-nowrap">0 عقدة</span>
+        </div>
+      </div>
+
+      <!-- Interactive Canvas Stage -->
+      <div id="mmStage" class="mm-stage" role="application" aria-label="لوحة الخريطة الذهنية التفاعلية">
+        <div id="mmWorld" class="mm-world">
+          <svg id="mmSvg" class="mm-svg" viewBox="-4000 -4000 8000 8000" xmlns="http://www.w3.org/2000/svg"></svg>
+          <div id="mmNodes"></div>
+        </div>
+
+        <div class="mm-hint-bar">
+          سحب الخلفية للتحريك • عجلة الماوس للتكبير • دبل كليك لتعديل • Tab فرع فرعي • Enter فرع مجاور
+        </div>
+
+        <!-- Floating Node Inspector -->
+        <div id="mmInspector" class="mm-inspector hidden space-y-2.5 fade-in">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-teal-700">تعديل الفرع المحدد</span>
+            <button id="mmInspectorClose" type="button" class="text-xs font-bold px-1.5 py-0.5 rounded-lg sub-surface hover:opacity-80">✕</button>
+          </div>
+          <input id="mmNodeTextInput" type="text" placeholder="عنوان الفرع..."
+            class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm font-bold sub-surface focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          <textarea id="mmNodeNoteInput" rows="2" placeholder="ملاحظة أو شرح مختصر (اختياري)..."
+            class="w-full px-3 py-1.5 rounded-xl text-xs sub-surface focus:outline-none focus:ring-2 focus:ring-teal-500 resize-none"></textarea>
+          <div class="space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold muted-text">لون الفرع</span>
+              <label class="inline-flex items-center gap-1 text-[11px] muted-text cursor-pointer">
+                <input id="mmColorSubtreeCheck" type="checkbox" checked class="accent-teal-600" />
+                <span>طبّق على الأبناء</span>
+              </label>
+            </div>
+            <div id="mmColorPalette" class="flex items-center gap-1.5 flex-wrap"></div>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 pt-1 border-t" style="border-color: var(--border);">
+            <button id="mmInspAddChild" type="button" class="mm-btn mm-btn-primary text-[11px]">+ فرع</button>
+            <button id="mmInspToggleCollapse" type="button" class="mm-btn text-[11px]">طي/فتح</button>
+            <button id="mmInspSpeak" type="button" class="mm-btn text-[11px]" title="نطق النص الإنجليزي">🔊 نطق</button>
+            <button id="mmInspDelete" type="button" class="mm-btn mm-btn-danger text-[11px] mr-auto">حذف</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer class="max-w-5xl w-full mx-auto px-4 py-5 text-center text-xs muted-text space-y-1.5 border-t" style="border-color: var(--border);">
@@ -713,6 +1230,60 @@
       </div>
     </form>
   </div>
+
+  <!-- Mind Map Create / Template Modal -->
+  <div id="mmCreateModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <form id="mmCreateForm" class="card-soft max-w-md w-full p-5 space-y-4 shadow-2xl fade-in">
+      <div class="flex items-center justify-between gap-2">
+        <h3 id="mmCreateModalTitle" class="font-extrabold text-base">🧠 إنشاء خريطة ذهنية جديدة</h3>
+        <button id="mmCreateCloseBtn" type="button" class="px-2 py-1 rounded-lg sub-surface text-xs font-bold">✕</button>
+      </div>
+      <div class="space-y-1">
+        <label for="mmCreateNameInput" class="block text-xs font-bold">اسم الخريطة</label>
+        <input id="mmCreateNameInput" type="text" required placeholder="مثال: ملخص الأوسيلوسكوب و DSO"
+          class="w-full px-3.5 py-2.5 rounded-xl text-sm sub-surface focus:outline-none focus:ring-2 focus:ring-teal-500" />
+      </div>
+      <div id="mmTemplateWrap" class="space-y-1.5">
+        <div class="text-xs font-bold">اختار قالب البداية:</div>
+        <div class="grid grid-cols-2 gap-2 text-xs font-bold">
+          <label class="p-2.5 rounded-xl sub-surface border cursor-pointer flex items-start gap-2 has-[:checked]:border-teal-600 has-[:checked]:bg-teal-500/10">
+            <input type="radio" name="mmTemplate" value="blank" checked class="mt-0.5 accent-teal-600" />
+            <span>خريطة فارغة<span class="block text-[10px] font-normal muted-text">ابدأ من الصفر</span></span>
+          </label>
+          <label class="p-2.5 rounded-xl sub-surface border cursor-pointer flex items-start gap-2 has-[:checked]:border-teal-600 has-[:checked]:bg-teal-500/10">
+            <input type="radio" name="mmTemplate" value="lesson" class="mt-0.5 accent-teal-600" />
+            <span>ملخص درس<span class="block text-[10px] font-normal muted-text">تعريف / مميزات / أمثلة</span></span>
+          </label>
+          <label class="p-2.5 rounded-xl sub-surface border cursor-pointer flex items-start gap-2 has-[:checked]:border-teal-600 has-[:checked]:bg-teal-500/10">
+            <input type="radio" name="mmTemplate" value="compare" class="mt-0.5 accent-teal-600" />
+            <span>مقارنة سريعة<span class="block text-[10px] font-normal muted-text">مفهوم A مقابل B</span></span>
+          </label>
+          <label class="p-2.5 rounded-xl sub-surface border cursor-pointer flex items-start gap-2 has-[:checked]:border-teal-600 has-[:checked]:bg-teal-500/10">
+            <input type="radio" name="mmTemplate" value="subject" class="mt-0.5 accent-teal-600" />
+            <span>من المادة الحالية<span class="block text-[10px] font-normal muted-text">توليد ذكي تلقائي</span></span>
+          </label>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button id="mmCreateCancelBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold sub-surface">إلغاء</button>
+        <button id="mmCreateSubmitBtn" type="submit" class="px-5 py-2 rounded-xl text-xs font-bold text-white bg-teal-700 hover:bg-teal-800">إنشاء الخريطة</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Mind Map Confirm Delete Modal -->
+  <div id="mmDeleteModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="card-soft max-w-sm w-full p-5 space-y-4 shadow-xl fade-in">
+      <h3 class="font-bold text-base">تأكيد حذف الخريطة</h3>
+      <p id="mmDeleteModalMsg" class="text-sm muted-text">هل أنت متأكد من حذف هذه الخريطة الذهنية نهائياً؟</p>
+      <div class="flex items-center justify-end gap-2">
+        <button id="mmCancelDeleteBtn" type="button" class="px-3.5 py-2 rounded-xl text-sm font-semibold sub-surface">إلغاء</button>
+        <button id="mmConfirmDeleteBtn" type="button" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700">أيوه احذف</button>
+      </div>
+    </div>
+  </div>
+
+  <button id="scrollTopBtn" type="button" class="scroll-top-btn" aria-label="العودة للأعلى" title="العودة للأعلى">↑</button>
 
   <div id="toast" class="toast"></div>
 
@@ -1215,6 +1786,7 @@
       essayDone: {},
       mcqAns: {},
       tfAns: {},
+      mcqBookmarks: {},
       streak: 0,
       dark: false,
       soundOn: true,
@@ -1232,7 +1804,8 @@
 
     function ensureProgressBucket(subId) {
       if (!state.progress) state.progress = {};
-      if (!state.progress[subId]) state.progress[subId] = { essayDone: {}, mcqAns: {}, tfAns: {} };
+      if (!state.progress[subId]) state.progress[subId] = { essayDone: {}, mcqAns: {}, tfAns: {}, mcqBookmarks: {} };
+      if (!state.progress[subId].mcqBookmarks) state.progress[subId].mcqBookmarks = {};
       return state.progress[subId];
     }
 
@@ -1277,6 +1850,7 @@
         b.essayDone = state.essayDone;
         b.mcqAns = state.mcqAns;
         b.tfAns = state.tfAns;
+        b.mcqBookmarks = state.mcqBookmarks || {};
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {}
     }
@@ -1311,6 +1885,7 @@
       state.essayDone = b.essayDone || {};
       state.mcqAns = b.mcqAns || {};
       state.tfAns = b.tfAns || {};
+      state.mcqBookmarks = b.mcqBookmarks || {};
       state.kwCat = 'الكل';
       state.mcqFilter = 'الكل';
 
@@ -1421,6 +1996,7 @@
 
     function renderTracks() {
       const grid = document.getElementById('tracksGrid');
+      if (typeof updateHomeQuickStats === 'function') updateHomeQuickStats();
       grid.innerHTML = TRACKS_DATA.map(tr => {
         if (tr.available) {
           return `
@@ -1537,7 +2113,7 @@
     }
 
     // ===================== NAVIGATION =====================
-    const ALL_VIEWS = ['tracks', 'track-subjects', 'dashboard', 'essay', 'slides', 'keywords', 'mcq', 'tf', 'flashcards', 'match', 'exam'];
+    const ALL_VIEWS = ['tracks', 'track-subjects', 'dashboard', 'essay', 'slides', 'keywords', 'mindmap', 'mcq', 'tf', 'flashcards', 'match', 'exam'];
 
     function showScreen(screen) {
       const admin = isSuperAdmin(state.studentInfo);
@@ -1597,11 +2173,12 @@
       saveState();
       document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
       ['tracks', 'track-subjects'].forEach(id => document.getElementById('view-' + id).classList.add('hidden'));
-      ['dashboard', 'essay', 'slides', 'keywords', 'mcq', 'tf', 'flashcards', 'match', 'exam'].forEach(id => {
+      ['dashboard', 'essay', 'slides', 'keywords', 'mindmap', 'mcq', 'tf', 'flashcards', 'match', 'exam'].forEach(id => {
         document.getElementById('view-' + id).classList.toggle('hidden', id !== tab);
       });
       if (tab === 'match' && !matchStarted) startMatchRound();
       if (tab === 'slides') renderSlidesGallery();
+      if (tab === 'mindmap' && typeof openMindMapTab === 'function') openMindMapTab();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
@@ -1649,6 +2226,12 @@
       document.getElementById('mcqWrong').textContent = mWrong;
       document.getElementById('tfRight').textContent = tRight;
       document.getElementById('tfWrong').textContent = tWrong;
+      if (typeof updateHomeQuickStats === 'function') updateHomeQuickStats();
+      const dashMmEl = document.getElementById('dashMmStat');
+      if (dashMmEl && typeof getSubjectMindMaps === 'function' && typeof mmStore !== 'undefined' && mmStore && mmStore.maps) {
+        const cnt = getSubjectMindMaps(ACTIVE_SUBJECT_ID).length;
+        dashMmEl.textContent = cnt ? `${cnt} خريطة` : 'جديد';
+      }
     }
 
     // ===================== ESSAY =====================
@@ -1706,7 +2289,7 @@
     function renderKeywords() {
       const cats = ['الكل', ...Array.from(new Set(KEYWORDS_DATA.map(k => k.cat)))];
       const cw = document.getElementById('kwCategories');
-      cw.innerHTML = cats.map(c => `<button type="button" data-kwcat="${c}" class="text-xs font-semibold px-3 py-1 rounded-full border transition ${state.kwCat === c ? 'bg-teal-700 text-white border-teal-700' : 'sub-surface'}">${c}</button>`).join('');
+      cw.innerHTML = cats.map(c => `<button type="button" data-kwcat="${escapeHtml(c)}" class="text-xs font-semibold px-3 py-1 rounded-full border transition ${state.kwCat === c ? 'bg-teal-700 text-white border-teal-700' : 'sub-surface'}">${escapeHtml(c)}</button>`).join('');
       cw.querySelectorAll('[data-kwcat]').forEach(btn => btn.addEventListener('click', () => {
         state.kwCat = btn.dataset.kwcat; saveState(); renderKeywords();
       }));
@@ -1743,9 +2326,14 @@
     let mcqOrder = MCQ_DATA.slice();
     let mcqIsShuffled = false;
     function renderMcq() {
-      const cats = ['الكل', 'لم يُحل بعد', 'الأخطاء فقط', ...Array.from(new Set(MCQ_DATA.map(q => q.cat).filter(Boolean)))];
+      const bmMap = state.mcqBookmarks || {};
+      const bmCount = Object.values(bmMap).filter(Boolean).length;
+      const cats = ['الكل', 'لم يُحل بعد', 'الأخطاء فقط', `المفضلة ⭐`, ...Array.from(new Set(MCQ_DATA.map(q => q.cat).filter(Boolean)))];
       const fw = document.getElementById('mcqFilters');
-      fw.innerHTML = cats.map(c => `<button type="button" data-mcqfilter="${c}" class="text-xs font-semibold px-2.5 py-1 rounded-full border transition ${state.mcqFilter === c ? 'bg-indigo-700 text-white border-indigo-700' : 'sub-surface'}">${c}</button>`).join('');
+      fw.innerHTML = cats.map(c => {
+        const label = c === 'المفضلة ⭐' && bmCount ? `المفضلة ⭐ (${bmCount})` : c;
+        return `<button type="button" data-mcqfilter="${escapeHtml(c)}" class="text-xs font-semibold px-2.5 py-1 rounded-full border transition ${state.mcqFilter === c ? 'bg-indigo-700 text-white border-indigo-700' : 'sub-surface'}">${escapeHtml(label)}</button>`;
+      }).join('');
       fw.querySelectorAll('[data-mcqfilter]').forEach(btn => btn.addEventListener('click', () => {
         state.mcqFilter = btn.dataset.mcqfilter; saveState(); renderMcq();
       }));
@@ -1756,6 +2344,7 @@
         const matchF = state.mcqFilter === 'الكل' ? true
           : state.mcqFilter === 'لم يُحل بعد' ? state.mcqAns[q.id] === undefined
           : state.mcqFilter === 'الأخطاء فقط' ? (state.mcqAns[q.id] !== undefined && state.mcqAns[q.id] !== q.ans)
+          : state.mcqFilter === 'المفضلة ⭐' ? !!bmMap[q.id]
           : q.cat === state.mcqFilter;
         const matchS = !search || String(q.id) === search || String(q.q || '').toLowerCase().includes(search) || String(q.ar || '').toLowerCase().includes(search) || String(q.kw || '').toLowerCase().includes(search);
         return matchF && matchS;
@@ -1772,11 +2361,14 @@
         const picked = state.mcqAns[q.id];
         const answered = picked !== undefined;
         const ok = picked === q.ans;
+        const isBm = !!bmMap[q.id];
         return `
           <div class="card-soft p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-700">#${q.id} • ${q.cat}</span>
-              <div class="flex items-center gap-1.5">
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-700">#${q.id} • ${escapeHtml(q.cat || '')}</span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" data-bm="${q.id}" title="${isBm ? 'إزالة من المفضلة' : 'حفظ في المفضلة'}" class="bookmark-btn text-[11px] font-semibold px-2 py-1 rounded-lg sub-surface border ${isBm ? 'bookmarked' : ''}">${isBm ? '★ مفضّل' : '☆ مفضّلة'}</button>
+                <button type="button" data-speak-mcq="${q.id}" title="نطق السؤال بالإنجليزية" class="text-[11px] font-semibold px-2 py-1 rounded-lg sub-surface hover:border-teal-500">🔊</button>
                 <button type="button" data-toggle="mcq-kw-${q.id}" class="text-[11px] font-semibold px-2 py-1 rounded-lg bg-amber-500/15 text-amber-700">💡 الكلمة المفتاحية</button>
                 <button type="button" data-toggle="mcq-ar-${q.id}" class="text-[11px] font-semibold px-2 py-1 rounded-lg sub-surface">ترجمة</button>
               </div>
@@ -1804,6 +2396,19 @@
       container.querySelectorAll('[data-toggle]').forEach(btn => btn.addEventListener('click', () => {
         const el = document.getElementById(btn.dataset.toggle);
         if (el) el.classList.toggle('hidden');
+      }));
+      container.querySelectorAll('[data-bm]').forEach(btn => btn.addEventListener('click', () => {
+        const id = Number(btn.dataset.bm);
+        if (!state.mcqBookmarks) state.mcqBookmarks = {};
+        state.mcqBookmarks[id] = !state.mcqBookmarks[id];
+        if (state.mcqBookmarks[id]) { playTone('ok'); showToast('تمت الإضافة للمفضلة ⭐'); }
+        else showToast('تمت الإزالة من المفضلة');
+        saveState(); renderMcq(); updateStats();
+      }));
+      container.querySelectorAll('[data-speak-mcq]').forEach(btn => btn.addEventListener('click', () => {
+        const id = Number(btn.dataset.speakMcq);
+        const q = MCQ_DATA.find(x => x.id === id);
+        if (q && typeof speakText === 'function') speakText(q.q);
       }));
       container.querySelectorAll('[data-mcq]').forEach(btn => btn.addEventListener('click', () => {
         const id = Number(btn.dataset.mcq);
@@ -2662,6 +3267,1596 @@
       if (e.target.id === 'slideLightbox') e.target.classList.add('hidden');
     });
 
+
+    // ===================== PLATFORM UPGRADES: STATS, TTS, SCROLL TOP =====================
+    function updateHomeQuickStats() {
+      const totalEl = document.getElementById('homeTotalQs');
+      if (!totalEl) return;
+      let totalQs = 0, solvedQs = 0, bmQs = 0;
+      Object.values(SUBJECTS_DATA).forEach(sub => {
+        totalQs += (sub.essayData ? sub.essayData.length : 0) + (sub.mcqData ? sub.mcqData.length : 0) + (sub.tfData ? sub.tfData.length : 0);
+        const b = (state.progress && state.progress[sub.id]) || {};
+        solvedQs += Object.values(b.essayDone || {}).filter(Boolean).length;
+        solvedQs += Object.keys(b.mcqAns || {}).length;
+        solvedQs += Object.keys(b.tfAns || {}).length;
+        bmQs += Object.values(b.mcqBookmarks || {}).filter(Boolean).length;
+      });
+      totalEl.textContent = String(totalQs);
+      const solvedEl = document.getElementById('homeSolvedQs');
+      if (solvedEl) solvedEl.textContent = String(solvedQs);
+      const bmEl = document.getElementById('homeBookmarks');
+      if (bmEl) bmEl.textContent = String(bmQs);
+      const mmEl = document.getElementById('homeMindMapsCount');
+      if (mmEl && typeof mmStore !== 'undefined' && mmStore && mmStore.maps) {
+        mmEl.textContent = String(Object.keys(mmStore.maps).length);
+      }
+    }
+
+    function speakText(raw) {
+      const text = String(raw || '').replace(/…|\.{3,}|_{2,}/g, ' ').trim();
+      if (!text) return;
+      if (!('speechSynthesis' in window)) {
+        showToast('المتصفح لا يدعم النطق الصوتي');
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        const hasAr = /[\u0600-\u06FF]/.test(text);
+        u.lang = hasAr ? 'ar-EG' : 'en-US';
+        u.rate = 0.94;
+        window.speechSynthesis.speak(u);
+      } catch (e) {
+        showToast('تعذر تشغيل النطق الصوتي');
+      }
+    }
+
+    (function initScrollTop() {
+      const btn = document.getElementById('scrollTopBtn');
+      if (!btn) return;
+      window.addEventListener('scroll', () => {
+        btn.classList.toggle('show', window.scrollY > 360);
+      }, { passive: true });
+      btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    })();
+
+    // ===================== MIND MAP STUDIO ENGINE =====================
+    var MM_STORAGE_KEY = 'med_mindmaps_v1';
+    var MM_COLORS = ['#0f766e', '#4f46e5', '#059669', '#d97706', '#e11d48', '#0284c7', '#7c3aed', '#475569'];
+
+    var mmStore = loadMindMapStore();
+    var mmActiveMapId = null;
+    var mmSelectedId = null;
+    var mmView = { x: 0, y: 0, scale: 1 };
+    var mmUndoStack = [];
+    var mmRedoStack = [];
+    var mmQuizMode = false;
+    var mmRevealed = new Set();
+    var mmFullscreen = false;
+    var mmSearchQuery = '';
+    var mmEditingNodeId = null;
+    var mmModalMode = 'create'; // 'create' | 'rename'
+    var mmBoundEvents = false;
+    var mmInspectorOpen = false;
+    var mmNodeSizes = new Map();
+    var mmReady = true;
+
+    function mmUid(prefix = 'n') {
+      return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+    }
+
+    function loadMindMapStore() {
+      try {
+        const raw = localStorage.getItem(MM_STORAGE_KEY);
+        if (!raw) return { activeBySubject: {}, maps: {} };
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object' && parsed.maps) {
+          return { activeBySubject: parsed.activeBySubject || {}, maps: parsed.maps || {} };
+        }
+      } catch (e) {}
+      return { activeBySubject: {}, maps: {} };
+    }
+
+    function saveMindMapStore() {
+      try {
+        localStorage.setItem(MM_STORAGE_KEY, JSON.stringify(mmStore));
+      } catch (e) {}
+      updateHomeQuickStats();
+      const dashMmEl = document.getElementById('dashMmStat');
+      if (dashMmEl) {
+        const cnt = getSubjectMindMaps(ACTIVE_SUBJECT_ID).length;
+        dashMmEl.textContent = cnt ? `${cnt} خريطة` : 'جديد';
+      }
+    }
+
+    function getSubjectMindMaps(subId) {
+      return Object.values(mmStore.maps)
+        .filter(m => m && m.subjectId === subId)
+        .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+    }
+
+    function getActiveMindMap() {
+      return mmActiveMapId ? mmStore.maps[mmActiveMapId] || null : null;
+    }
+
+    function pushUndoSnapshot() {
+      const map = getActiveMindMap();
+      if (!map) return;
+      mmUndoStack.push(JSON.stringify(map.nodes));
+      if (mmUndoStack.length > 35) mmUndoStack.shift();
+      mmRedoStack = [];
+      updateUndoRedoButtons();
+    }
+
+    function updateUndoRedoButtons() {
+      const u = document.getElementById('mmUndoBtn');
+      const r = document.getElementById('mmRedoBtn');
+      if (u) u.disabled = mmUndoStack.length === 0;
+      if (r) r.disabled = mmRedoStack.length === 0;
+    }
+
+    function mmUndo() {
+      const map = getActiveMindMap();
+      if (!map || !mmUndoStack.length) return;
+      mmRedoStack.push(JSON.stringify(map.nodes));
+      map.nodes = JSON.parse(mmUndoStack.pop());
+      map.updatedAt = Date.now();
+      if (!map.nodes.some(n => n.id === mmSelectedId)) mmSelectedId = map.nodes[0]?.id || null;
+      saveMindMapStore();
+      renderMindMap();
+      updateUndoRedoButtons();
+      showToast('تم التراجع ↩️');
+    }
+
+    function mmRedo() {
+      const map = getActiveMindMap();
+      if (!map || !mmRedoStack.length) return;
+      mmUndoStack.push(JSON.stringify(map.nodes));
+      map.nodes = JSON.parse(mmRedoStack.pop());
+      map.updatedAt = Date.now();
+      if (!map.nodes.some(n => n.id === mmSelectedId)) mmSelectedId = map.nodes[0]?.id || null;
+      saveMindMapStore();
+      renderMindMap();
+      updateUndoRedoButtons();
+      showToast('تمت الإعادة ↪️');
+    }
+
+    function mmTruncate(s, max = 56) {
+      const t = String(s || '').replace(/\s+/g, ' ').trim();
+      return t.length > max ? t.slice(0, max - 1) + '…' : t;
+    }
+
+    function buildStarterNodes(rootText, template) {
+      const rootId = mmUid('root');
+      const nodes = [{
+        id: rootId, parentId: null, text: rootText || 'فكرة رئيسية', note: '',
+        color: '#0f766e', x: 0, y: 0, collapsed: false, manualPos: false, side: 'center'
+      }];
+      const addChild = (parentId, text, color, note = '') => {
+        const id = mmUid('n');
+        nodes.push({ id, parentId, text, note, color, x: 0, y: 0, collapsed: false, manualPos: false });
+        return id;
+      };
+      if (template === 'lesson') {
+        const b1 = addChild(rootId, 'التعريف والفكرة الأساسية', '#0f766e');
+        addChild(b1, 'المصطلح الإنجليزي', '#0f766e');
+        addChild(b1, 'المعنى بالعربي', '#0f766e');
+        const b2 = addChild(rootId, 'الأنواع أو المكونات', '#4f46e5');
+        addChild(b2, 'النوع الأول', '#4f46e5');
+        addChild(b2, 'النوع الثاني', '#4f46e5');
+        const b3 = addChild(rootId, 'المميزات والاستخدام', '#059669');
+        addChild(b3, 'نقطة مهمة للامتحان', '#059669');
+        const b4 = addChild(rootId, 'تحذيرات وأخطاء شائعة', '#d97706');
+        addChild(b4, 'ملحوظة للتثبيت', '#d97706');
+      } else if (template === 'compare') {
+        const a = addChild(rootId, 'المفهوم الأول (A)', '#0284c7');
+        addChild(a, 'التعريف', '#0284c7');
+        addChild(a, 'المميزات', '#0284c7');
+        addChild(a, 'الاستخدام', '#0284c7');
+        const b = addChild(rootId, 'المفهوم الثاني (B)', '#e11d48');
+        addChild(b, 'التعريف', '#e11d48');
+        addChild(b, 'المميزات', '#e11d48');
+        addChild(b, 'الاستخدام', '#e11d48');
+        const c = addChild(rootId, 'الفرق الجوهري', '#7c3aed');
+        addChild(c, 'إمتى نختار A؟', '#7c3aed');
+        addChild(c, 'إمتى نختار B؟', '#7c3aed');
+      } else {
+        addChild(rootId, 'فرع رئيسي 1', '#4f46e5');
+        addChild(rootId, 'فرع رئيسي 2', '#059669');
+        addChild(rootId, 'ملاحظات مهمة', '#d97706');
+      }
+      return nodes;
+    }
+
+    function buildSubjectMindMapData(subId) {
+      const sub = SUBJECTS_DATA[subId];
+      if (!sub) return null;
+      const rootId = mmUid('root');
+      const nodes = [{
+        id: rootId, parentId: null, text: sub.name, note: sub.enName || '',
+        color: '#0f766e', x: 0, y: 0, collapsed: false, manualPos: false, side: 'center'
+      }];
+      let colorIdx = 1;
+      const nextColor = () => {
+        const c = MM_COLORS[colorIdx % MM_COLORS.length];
+        colorIdx++;
+        return c;
+      };
+
+      // Group keywords by category
+      const kwGroups = new Map();
+      (sub.keywordsData || []).forEach(item => {
+        const cat = item.cat || 'مفاهيم أساسية';
+        if (!kwGroups.has(cat)) kwGroups.set(cat, []);
+        kwGroups.get(cat).push(item);
+      });
+
+      if (kwGroups.size) {
+        kwGroups.forEach((items, cat) => {
+          const color = nextColor();
+          const bId = mmUid('b');
+          nodes.push({ id: bId, parentId: rootId, text: cat, note: `${items.length} كلمة مفتاحية`, color, x: 0, y: 0, collapsed: items.length > 7, manualPos: false });
+          items.slice(0, 10).forEach(it => {
+            const kw = String(it.kw || it.clue || '').trim();
+            const ans = String(it.ans || it.en || '').trim();
+            const ar = String(it.ar || '').trim();
+            nodes.push({
+              id: mmUid('l'),
+              parentId: bId,
+              text: ans ? `${mmTruncate(ans, 34)}` : mmTruncate(kw, 36),
+              note: kw ? `${mmTruncate(kw, 36)}${ar ? ' — ' + mmTruncate(ar, 36) : ''}` : mmTruncate(ar, 44),
+              color,
+              x: 0, y: 0, collapsed: false, manualPos: false
+            });
+          });
+        });
+      }
+
+      // Add Essay summary branch
+      if (sub.essayData && sub.essayData.length) {
+        const color = nextColor();
+        const eBranch = mmUid('e');
+        nodes.push({
+          id: eBranch, parentId: rootId, text: `ملخص المقالي (${sub.essayData.length})`, note: 'أهم نقاط الحفظ',
+          color, x: 0, y: 0, collapsed: true, manualPos: false
+        });
+        sub.essayData.slice(0, 10).forEach(item => {
+          const id = mmUid('ei');
+          const pts = Array.isArray(item.enPoints) ? item.enPoints : (Array.isArray(item.kw) ? item.kw : []);
+          nodes.push({
+            id, parentId: eBranch, text: mmTruncate(item.title || item.arTitle || 'سؤال', 40),
+            note: mmTruncate(item.tip || item.arTitle || '', 52), color, x: 0, y: 0,
+            collapsed: true, manualPos: false
+          });
+          pts.slice(0, 5).forEach(p => {
+            nodes.push({
+              id: mmUid('ep'), parentId: id, text: mmTruncate(p, 48), note: '',
+              color, x: 0, y: 0, collapsed: false, manualPos: false
+            });
+          });
+        });
+      }
+
+      return {
+        id: mmUid('mm'),
+        subjectId: subId,
+        title: `خريطة شاملة: ${sub.name}`,
+        layout: 'radial',
+        autoGenerated: true,
+        createdAt: Date.now(),
+        updatedAt: Date.now(),
+        nodes
+      };
+    }
+
+    function buildEssayMindMapData(subId) {
+      const sub = SUBJECTS_DATA[subId];
+      if (!sub || !sub.essayData || !sub.essayData.length) return null;
+      const rootId = mmUid('root');
+      const nodes = [{
+        id: rootId, parentId: null, text: `أسئلة المقالي — ${sub.name}`, note: `${sub.essayData.length} سؤال`,
+        color: '#0f766e', x: 0, y: 0, collapsed: false, manualPos: false, side: 'center'
+      }];
+      sub.essayData.forEach((item, idx) => {
+        const color = MM_COLORS[(idx + 1) % MM_COLORS.length];
+        const bId = mmUid('e');
+        nodes.push({
+          id: bId, parentId: rootId,
+          text: mmTruncate(item.title || item.arTitle || `سؤال ${idx + 1}`, 42),
+          note: mmTruncate(item.tip || item.arTitle || '', 50),
+          color, x: 0, y: 0, collapsed: idx > 3, manualPos: false
+        });
+        const points = Array.isArray(item.enPoints) && item.enPoints.length
+          ? item.enPoints
+          : (Array.isArray(item.kw) && item.kw.length ? item.kw : [item.ar || item.en || '']);
+        points.filter(Boolean).slice(0, 6).forEach(pt => {
+          nodes.push({
+            id: mmUid('ep'), parentId: bId, text: mmTruncate(pt, 54), note: '',
+            color, x: 0, y: 0, collapsed: false, manualPos: false
+          });
+        });
+      });
+      return {
+        id: mmUid('mm'),
+        subjectId: subId,
+        title: `مقالي: ${sub.name}`,
+        layout: 'radial',
+        autoGenerated: true,
+        createdAt: Date.now(),
+        updatedAt: Date.now(),
+        nodes
+      };
+    }
+
+    function buildKeywordsMindMapData(subId, filterCat) {
+      const sub = SUBJECTS_DATA[subId];
+      if (!sub || !sub.keywordsData || !sub.keywordsData.length) return null;
+      const useCat = filterCat && filterCat !== 'الكل';
+      const filtered = useCat ? sub.keywordsData.filter(k => k.cat === filterCat) : sub.keywordsData;
+      if (!filtered.length) return null;
+      const rootId = mmUid('root');
+      const nodes = [{
+        id: rootId, parentId: null,
+        text: useCat ? filterCat : `شفرة كلمات ${sub.name}`,
+        note: `${filtered.length} كلمة مفتاحية`,
+        color: '#4f46e5', x: 0, y: 0, collapsed: false, manualPos: false, side: 'center'
+      }];
+      if (useCat) {
+        filtered.slice(0, 18).forEach((it, idx) => {
+          const color = MM_COLORS[(idx % 6)];
+          const kw = String(it.kw || it.clue || '').trim();
+          const ans = String(it.ans || it.en || '').trim();
+          const ar = String(it.ar || '').trim();
+          nodes.push({
+            id: mmUid('kw'), parentId: rootId,
+            text: mmTruncate(ans || kw, 36),
+            note: `${mmTruncate(kw, 36)}${ar ? ' — ' + mmTruncate(ar, 36) : ''}`,
+            color, x: 0, y: 0, collapsed: false, manualPos: false
+          });
+        });
+      } else {
+        const groups = new Map();
+        filtered.forEach(it => {
+          const c = it.cat || 'عام';
+          if (!groups.has(c)) groups.set(c, []);
+          groups.get(c).push(it);
+        });
+        let ci = 0;
+        groups.forEach((items, cat) => {
+          const color = MM_COLORS[ci++ % MM_COLORS.length];
+          const bId = mmUid('kwc');
+          nodes.push({ id: bId, parentId: rootId, text: cat, note: `${items.length} مصطلح`, color, x: 0, y: 0, collapsed: groups.size > 4, manualPos: false });
+          items.slice(0, 10).forEach(it => {
+            const kw = String(it.kw || it.clue || '').trim();
+            const ans = String(it.ans || it.en || '').trim();
+            const ar = String(it.ar || '').trim();
+            nodes.push({
+              id: mmUid('kw'), parentId: bId,
+              text: mmTruncate(ans || kw, 34),
+              note: `${mmTruncate(kw, 34)}${ar ? ' — ' + mmTruncate(ar, 30) : ''}`,
+              color, x: 0, y: 0, collapsed: false, manualPos: false
+            });
+          });
+        });
+      }
+      return {
+        id: mmUid('mm'),
+        subjectId: subId,
+        title: useCat ? `كلمات: ${filterCat}` : `شفرة كلمات ${sub.name}`,
+        layout: 'radial',
+        autoGenerated: true,
+        createdAt: Date.now(),
+        updatedAt: Date.now(),
+        nodes
+      };
+    }
+
+    // ---- Layout Engine ----
+    function estimateNodeSize(node, depth) {
+      const text = String(node.text || '');
+      const note = String(node.note || '');
+      const charW = depth === 0 ? 8.2 : 6.9;
+      const minW = depth === 0 ? 172 : depth === 1 ? 136 : 116;
+      const maxW = depth === 0 ? 275 : 240;
+      const longest = Math.max(text.length, Math.min(note.length * 0.78, 36));
+      const w = Math.max(minW, Math.min(maxW, longest * charW + 34));
+      const charsPerLine = Math.max(12, Math.floor((w - 28) / charW));
+      const textLines = Math.max(1, Math.ceil(text.length / charsPerLine));
+      const noteLines = note ? Math.min(3, Math.ceil(note.length / Math.max(16, charsPerLine * 1.18))) : 0;
+      const h = (depth === 0 ? 30 : 22) + textLines * (depth === 0 ? 21 : 18) + (noteLines ? noteLines * 14 + 5 : 0);
+      return { w, h };
+    }
+
+    function buildTreeMaps(nodes) {
+      const byId = new Map();
+      const children = new Map();
+      nodes.forEach(n => { byId.set(n.id, n); children.set(n.id, []); });
+      let root = null;
+      nodes.forEach(n => {
+        if (!n.parentId || !byId.has(n.parentId)) root = root || n;
+        else children.get(n.parentId).push(n);
+      });
+      return { byId, children, root };
+    }
+
+    function countAllDescendants(id, children) {
+      let c = 0;
+      const list = children.get(id) || [];
+      for (const ch of list) c += 1 + countAllDescendants(ch.id, children);
+      return c;
+    }
+
+    function getVisibleSet(root, children) {
+      const vis = new Set();
+      if (!root) return vis;
+      const walk = (n) => {
+        vis.add(n.id);
+        if (!n.collapsed) (children.get(n.id) || []).forEach(walk);
+      };
+      walk(root);
+      return vis;
+    }
+
+    function computeAutoLayout(map, forceAll = false) {
+      if (!map || !map.nodes.length) return;
+      const { byId, children, root } = buildTreeMaps(map.nodes);
+      if (!root) return;
+      const vis = getVisibleSet(root, children);
+      const layout = map.layout || 'radial';
+      const H_GAP = 64;
+      const V_GAP = 16;
+
+      mmNodeSizes.clear();
+      const depthMap = new Map();
+      const calcDepth = (n, d) => {
+        depthMap.set(n.id, d);
+        mmNodeSizes.set(n.id, estimateNodeSize(n, d));
+        (children.get(n.id) || []).forEach(c => calcDepth(c, d + 1));
+      };
+      calcDepth(root, 0);
+
+      const subHeight = new Map();
+      const calcSubH = (id) => {
+        const n = byId.get(id);
+        const own = (mmNodeSizes.get(id) || { h: 46 }).h;
+        if (!n || n.collapsed) { subHeight.set(id, own); return own; }
+        const kids = (children.get(id) || []).filter(c => vis.has(c.id));
+        if (!kids.length) { subHeight.set(id, own); return own; }
+        let total = 0;
+        kids.forEach((c, idx) => { total += calcSubH(c.id) + (idx ? V_GAP : 0); });
+        const res = Math.max(own, total);
+        subHeight.set(id, res);
+        return res;
+      };
+      calcSubH(root.id);
+
+      const placeSubtree = (node, cx, cy, side) => {
+        if (forceAll || !node.manualPos) {
+          node.x = Math.round(cx);
+          node.y = Math.round(cy);
+        }
+        node.side = side;
+        if (node.collapsed) return;
+        const kids = (children.get(node.id) || []).filter(c => vis.has(c.id));
+        if (!kids.length) return;
+        const totalH = kids.reduce((acc, c, idx) => acc + (subHeight.get(c.id) || 46) + (idx ? V_GAP : 0), 0);
+        const parentW = (mmNodeSizes.get(node.id) || { w: 150 }).w;
+        let curY = cy - totalH / 2;
+        const dir = side === 'left' ? -1 : 1;
+        kids.forEach(c => {
+          const sh = subHeight.get(c.id) || 46;
+          const cw = (mmNodeSizes.get(c.id) || { w: 140 }).w;
+          const childX = node.x + dir * (parentW / 2 + H_GAP + cw / 2);
+          const childY = curY + sh / 2;
+          placeSubtree(c, childX, childY, side);
+          curY += sh + V_GAP;
+        });
+      };
+
+      if (forceAll || !root.manualPos) { root.x = 0; root.y = 0; }
+      root.side = 'center';
+      if (root.collapsed) return;
+      const topKids = (children.get(root.id) || []).filter(c => vis.has(c.id));
+      const rootW = (mmNodeSizes.get(root.id) || { w: 200 }).w;
+
+      if (layout === 'tree-rtl' || layout === 'tree-ltr') {
+        const side = layout === 'tree-rtl' ? 'left' : 'right';
+        const dir = side === 'left' ? -1 : 1;
+        const totalH = topKids.reduce((acc, c, idx) => acc + (subHeight.get(c.id) || 46) + (idx ? V_GAP + 6 : 0), 0);
+        let curY = root.y - totalH / 2;
+        topKids.forEach(c => {
+          const sh = subHeight.get(c.id) || 46;
+          const cw = (mmNodeSizes.get(c.id) || { w: 150 }).w;
+          placeSubtree(c, root.x + dir * (rootW / 2 + H_GAP + 14 + cw / 2), curY + sh / 2, side);
+          curY += sh + V_GAP + 6;
+        });
+      } else {
+        // Balanced radial split
+        const leftKids = [], rightKids = [];
+        let leftH = 0, rightH = 0;
+        topKids.forEach(c => {
+          const h = subHeight.get(c.id) || 46;
+          if (rightH <= leftH) { rightKids.push(c); rightH += h + V_GAP + 6; }
+          else { leftKids.push(c); leftH += h + V_GAP + 6; }
+        });
+        const placeSide = (list, side) => {
+          const dir = side === 'left' ? -1 : 1;
+          const totalH = list.reduce((acc, c, idx) => acc + (subHeight.get(c.id) || 46) + (idx ? V_GAP + 8 : 0), 0);
+          let curY = root.y - totalH / 2;
+          list.forEach(c => {
+            const sh = subHeight.get(c.id) || 46;
+            const cw = (mmNodeSizes.get(c.id) || { w: 150 }).w;
+            placeSubtree(c, root.x + dir * (rootW / 2 + H_GAP + 14 + cw / 2), curY + sh / 2, side);
+            curY += sh + V_GAP + 8;
+          });
+        };
+        placeSide(rightKids, 'right');
+        placeSide(leftKids, 'left');
+      }
+    }
+
+    // ---- Rendering ----
+    function buildConnectorPath(parent, child, sizes) {
+      const ps = sizes.get(parent.id) || { w: 160, h: 48 };
+      const cs = sizes.get(child.id) || { w: 140, h: 42 };
+      const goRight = child.x >= parent.x;
+      const x1 = parent.side === 'center' ? (goRight ? parent.x + ps.w / 2 : parent.x - ps.w / 2) : (parent.side === 'right' ? parent.x + ps.w / 2 : parent.x - ps.w / 2);
+      const y1 = parent.y;
+      const x2 = goRight ? child.x - cs.w / 2 : child.x + cs.w / 2;
+      const y2 = child.y;
+      const dx = Math.max(38, Math.abs(x2 - x1) * 0.5);
+      const cx1 = x1 + (goRight ? dx : -dx);
+      const cx2 = x2 + (goRight ? -dx : dx);
+      return `M ${x1} ${y1} C ${cx1} ${y1}, ${cx2} ${y2}, ${x2} ${y2}`;
+    }
+
+    function applyMmTransform() {
+      const world = document.getElementById('mmWorld');
+      if (world) world.style.transform = `translate(${mmView.x}px, ${mmView.y}px) scale(${mmView.scale})`;
+      const zl = document.getElementById('mmZoomLabel');
+      if (zl) zl.textContent = `${Math.round(mmView.scale * 100)}%`;
+    }
+
+    function renderMapSelector() {
+      const sel = document.getElementById('mmMapSelect');
+      if (!sel) return;
+      const list = getSubjectMindMaps(ACTIVE_SUBJECT_ID);
+      sel.innerHTML = list.map(m => `<option value="${escapeHtml(m.id)}" ${m.id === mmActiveMapId ? 'selected' : ''}>${escapeHtml(m.title)} (${m.nodes.length})</option>`).join('');
+      const layoutSel = document.getElementById('mmLayoutSelect');
+      const active = getActiveMindMap();
+      if (layoutSel && active) layoutSel.value = active.layout || 'radial';
+    }
+
+    function renderInspector() {
+      const insp = document.getElementById('mmInspector');
+      const map = getActiveMindMap();
+      if (!insp) return;
+      const node = map ? map.nodes.find(n => n.id === mmSelectedId) : null;
+      if (!node || !mmInspectorOpen) {
+        insp.classList.add('hidden');
+        return;
+      }
+      insp.classList.remove('hidden');
+      const ti = document.getElementById('mmNodeTextInput');
+      const ni = document.getElementById('mmNodeNoteInput');
+      if (document.activeElement !== ti) ti.value = node.text || '';
+      if (document.activeElement !== ni) ni.value = node.note || '';
+      const delBtn = document.getElementById('mmInspDelete');
+      if (delBtn) delBtn.disabled = !node.parentId;
+      const pal = document.getElementById('mmColorPalette');
+      if (pal) {
+        pal.innerHTML = MM_COLORS.map(c => `<button type="button" data-mm-color="${c}" class="mm-color-dot ${node.color === c ? 'active' : ''}" style="background:${c}" aria-label="لون ${c}"></button>`).join('');
+        pal.querySelectorAll('[data-mm-color]').forEach(btn => {
+          btn.addEventListener('click', () => applyNodeColor(node.id, btn.dataset.mmColor));
+        });
+      }
+    }
+
+    function updateConnectorPathsForMap() {
+      const map = getActiveMindMap();
+      const svg = document.getElementById('mmSvg');
+      if (!map || !svg) return;
+      const { byId } = buildTreeMaps(map.nodes);
+      svg.querySelectorAll('path[data-child]').forEach(pathEl => {
+        const child = byId.get(pathEl.dataset.child);
+        const parent = child ? byId.get(child.parentId) : null;
+        if (parent && child) {
+          pathEl.setAttribute('d', buildConnectorPath(parent, child, mmNodeSizes));
+        }
+      });
+    }
+
+    function renderMindMap() {
+      const map = getActiveMindMap();
+      const svg = document.getElementById('mmSvg');
+      const container = document.getElementById('mmNodes');
+      const statsEl = document.getElementById('mmStatsLabel');
+      if (!map || !svg || !container) return;
+
+      renderMapSelector();
+      const { byId, children, root } = buildTreeMaps(map.nodes);
+      if (!root) return;
+
+      // Keep sizes synced for layout
+      const vis = getVisibleSet(root, children);
+      const q = mmSearchQuery.trim().toLowerCase();
+
+      // Depth calculation
+      const depthMap = new Map();
+      const walkDepth = (n, d) => {
+        depthMap.set(n.id, d);
+        mmNodeSizes.set(n.id, estimateNodeSize(n, d));
+        (children.get(n.id) || []).forEach(c => walkDepth(c, d + 1));
+      };
+      walkDepth(root, 0);
+
+      // Update SVG connectors
+      let svgHtml = '';
+      map.nodes.forEach(n => {
+        if (!vis.has(n.id) || !n.parentId || !vis.has(n.parentId)) return;
+        const p = byId.get(n.parentId);
+        if (!p) return;
+        const d = depthMap.get(n.id) || 1;
+        const sw = d === 1 ? 3.2 : d === 2 ? 2.2 : 1.7;
+        const isAncestorSel = n.id === mmSelectedId;
+        svgHtml += `<path data-child="${escapeHtml(n.id)}" d="${buildConnectorPath(p, n, mmNodeSizes)}" fill="none" stroke="${escapeHtml(n.color || '#0f766e')}" stroke-width="${isAncestorSel ? sw + 1 : sw}" stroke-linecap="round" opacity="${isAncestorSel ? '1' : '0.82'}" />`;
+      });
+      svg.innerHTML = svgHtml;
+
+      // Render visible nodes
+      const nodesHtml = [];
+      let matchCount = 0;
+      map.nodes.forEach(n => {
+        if (!vis.has(n.id)) return;
+        const d = depthMap.get(n.id) || 0;
+        const kids = children.get(n.id) || [];
+        const hasKids = kids.length > 0;
+        const isMatch = q && (String(n.text || '').toLowerCase().includes(q) || String(n.note || '').toLowerCase().includes(q));
+        if (isMatch) matchCount++;
+        const isSel = n.id === mmSelectedId;
+        const isQuizBlur = mmQuizMode && d > 0 && !mmRevealed.has(n.id);
+        const outerSide = n.side === 'left' ? 'side-left' : 'side-right';
+        const hiddenCount = n.collapsed ? countAllDescendants(n.id, children) : 0;
+        const cls = ['mm-node', `depth-${Math.min(d, 2)}`];
+        if (hasKids) cls.push('has-children');
+        if (isSel) cls.push('selected');
+        if (isMatch) cls.push('is-match');
+        if (isQuizBlur) cls.push('quiz-hidden');
+
+        let innerHtml = '';
+        if (mmEditingNodeId === n.id) {
+          innerHtml = `<input id="mmInlineEditInput" class="mm-inline-input" dir="auto" type="text" value="${escapeHtml(n.text || '').replace(/"/g, '&quot;')}" />`;
+        } else {
+          innerHtml = `<div class="mm-node-text" dir="auto">${escapeHtml(n.text || 'فرع')}</div>`;
+          if (n.note) innerHtml += `<div class="mm-node-note" dir="auto">${escapeHtml(n.note)}</div>`;
+        }
+
+        const collapseBtn = hasKids
+          ? `<button type="button" data-mm-collapse="${escapeHtml(n.id)}" class="mm-collapse-btn ${outerSide}" title="${n.collapsed ? 'فتح الفروع' : 'طي الفروع'}">${n.collapsed ? `+${hiddenCount}` : '−'}</button>`
+          : '';
+        const quickAddBtn = `<button type="button" data-mm-qadd="${escapeHtml(n.id)}" class="mm-quick-add ${d === 0 ? 'side-left' : outerSide}" title="إضافة فرع فرعي">+</button>`;
+
+        nodesHtml.push(`<div data-mm-node="${escapeHtml(n.id)}" class="${cls.join(' ')}" style="left:${n.x}px; top:${n.y}px; --node-color:${escapeHtml(n.color || '#0f766e')};">${innerHtml}${collapseBtn}${quickAddBtn}</div>`);
+      });
+      container.innerHTML = nodesHtml.join('');
+
+      // Sync exact DOM dimensions back into mmNodeSizes for crisp connectors
+      requestAnimationFrame(() => {
+        container.querySelectorAll('[data-mm-node]').forEach(el => {
+          const id = el.dataset.mmNode;
+          const w = el.offsetWidth;
+          const h = el.offsetHeight;
+          if (w && h) mmNodeSizes.set(id, { w, h });
+        });
+        updateConnectorPathsForMap();
+      });
+
+      // Bind node interactions
+      container.querySelectorAll('[data-mm-collapse]').forEach(btn => {
+        btn.addEventListener('pointerdown', e => e.stopPropagation());
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          toggleCollapseNode(btn.dataset.mmCollapse);
+        });
+      });
+      container.querySelectorAll('[data-mm-qadd]').forEach(btn => {
+        btn.addEventListener('pointerdown', e => e.stopPropagation());
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          addChildNode(btn.dataset.mmQadd);
+        });
+      });
+      container.querySelectorAll('[data-mm-node]').forEach(el => {
+        const id = el.dataset.mmNode;
+        el.addEventListener('pointerdown', e => {
+          if (e.target.closest('button') || e.target.closest('input')) return;
+          e.stopPropagation();
+          startNodeDrag(e, id, el);
+        });
+        el.addEventListener('dblclick', e => {
+          if (e.target.closest('button') || e.target.closest('input')) return;
+          e.stopPropagation();
+          startInlineEdit(id);
+        });
+      });
+
+      if (mmEditingNodeId) {
+        const inp = document.getElementById('mmInlineEditInput');
+        if (inp) {
+          inp.focus();
+          inp.select();
+          let editDone = false;
+          const finish = (commit) => {
+            if (editDone) return;
+            editDone = true;
+            const targetId = mmEditingNodeId;
+            mmEditingNodeId = null;
+            if (commit) {
+              const val = inp.value.trim();
+              const target = map.nodes.find(x => x.id === targetId);
+              if (target && val && val !== target.text) {
+                pushUndoSnapshot();
+                target.text = val;
+                map.updatedAt = Date.now();
+                computeAutoLayout(map, false);
+                saveMindMapStore();
+              }
+            }
+            renderMindMap();
+          };
+          inp.addEventListener('keydown', ev => {
+            ev.stopPropagation();
+            if (ev.key === 'Enter') { ev.preventDefault(); finish(true); }
+            else if (ev.key === 'Escape') { ev.preventDefault(); finish(false); }
+          });
+          inp.addEventListener('blur', () => finish(true), { once: true });
+        }
+      }
+
+      if (statsEl) {
+        statsEl.textContent = q ? `${matchCount} نتيجة / ${map.nodes.length} عقدة` : `${map.nodes.length} عقدة (${vis.size} ظاهر)`;
+      }
+      const delNodeBtn = document.getElementById('mmDelNodeBtn');
+      const selNode = map.nodes.find(n => n.id === mmSelectedId);
+      if (delNodeBtn) delNodeBtn.disabled = !selNode || !selNode.parentId;
+      applyMmTransform();
+      renderInspector();
+      updateUndoRedoButtons();
+    }
+
+    function fitMindMapToScreen(animated = false) {
+      const map = getActiveMindMap();
+      const stage = document.getElementById('mmStage');
+      if (!map || !stage || !map.nodes.length) return;
+      const { children, root } = buildTreeMaps(map.nodes);
+      const vis = getVisibleSet(root, children);
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      map.nodes.forEach(n => {
+        if (!vis.has(n.id)) return;
+        const sz = mmNodeSizes.get(n.id) || { w: 160, h: 48 };
+        minX = Math.min(minX, n.x - sz.w / 2);
+        maxX = Math.max(maxX, n.x + sz.w / 2);
+        minY = Math.min(minY, n.y - sz.h / 2);
+        maxY = Math.max(maxY, n.y + sz.h / 2);
+      });
+      if (!isFinite(minX)) return;
+      const sw = stage.clientWidth || 800;
+      const sh = stage.clientHeight || 520;
+      const pad = 64;
+      const contentW = Math.max(180, maxX - minX + pad * 2);
+      const contentH = Math.max(140, maxY - minY + pad * 2);
+      const scale = Math.max(0.32, Math.min(1.25, Math.min(sw / contentW, sh / contentH)));
+      const cx = (minX + maxX) / 2;
+      const cy = (minY + maxY) / 2;
+      mmView = {
+        scale,
+        x: sw / 2 - cx * scale,
+        y: sh / 2 - cy * scale
+      };
+      const world = document.getElementById('mmWorld');
+      if (animated && world) {
+        world.style.transition = 'transform 0.24s ease';
+        applyMmTransform();
+        setTimeout(() => { world.style.transition = ''; }, 260);
+      } else {
+        applyMmTransform();
+      }
+    }
+
+    // ---- Node CRUD ----
+    function startInlineEdit(id) {
+      mmSelectedId = id;
+      mmEditingNodeId = id;
+      renderMindMap();
+    }
+
+    function addChildNode(parentId) {
+      const map = getActiveMindMap();
+      if (!map) return;
+      const parent = map.nodes.find(n => n.id === parentId) || map.nodes[0];
+      if (!parent) return;
+      pushUndoSnapshot();
+      parent.collapsed = false;
+      const siblingCount = map.nodes.filter(n => n.parentId === parent.id).length;
+      const color = !parent.parentId ? MM_COLORS[(siblingCount + 1) % MM_COLORS.length] : (parent.color || '#0f766e');
+      const newNode = {
+        id: mmUid('n'),
+        parentId: parent.id,
+        text: 'فرع جديد',
+        note: '',
+        color,
+        x: parent.x + 180,
+        y: parent.y,
+        collapsed: false,
+        manualPos: false
+      };
+      map.nodes.push(newNode);
+      map.updatedAt = Date.now();
+      computeAutoLayout(map, false);
+      mmSelectedId = newNode.id;
+      mmEditingNodeId = newNode.id;
+      saveMindMapStore();
+      playTone('ok');
+      renderMindMap();
+    }
+
+    function addSiblingNode(nodeId) {
+      const map = getActiveMindMap();
+      if (!map) return;
+      const cur = map.nodes.find(n => n.id === nodeId);
+      if (!cur || !cur.parentId) { addChildNode(map.nodes[0]?.id); return; }
+      addChildNode(cur.parentId);
+    }
+
+    function deleteNodeRecursive(nodeId) {
+      const map = getActiveMindMap();
+      if (!map) return;
+      const node = map.nodes.find(n => n.id === nodeId);
+      if (!node || !node.parentId) {
+        showToast('لا يمكن حذف العنوان الرئيسي للخريطة');
+        return;
+      }
+      pushUndoSnapshot();
+      const { children } = buildTreeMaps(map.nodes);
+      const toRemove = new Set();
+      const mark = (id) => {
+        toRemove.add(id);
+        (children.get(id) || []).forEach(c => mark(c.id));
+      };
+      mark(nodeId);
+      const parentId = node.parentId;
+      map.nodes = map.nodes.filter(n => !toRemove.has(n.id));
+      map.updatedAt = Date.now();
+      mmSelectedId = parentId;
+      mmInspectorOpen = false;
+      computeAutoLayout(map, false);
+      saveMindMapStore();
+      renderMindMap();
+      showToast('تم حذف الفرع');
+    }
+
+    function toggleCollapseNode(nodeId) {
+      const map = getActiveMindMap();
+      if (!map) return;
+      const node = map.nodes.find(n => n.id === nodeId);
+      if (!node) return;
+      node.collapsed = !node.collapsed;
+      map.updatedAt = Date.now();
+      computeAutoLayout(map, false);
+      saveMindMapStore();
+      renderMindMap();
+    }
+
+    function applyNodeColor(nodeId, color) {
+      const map = getActiveMindMap();
+      if (!map) return;
+      const node = map.nodes.find(n => n.id === nodeId);
+      if (!node) return;
+      pushUndoSnapshot();
+      const cascade = document.getElementById('mmColorSubtreeCheck')?.checked;
+      if (cascade) {
+        const { children } = buildTreeMaps(map.nodes);
+        const paint = (id) => {
+          const item = map.nodes.find(x => x.id === id);
+          if (item) item.color = color;
+          (children.get(id) || []).forEach(c => paint(c.id));
+        };
+        paint(nodeId);
+      } else {
+        node.color = color;
+      }
+      map.updatedAt = Date.now();
+      saveMindMapStore();
+      renderMindMap();
+    }
+
+    // ---- Drag Node & Pan Stage ----
+    function startNodeDrag(e, nodeId, el) {
+      const map = getActiveMindMap();
+      if (!map) return;
+      const node = map.nodes.find(n => n.id === nodeId);
+      if (!node) return;
+      const startX = e.clientX;
+      const startY = e.clientY;
+      const origX = node.x;
+      const origY = node.y;
+      let moved = false;
+      let snapshotTaken = false;
+
+      mmSelectedId = nodeId;
+      document.querySelectorAll('.mm-node.selected').forEach(x => x.classList.remove('selected'));
+      el.classList.add('selected');
+      renderInspector();
+
+      el.setPointerCapture?.(e.pointerId);
+
+      const onMove = (ev) => {
+        const dx = (ev.clientX - startX) / mmView.scale;
+        const dy = (ev.clientY - startY) / mmView.scale;
+        if (!moved && Math.hypot(dx, dy) > 4) {
+          moved = true;
+          if (!snapshotTaken) { pushUndoSnapshot(); snapshotTaken = true; }
+          el.classList.add('is-dragging');
+        }
+        if (moved) {
+          node.x = Math.round(origX + dx);
+          node.y = Math.round(origY + dy);
+          node.manualPos = true;
+          el.style.left = `${node.x}px`;
+          el.style.top = `${node.y}px`;
+          updateConnectorPathsForMap();
+        }
+      };
+      const onUp = () => {
+        el.classList.remove('is-dragging');
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        if (moved) {
+          map.updatedAt = Date.now();
+          saveMindMapStore();
+        } else {
+          // Simple click: in quiz mode reveal blurred node
+          if (mmQuizMode && node.parentId && !mmRevealed.has(nodeId)) {
+            mmRevealed.add(nodeId);
+            el.classList.remove('quiz-hidden');
+            playTone('ok');
+          }
+          mmInspectorOpen = true;
+          renderMindMap();
+        }
+      };
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+    }
+
+    function openMindMapTab() {
+      if (!mmReady || !mmStore) return;
+      bindMindMapEvents();
+      let list = getSubjectMindMaps(ACTIVE_SUBJECT_ID);
+      if (!list.length) {
+        const generated = buildSubjectMindMapData(ACTIVE_SUBJECT_ID);
+        if (generated) {
+          mmStore.maps[generated.id] = generated;
+          mmStore.activeBySubject[ACTIVE_SUBJECT_ID] = generated.id;
+          saveMindMapStore();
+          list = [generated];
+        }
+      }
+      const savedActive = mmStore.activeBySubject[ACTIVE_SUBJECT_ID];
+      mmActiveMapId = (savedActive && mmStore.maps[savedActive]) ? savedActive : (list[0]?.id || null);
+      const map = getActiveMindMap();
+      if (map) {
+        mmSelectedId = map.nodes[0]?.id || null;
+        mmUndoStack = [];
+        mmRedoStack = [];
+        mmQuizMode = false;
+        mmRevealed.clear();
+        mmInspectorOpen = false;
+        computeAutoLayout(map, false);
+        renderMindMap();
+        requestAnimationFrame(() => fitMindMapToScreen(false));
+      }
+    }
+
+    function createAndActivateMap(mapObj, msg) {
+      if (!mapObj) return;
+      mmStore.maps[mapObj.id] = mapObj;
+      mmStore.activeBySubject[ACTIVE_SUBJECT_ID] = mapObj.id;
+      mmActiveMapId = mapObj.id;
+      mmSelectedId = mapObj.nodes[0]?.id || null;
+      mmUndoStack = [];
+      mmRedoStack = [];
+      mmQuizMode = false;
+      mmRevealed.clear();
+      mmInspectorOpen = false;
+      computeAutoLayout(mapObj, true);
+      saveMindMapStore();
+      renderMindMap();
+      requestAnimationFrame(() => fitMindMapToScreen(true));
+      if (msg) showToast(msg);
+    }
+
+    // ---- Crisp 2x Canvas PNG Export ----
+    function roundRectPath(ctx, x, y, w, h, r) {
+      const rr = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rr, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rr);
+      ctx.arcTo(x + w, y + h, x, y + h, rr);
+      ctx.arcTo(x, y + h, x, y, rr);
+      ctx.arcTo(x, y, x + w, y, rr);
+      ctx.closePath();
+    }
+
+    function wrapCanvasLines(ctx, text, maxW) {
+      const words = String(text || '').split(/\s+/).filter(Boolean);
+      const lines = [];
+      let line = '';
+      for (const word of words) {
+        const test = line ? `${line} ${word}` : word;
+        if (ctx.measureText(test).width > maxW && line) {
+          lines.push(line);
+          line = word;
+        } else {
+          line = test;
+        }
+      }
+      if (line) lines.push(line);
+      return lines.length ? lines : [''];
+    }
+
+    function exportMindMapPng() {
+      const map = getActiveMindMap();
+      if (!map || !map.nodes.length) return;
+      const { byId, children, root } = buildTreeMaps(map.nodes);
+      const vis = getVisibleSet(root, children);
+      const dark = !!state.dark;
+
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      map.nodes.forEach(n => {
+        if (!vis.has(n.id)) return;
+        const sz = mmNodeSizes.get(n.id) || { w: 160, h: 48 };
+        minX = Math.min(minX, n.x - sz.w / 2);
+        maxX = Math.max(maxX, n.x + sz.w / 2);
+        minY = Math.min(minY, n.y - sz.h / 2);
+        maxY = Math.max(maxY, n.y + sz.h / 2);
+      });
+      const pad = 70;
+      const W = Math.max(600, Math.ceil(maxX - minX + pad * 2));
+      const H = Math.max(400, Math.ceil(maxY - minY + pad * 2 + 34));
+      const dpr = Math.min(2, Math.max(1.5, window.devicePixelRatio || 2));
+
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.ceil(W * dpr);
+      canvas.height = Math.ceil(H * dpr);
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      // Background
+      ctx.fillStyle = dark ? '#0b1120' : '#f8fafc';
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = dark ? 'rgba(148,163,184,0.16)' : 'rgba(100,116,139,0.18)';
+      for (let gx = 20; gx < W; gx += 26) {
+        for (let gy = 20; gy < H; gy += 26) {
+          ctx.beginPath(); ctx.arc(gx, gy, 1.1, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      const ox = -minX + pad;
+      const oy = -minY + pad;
+
+      // Depth map
+      const depthMap = new Map();
+      const calcD = (n, d) => { depthMap.set(n.id, d); (children.get(n.id) || []).forEach(c => calcD(c, d + 1)); };
+      calcD(root, 0);
+
+      // Connectors
+      map.nodes.forEach(n => {
+        if (!vis.has(n.id) || !n.parentId || !vis.has(n.parentId)) return;
+        const p = byId.get(n.parentId);
+        if (!p) return;
+        const ps = mmNodeSizes.get(p.id) || { w: 160, h: 48 };
+        const cs = mmNodeSizes.get(n.id) || { w: 140, h: 42 };
+        const goRight = n.x >= p.x;
+        const x1 = (p.side === 'center' ? (goRight ? p.x + ps.w / 2 : p.x - ps.w / 2) : (p.side === 'right' ? p.x + ps.w / 2 : p.x - ps.w / 2)) + ox;
+        const y1 = p.y + oy;
+        const x2 = (goRight ? n.x - cs.w / 2 : n.x + cs.w / 2) + ox;
+        const y2 = n.y + oy;
+        const dx = Math.max(36, Math.abs(x2 - x1) * 0.5);
+        const d = depthMap.get(n.id) || 1;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.bezierCurveTo(x1 + (goRight ? dx : -dx), y1, x2 + (goRight ? -dx : dx), y2, x2, y2);
+        ctx.strokeStyle = n.color || '#0f766e';
+        ctx.lineWidth = d === 1 ? 3.2 : d === 2 ? 2.2 : 1.7;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+      });
+
+      // Nodes
+      map.nodes.forEach(n => {
+        if (!vis.has(n.id)) return;
+        const d = depthMap.get(n.id) || 0;
+        const sz = mmNodeSizes.get(n.id) || { w: 150, h: 46 };
+        const x = n.x - sz.w / 2 + ox;
+        const y = n.y - sz.h / 2 + oy;
+        const col = n.color || '#0f766e';
+
+        roundRectPath(ctx, x, y, sz.w, sz.h, d === 0 ? 16 : 12);
+        ctx.fillStyle = d === 0 ? col : (dark ? '#131c2e' : '#ffffff');
+        ctx.fill();
+        ctx.lineWidth = d === 0 ? 2 : 2.2;
+        ctx.strokeStyle = col;
+        ctx.stroke();
+
+        const hasAr = /[\u0600-\u06FF]/.test(n.text || '');
+        ctx.direction = hasAr ? 'rtl' : 'ltr';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = d === 0 ? '#ffffff' : (dark ? '#f1f5f9' : '#0f172a');
+        ctx.font = `${d === 0 ? '800 15px' : '700 12.5px'} "Segoe UI", Tahoma, Arial, sans-serif`;
+
+        const titleLines = wrapCanvasLines(ctx, n.text || '', sz.w - 22);
+        let noteLines = [];
+        if (n.note) {
+          ctx.font = '500 10.5px "Segoe UI", Tahoma, Arial, sans-serif';
+          noteLines = wrapCanvasLines(ctx, n.note, sz.w - 22).slice(0, 3);
+        }
+        const totalTextH = titleLines.length * (d === 0 ? 19 : 16) + (noteLines.length ? noteLines.length * 13 + 4 : 0);
+        let cy = y + sz.h / 2 - totalTextH / 2 + (d === 0 ? 9 : 8);
+
+        ctx.font = `${d === 0 ? '800 15px' : '700 12.5px'} "Segoe UI", Tahoma, Arial, sans-serif`;
+        ctx.fillStyle = d === 0 ? '#ffffff' : (dark ? '#f1f5f9' : '#0f172a');
+        titleLines.forEach(line => { ctx.fillText(line, x + sz.w / 2, cy); cy += (d === 0 ? 19 : 16); });
+
+        if (noteLines.length) {
+          cy += 2;
+          ctx.font = '500 10.5px "Segoe UI", Tahoma, Arial, sans-serif';
+          ctx.fillStyle = d === 0 ? 'rgba(255,255,255,0.88)' : (dark ? '#94a3b8' : '#64748b');
+          noteLines.forEach(line => { ctx.fillText(line, x + sz.w / 2, cy); cy += 13; });
+        }
+      });
+
+      // Footer watermark
+      ctx.direction = 'rtl';
+      ctx.textAlign = 'center';
+      ctx.font = '600 12px "Segoe UI", Tahoma, Arial, sans-serif';
+      ctx.fillStyle = dark ? '#64748b' : '#94a3b8';
+      ctx.fillText(`منصة المذاكرة التفاعلية • ${map.title}`, W / 2, H - 18);
+
+      const link = document.createElement('a');
+      const safeName = (map.title || 'mindmap').replace(/[\\/:*?"<>|]+/g, '-').slice(0, 60);
+      link.download = `${safeName}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('تم تحميل الخريطة كصورة PNG 🖼️');
+    }
+
+    function exportMindMapJson() {
+      const map = getActiveMindMap();
+      if (!map) return;
+      const payload = JSON.stringify({ format: 'med-mindmap-v1', title: map.title, layout: map.layout, nodes: map.nodes }, null, 2);
+      const blob = new Blob([payload], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const safeName = (map.title || 'mindmap').replace(/[\\/:*?"<>|]+/g, '-').slice(0, 60);
+      a.download = `${safeName}.json`;
+      a.href = url;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('تم تصدير ملف JSON 📄');
+    }
+
+    function toggleMmFullscreen() {
+      const stage = document.getElementById('mmStage');
+      const tw = document.getElementById('mmToolbarWrap');
+      const btn = document.getElementById('mmFullscreenBtn');
+      mmFullscreen = !mmFullscreen;
+      stage.classList.toggle('mm-fullscreen', mmFullscreen);
+      tw.classList.toggle('mm-fs-active', mmFullscreen);
+      if (btn) btn.textContent = mmFullscreen ? '✕ خروج' : '⛶ تكبير';
+      if (mmFullscreen) {
+        const tbH = tw.offsetHeight || 96;
+        stage.style.paddingTop = `${tbH + 14}px`;
+      } else {
+        stage.style.paddingTop = '';
+      }
+      requestAnimationFrame(() => fitMindMapToScreen(false));
+    }
+
+    // ---- Modal helpers ----
+    function openMmCreateModal(mode) {
+      mmModalMode = mode;
+      const modal = document.getElementById('mmCreateModal');
+      const title = document.getElementById('mmCreateModalTitle');
+      const inp = document.getElementById('mmCreateNameInput');
+      const tplWrap = document.getElementById('mmTemplateWrap');
+      const subBtn = document.getElementById('mmCreateSubmitBtn');
+      const active = getActiveMindMap();
+      if (mode === 'rename' && active) {
+        title.textContent = '✏️ تغيير اسم الخريطة';
+        inp.value = active.title || '';
+        tplWrap.classList.add('hidden');
+        subBtn.textContent = 'حفظ الاسم';
+      } else {
+        title.textContent = '🧠 إنشاء خريطة ذهنية جديدة';
+        inp.value = '';
+        tplWrap.classList.remove('hidden');
+        subBtn.textContent = 'إنشاء الخريطة';
+      }
+      modal.classList.remove('hidden');
+      setTimeout(() => inp.focus(), 50);
+    }
+
+    function bindMindMapEvents() {
+      if (mmBoundEvents) return;
+      mmBoundEvents = true;
+
+      const stage = document.getElementById('mmStage');
+      // Pan canvas
+      let panState = null;
+      stage.addEventListener('pointerdown', e => {
+        if (e.target.closest('[data-mm-node]') || e.target.closest('#mmInspector') || e.target.closest('button')) return;
+        panState = { x: e.clientX, y: e.clientY, vx: mmView.x, vy: mmView.y, moved: false };
+        stage.classList.add('is-panning');
+        stage.setPointerCapture?.(e.pointerId);
+      });
+      stage.addEventListener('pointermove', e => {
+        if (!panState) return;
+        const dx = e.clientX - panState.x;
+        const dy = e.clientY - panState.y;
+        if (Math.hypot(dx, dy) > 3) panState.moved = true;
+        mmView.x = panState.vx + dx;
+        mmView.y = panState.vy + dy;
+        applyMmTransform();
+      });
+      stage.addEventListener('pointerup', () => {
+        if (!panState) return;
+        const wasMoved = panState.moved;
+        panState = null;
+        stage.classList.remove('is-panning');
+        if (!wasMoved) {
+          mmInspectorOpen = false;
+          renderInspector();
+        }
+      });
+
+      // Wheel zoom centered at cursor
+      stage.addEventListener('wheel', e => {
+        e.preventDefault();
+        const rect = stage.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+        const factor = e.deltaY < 0 ? 1.12 : 0.89;
+        const newScale = Math.max(0.28, Math.min(2.2, mmView.scale * factor));
+        const ratio = newScale / mmView.scale;
+        mmView.x = mx - (mx - mmView.x) * ratio;
+        mmView.y = my - (my - mmView.y) * ratio;
+        mmView.scale = newScale;
+        applyMmTransform();
+      }, { passive: false });
+
+      // Map switcher & buttons
+      document.getElementById('mmMapSelect').addEventListener('change', e => {
+        const id = e.target.value;
+        if (mmStore.maps[id]) {
+          mmActiveMapId = id;
+          mmStore.activeBySubject[ACTIVE_SUBJECT_ID] = id;
+          mmSelectedId = mmStore.maps[id].nodes[0]?.id || null;
+          mmUndoStack = []; mmRedoStack = []; mmInspectorOpen = false; mmRevealed.clear();
+          saveMindMapStore();
+          computeAutoLayout(mmStore.maps[id], false);
+          renderMindMap();
+          requestAnimationFrame(() => fitMindMapToScreen(false));
+        }
+      });
+      document.getElementById('mmNewBtn').addEventListener('click', () => openMmCreateModal('create'));
+      document.getElementById('mmRenameMapBtn').addEventListener('click', () => openMmCreateModal('rename'));
+      document.getElementById('mmAutoGenBtn').addEventListener('click', () => {
+        createAndActivateMap(buildSubjectMindMapData(ACTIVE_SUBJECT_ID), 'تم توليد خريطة ذهنية شاملة للمادة ⚡');
+      });
+
+      // Delete map modal
+      const delModal = document.getElementById('mmDeleteModal');
+      delModal.addEventListener('click', e => { if (e.target === delModal) delModal.classList.add('hidden'); });
+      document.getElementById('mmDeleteMapBtn').addEventListener('click', () => {
+        const m = getActiveMindMap();
+        if (!m) return;
+        document.getElementById('mmDeleteModalMsg').textContent = `هل أنت متأكد من حذف الخريطة "${m.title}" نهائياً؟`;
+        delModal.classList.remove('hidden');
+      });
+      document.getElementById('mmCancelDeleteBtn').addEventListener('click', () => delModal.classList.add('hidden'));
+      document.getElementById('mmConfirmDeleteBtn').addEventListener('click', () => {
+        delModal.classList.add('hidden');
+        if (!mmActiveMapId) return;
+        delete mmStore.maps[mmActiveMapId];
+        const remaining = getSubjectMindMaps(ACTIVE_SUBJECT_ID);
+        if (remaining.length) {
+          mmActiveMapId = remaining[0].id;
+          mmStore.activeBySubject[ACTIVE_SUBJECT_ID] = mmActiveMapId;
+          saveMindMapStore();
+          renderMindMap();
+          fitMindMapToScreen(true);
+        } else {
+          delete mmStore.activeBySubject[ACTIVE_SUBJECT_ID];
+          saveMindMapStore();
+          openMindMapTab();
+        }
+        showToast('تم حذف الخريطة');
+      });
+
+      // Create / Rename modal
+      const createModal = document.getElementById('mmCreateModal');
+      const closeCreate = () => createModal.classList.add('hidden');
+      createModal.addEventListener('click', e => { if (e.target === createModal) closeCreate(); });
+      document.getElementById('mmCreateCloseBtn').addEventListener('click', closeCreate);
+      document.getElementById('mmCreateCancelBtn').addEventListener('click', closeCreate);
+      document.getElementById('mmCreateForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('mmCreateNameInput').value.trim();
+        if (!name) return;
+        closeCreate();
+        if (mmModalMode === 'rename') {
+          const active = getActiveMindMap();
+          if (active) {
+            active.title = name;
+            active.updatedAt = Date.now();
+            saveMindMapStore();
+            renderMapSelector();
+            showToast('تم تحديث اسم الخريطة ✓');
+          }
+          return;
+        }
+        const tpl = document.querySelector('input[name="mmTemplate"]:checked')?.value || 'blank';
+        if (tpl === 'subject') {
+          const generated = buildSubjectMindMapData(ACTIVE_SUBJECT_ID);
+          if (generated) { generated.title = name; createAndActivateMap(generated, 'تم إنشاء خريطة من المادة ✓'); }
+        } else {
+          createAndActivateMap({
+            id: mmUid('mm'),
+            subjectId: ACTIVE_SUBJECT_ID,
+            title: name,
+            layout: 'radial',
+            autoGenerated: false,
+            createdAt: Date.now(),
+            updatedAt: Date.now(),
+            nodes: buildStarterNodes(name, tpl)
+          }, 'تم إنشاء خريطة جديدة 🎉');
+        }
+      });
+
+      // Toolbar actions
+      document.getElementById('mmAddChildBtn').addEventListener('click', () => addChildNode(mmSelectedId || getActiveMindMap()?.nodes[0]?.id));
+      document.getElementById('mmAddSiblingBtn').addEventListener('click', () => addSiblingNode(mmSelectedId));
+      document.getElementById('mmEditNodeBtn').addEventListener('click', () => {
+        if (!mmSelectedId) return;
+        mmInspectorOpen = true;
+        renderInspector();
+        document.getElementById('mmNodeTextInput')?.focus();
+      });
+      document.getElementById('mmDelNodeBtn').addEventListener('click', () => mmSelectedId && deleteNodeRecursive(mmSelectedId));
+      document.getElementById('mmUndoBtn').addEventListener('click', mmUndo);
+      document.getElementById('mmRedoBtn').addEventListener('click', mmRedo);
+      document.getElementById('mmLayoutSelect').addEventListener('change', e => {
+        const map = getActiveMindMap();
+        if (!map) return;
+        pushUndoSnapshot();
+        map.layout = e.target.value;
+        map.nodes.forEach(n => { n.manualPos = false; });
+        computeAutoLayout(map, true);
+        map.updatedAt = Date.now();
+        saveMindMapStore();
+        renderMindMap();
+        requestAnimationFrame(() => fitMindMapToScreen(true));
+      });
+      document.getElementById('mmAutoLayoutBtn').addEventListener('click', () => {
+        const map = getActiveMindMap();
+        if (!map) return;
+        pushUndoSnapshot();
+        map.nodes.forEach(n => { n.manualPos = false; });
+        computeAutoLayout(map, true);
+        saveMindMapStore();
+        renderMindMap();
+        requestAnimationFrame(() => fitMindMapToScreen(true));
+        showToast('تم ترتيب الخريطة تلقائياً ✨');
+      });
+      document.getElementById('mmQuizModeBtn').addEventListener('click', e => {
+        mmQuizMode = !mmQuizMode;
+        mmRevealed.clear();
+        e.currentTarget.classList.toggle('mm-btn-active', mmQuizMode);
+        renderMindMap();
+        showToast(mmQuizMode ? 'وضع الاختبار مفعّل — اضغط على أي فرع لإظهاره 👁️' : 'تم إيقاف وضع الاختبار');
+      });
+      document.getElementById('mmExpandAllBtn').addEventListener('click', () => {
+        const map = getActiveMindMap();
+        if (!map) return;
+        map.nodes.forEach(n => { n.collapsed = false; });
+        computeAutoLayout(map, false);
+        saveMindMapStore();
+        renderMindMap();
+        requestAnimationFrame(() => fitMindMapToScreen(true));
+      });
+      document.getElementById('mmCollapseL1Btn').addEventListener('click', () => {
+        const map = getActiveMindMap();
+        if (!map) return;
+        const rootId = map.nodes[0]?.id;
+        map.nodes.forEach(n => {
+          if (n.parentId === rootId) n.collapsed = true;
+        });
+        computeAutoLayout(map, false);
+        saveMindMapStore();
+        renderMindMap();
+        requestAnimationFrame(() => fitMindMapToScreen(true));
+      });
+      document.getElementById('mmZoomInBtn').addEventListener('click', () => {
+        const st = document.getElementById('mmStage');
+        const cx = st.clientWidth / 2, cy = st.clientHeight / 2;
+        const ns = Math.min(2.2, mmView.scale * 1.18);
+        const r = ns / mmView.scale;
+        mmView.x = cx - (cx - mmView.x) * r; mmView.y = cy - (cy - mmView.y) * r; mmView.scale = ns;
+        applyMmTransform();
+      });
+      document.getElementById('mmZoomOutBtn').addEventListener('click', () => {
+        const st = document.getElementById('mmStage');
+        const cx = st.clientWidth / 2, cy = st.clientHeight / 2;
+        const ns = Math.max(0.28, mmView.scale * 0.84);
+        const r = ns / mmView.scale;
+        mmView.x = cx - (cx - mmView.x) * r; mmView.y = cy - (cy - mmView.y) * r; mmView.scale = ns;
+        applyMmTransform();
+      });
+      document.getElementById('mmFitBtn').addEventListener('click', () => fitMindMapToScreen(true));
+      document.getElementById('mmFullscreenBtn').addEventListener('click', toggleMmFullscreen);
+      document.getElementById('mmExportPngBtn').addEventListener('click', exportMindMapPng);
+      document.getElementById('mmExportJsonBtn').addEventListener('click', exportMindMapJson);
+
+      // Import JSON
+      const impIn = document.getElementById('mmImportInput');
+      document.getElementById('mmImportBtn').addEventListener('click', () => impIn.click());
+      impIn.addEventListener('change', e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const data = JSON.parse(String(reader.result || '{}'));
+            if (!Array.isArray(data.nodes) || !data.nodes.length) throw new Error('bad');
+            const idMap = new Map();
+            data.nodes.forEach(n => idMap.set(n.id, mmUid('im')));
+            const newNodes = data.nodes.map(n => ({
+              id: idMap.get(n.id),
+              parentId: n.parentId ? (idMap.get(n.parentId) || null) : null,
+              text: String(n.text || 'فرع'),
+              note: String(n.note || ''),
+              color: MM_COLORS.includes(n.color) ? n.color : '#0f766e',
+              x: Number(n.x) || 0,
+              y: Number(n.y) || 0,
+              collapsed: !!n.collapsed,
+              manualPos: !!n.manualPos,
+              side: n.side || 'right'
+            }));
+            createAndActivateMap({
+              id: mmUid('mm'),
+              subjectId: ACTIVE_SUBJECT_ID,
+              title: String(data.title || file.name.replace(/\.json$/i, '')),
+              layout: ['radial', 'tree-rtl', 'tree-ltr'].includes(data.layout) ? data.layout : 'radial',
+              autoGenerated: false,
+              createdAt: Date.now(),
+              updatedAt: Date.now(),
+              nodes: newNodes
+            }, 'تم استيراد الخريطة بنجاح 📥');
+          } catch (err) {
+            showToast('ملف JSON غير صالح');
+          }
+          impIn.value = '';
+        };
+        reader.readAsText(file);
+      });
+
+      // Search inside map
+      document.getElementById('mmSearchInput').addEventListener('input', e => {
+        mmSearchQuery = e.target.value || '';
+        const q = mmSearchQuery.trim().toLowerCase();
+        const map = getActiveMindMap();
+        if (q && map) {
+          // Auto-expand parents of matching nodes
+          const { byId } = buildTreeMaps(map.nodes);
+          map.nodes.forEach(n => {
+            if (String(n.text || '').toLowerCase().includes(q) || String(n.note || '').toLowerCase().includes(q)) {
+              let pId = n.parentId;
+              while (pId && byId.has(pId)) {
+                const p = byId.get(pId);
+                p.collapsed = false;
+                pId = p.parentId;
+              }
+            }
+          });
+          computeAutoLayout(map, false);
+        }
+        renderMindMap();
+      });
+
+      // Inspector controls
+      document.getElementById('mmInspectorClose').addEventListener('click', () => {
+        mmInspectorOpen = false;
+        renderInspector();
+      });
+      let inspSaveTimer = null;
+      const syncInspField = () => {
+        const map = getActiveMindMap();
+        const node = map ? map.nodes.find(n => n.id === mmSelectedId) : null;
+        if (!node) return;
+        node.text = document.getElementById('mmNodeTextInput').value;
+        node.note = document.getElementById('mmNodeNoteInput').value;
+        map.updatedAt = Date.now();
+        clearTimeout(inspSaveTimer);
+        inspSaveTimer = setTimeout(() => {
+          saveMindMapStore();
+          renderMindMap();
+        }, 180);
+      };
+      document.getElementById('mmNodeTextInput').addEventListener('input', syncInspField);
+      document.getElementById('mmNodeNoteInput').addEventListener('input', syncInspField);
+      document.getElementById('mmInspAddChild').addEventListener('click', () => mmSelectedId && addChildNode(mmSelectedId));
+      document.getElementById('mmInspToggleCollapse').addEventListener('click', () => mmSelectedId && toggleCollapseNode(mmSelectedId));
+      document.getElementById('mmInspSpeak').addEventListener('click', () => {
+        const map = getActiveMindMap();
+        const node = map ? map.nodes.find(n => n.id === mmSelectedId) : null;
+        if (node) speakText(node.text || node.note || '');
+      });
+      document.getElementById('mmInspDelete').addEventListener('click', () => mmSelectedId && deleteNodeRecursive(mmSelectedId));
+
+      // Keyboard shortcuts when Mind Map tab is active
+      document.addEventListener('keydown', e => {
+        if (state.activeTab !== 'mindmap') return;
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        const typing = tag === 'input' || tag === 'textarea' || tag === 'select';
+        if (e.key === 'Escape') {
+          if (mmFullscreen) toggleMmFullscreen();
+          else if (mmInspectorOpen) { mmInspectorOpen = false; renderInspector(); }
+          return;
+        }
+        if (typing) return;
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.shiftKey) { e.preventDefault(); mmUndo(); return; }
+        if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 'y' || (e.shiftKey && e.key.toLowerCase() === 'z'))) { e.preventDefault(); mmRedo(); return; }
+        if (e.key === 'Tab' && mmSelectedId) { e.preventDefault(); addChildNode(mmSelectedId); return; }
+        if (e.key === 'Enter' && mmSelectedId) { e.preventDefault(); addSiblingNode(mmSelectedId); return; }
+        if ((e.key === 'Delete' || e.key === 'Backspace') && mmSelectedId) { e.preventDefault(); deleteNodeRecursive(mmSelectedId); return; }
+        if (e.key === 'F2' && mmSelectedId) { e.preventDefault(); startInlineEdit(mmSelectedId); }
+      });
+    }
+
+    // Quick converter buttons from Essay & Keywords views
+    document.getElementById('essayToMindMapBtn')?.addEventListener('click', () => {
+      bindMindMapEvents();
+      const mapObj = buildEssayMindMapData(ACTIVE_SUBJECT_ID);
+      if (!mapObj) { showToast('لا توجد أسئلة مقالي لتحويلها'); return; }
+      mmStore.maps[mapObj.id] = mapObj;
+      mmStore.activeBySubject[ACTIVE_SUBJECT_ID] = mapObj.id;
+      saveMindMapStore();
+      switchTab('mindmap');
+      showToast('تم تحويل المقالي إلى خريطة ذهنية 🧠');
+    });
+    document.getElementById('kwToMindMapBtn')?.addEventListener('click', () => {
+      bindMindMapEvents();
+      const mapObj = buildKeywordsMindMapData(ACTIVE_SUBJECT_ID, state.kwCat);
+      if (!mapObj) { showToast('لا توجد كلمات مفتاحية لتحويلها'); return; }
+      mmStore.maps[mapObj.id] = mapObj;
+      mmStore.activeBySubject[ACTIVE_SUBJECT_ID] = mapObj.id;
+      saveMindMapStore();
+      switchTab('mindmap');
+      showToast('تم عرض الكلمات المفتاحية كخريطة ذهنية 🧠');
+    });
+
+    // Sync initial home quick stats once Mind Map store is loaded
+    updateHomeQuickStats();
+    const _initDashMm = document.getElementById('dashMmStat');
+    if (_initDashMm) {
+      const _c = getSubjectMindMaps(ACTIVE_SUBJECT_ID).length;
+      _initDashMm.textContent = _c ? `${_c} خريطة` : 'جديد';
+    }
+    if (state.screen === 'study' && state.activeTab === 'mindmap') {
+      openMindMapTab();
+    }
 
     // ===================== AUTO UPDATE CHECK (GITHUB PAGES / version.json) =====================
     async function clearOldServiceWorkersAndCaches() {
